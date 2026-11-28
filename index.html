@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English Grammar By Pratap Sanjay Sir | Chapter-Wise Interactive Portal</title>
+    <title>English Grammar By Pratap Sanjay Sir | Chapter-Wise Handwritten Notes</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -1399,22 +1399,39 @@
                     </div>
 
                     <!-- Two Interactive Action Links: PPT Notes & Printable PDF -->
-                    <div class="px-6 pb-6 pt-2">
+                    <div class="px-6 pb-6 pt-2 space-y-2">
                         <div class="grid grid-cols-2 gap-3">
-                            <button 
-                                onclick="openPptModal(${ch.id})"
+                            <a 
+                                href="ppt${ch.id}.html"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onclick="showToast('Opening ppt${ch.id}.html...')"
                                 class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs transition-all duration-200 shadow-md shadow-amber-500/20 cursor-pointer"
                             >
                                 <i data-lucide="presentation" class="w-4 h-4 shrink-0"></i>
                                 <span>PPT Notes</span>
-                            </button>
+                            </a>
 
-                            <button 
-                                onclick="openPdfModal(${ch.id})"
+                            <a 
+                                href="notes${ch.id}.html"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onclick="showToast('Opening notes${ch.id}.html...')"
                                 class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-xs transition-all duration-200 shadow-md shadow-rose-500/20 cursor-pointer"
                             >
                                 <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
                                 <span>Printable PDF</span>
+                            </a>
+                        </div>
+
+                        <!-- File Path Badge & Quick In-Portal Preview -->
+                        <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1 px-1">
+                            <span class="font-mono">ppt${ch.id}.html &bull; notes${ch.id}.html</span>
+                            <button 
+                                onclick="openPptModal(${ch.id})" 
+                                class="font-semibold text-indigo-600 dark:text-amber-400 hover:underline cursor-pointer"
+                            >
+                                Quick Preview
                             </button>
                         </div>
                     </div>
