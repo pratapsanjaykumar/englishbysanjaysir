@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar By Pratap Sanjay Sir | Chapter-Wise Interactive Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Print Styles for Printable PDF Mode */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-area, #printable-area * {
+                visibility: visible;
+            }
+            #printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 20px !important;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-indigo-600 selection:text-white transition-colors duration-300">
+
+    <!-- Top Navigation & Hero Banner -->
+    <header class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl relative overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-indigo-500 blur-3xl"></div>
+            <div class="absolute top-12 right-12 w-72 h-72 rounded-full bg-amber-500 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold tracking-wide uppercase mb-3">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+                        Complete Foundation & Competitive Batch
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+                        English Grammar <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400">By Pratap Sanjay Sir</span>
+                    </h1>
+                    <p class="mt-2.5 text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Interactive Chapter-Wise Study Portal. Access structured classroom PPT slides, printable revision PDFs, and key grammar rules for all 22 chapters.
+                    </p>
+                </div>
+
+                <!-- Summary Stats & Night/Day Toggle -->
+                <div class="flex items-center gap-3 self-start md:self-center shrink-0">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:px-6 flex items-center gap-5">
+                        <div class="text-center">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-amber-400" id="total-chapters-stat">22</div>
+                            <div class="text-xs text-slate-300 font-medium uppercase tracking-wider">Chapters</div>
+                        </div>
+                        <div class="h-10 w-px bg-white/15"></div>
+                        <div class="text-center">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-sky-400" id="completed-count-stat">0%</div>
+                            <div class="text-xs text-slate-300 font-medium uppercase tracking-wider">Progress</div>
+                        </div>
+                    </div>
+
+                    <!-- Night / Day Theme Toggle Button -->
+                    <button 
+                        id="theme-toggle-btn" 
+                        onclick="toggleTheme()" 
+                        title="Switch Day / Night Mode"
+                        class="p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md text-amber-300 hover:text-amber-200 transition-all duration-200 shadow-lg cursor-pointer flex flex-col items-center justify-center gap-1"
+                    >
+                        <i id="theme-icon" data-lucide="moon" class="w-6 h-6"></i>
+                        <span id="theme-label" class="text-[10px] font-bold uppercase tracking-wider text-slate-200">Night</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search, Filter & Quick Controls Bar -->
+            <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
+                <!-- Search Box -->
+                <div class="relative flex-1 max-w-md">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Search chapter (e.g. Verb, Tense, Voice, Noun)..." 
+                        class="w-full pl-10 pr-4 py-2.5 bg-white/10 border border-white/15 rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white/15 transition"
+                    >
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0" id="filter-buttons">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-slate-950 transition whitespace-nowrap">
+                        All Chapters (22)
+                    </button>
+                    <button data-filter="core" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition whitespace-nowrap">
+                        Parts of Speech
+                    </button>
+                    <button data-filter="syntax" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition whitespace-nowrap">
+                        Tense & Transformation
+                    </button>
+                    <button data-filter="vocab" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition whitespace-nowrap">
+                        Vocab & Comprehension
+                    </button>
+                    <button data-filter="completed" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition whitespace-nowrap">
+                        Completed
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Chapters Grid Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <!-- Empty State (Hidden by default) -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-4 text-slate-400">
+                <i data-lucide="book-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">No matching grammar chapters found</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try clearing your search term or switching the filter tab.</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-xl hover:bg-indigo-700 transition">
+                Reset Filters
+            </button>
+        </div>
+
+        <!-- Chapter Cards Grid -->
+        <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards injected dynamically by JS -->
+        </div>
+
+        <!-- Correction Contact Banner -->
+        <div class="mt-12 bg-gradient-to-r from-indigo-600 via-purple-600 to-rose-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4 text-center sm:text-left">
+                <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+                    <i data-lucide="mail-warning" class="w-6 h-6 text-amber-300"></i>
+                </div>
+                <div>
+                    <h3 class="text-base sm:text-lg font-extrabold tracking-tight">Found any typo or need a correction in the notes?</h3>
+                    <p class="text-xs sm:text-sm text-indigo-100 mt-0.5">
+                        If any correction in notes then Contact - 
+                        <a href="mailto:pratapsanjaysir@gmail.com" class="font-bold underline decoration-amber-300 decoration-2 underline-offset-4 text-amber-200 hover:text-white transition">
+                            pratapsanjaysir@gmail.com
+                        </a>
+                    </p>
+                </div>
+            </div>
+            <a href="mailto:pratapsanjaysir@gmail.com?subject=Correction%20in%20English%20Grammar%20Notes" class="px-5 py-2.5 rounded-xl bg-white text-indigo-950 hover:bg-amber-300 font-extrabold text-xs sm:text-sm transition shadow-md shrink-0 flex items-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i> Send Feedback
+            </a>
+        </div>
+    </main>
+
+    <!-- Interactive PPT Notes Slide Viewer Modal -->
+    <div id="ppt-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-slate-900 border border-slate-700 w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span id="ppt-badge" class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold flex items-center justify-center text-sm">S</span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Interactive PPT Deck</span>
+                        </div>
+                        <h3 id="ppt-modal-title" class="text-base sm:text-lg font-bold text-white leading-tight">Chapter - 1 Subject - Verb - Agreement</h3>
+                    </div>
+                </div>
+                <button onclick="closePptModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition" title="Close PPT Viewer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Slide Canvas Area -->
+            <div class="p-5 sm:p-8 flex-1 overflow-y-auto bg-gradient-to-br from-slate-900 via-indigo-950/60 to-slate-900 flex flex-col justify-between min-h-[340px]">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span id="slide-indicator" class="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold">
+                            Slide 1 of 4
+                        </span>
+                        <span class="text-xs text-slate-400 font-medium">English Grammar By Pratap Sanjay Sir</span>
+                    </div>
+
+                    <div id="slide-content-box" class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-inner">
+                        <h4 id="slide-heading" class="text-xl sm:text-2xl font-extrabold text-amber-300 mb-4"></h4>
+                        <div id="slide-body" class="space-y-3 text-slate-200 text-sm sm:text-base leading-relaxed"></div>
+                        <div id="slide-example-box" class="mt-6 p-4 rounded-xl bg-slate-950/70 border-l-4 border-emerald-400">
+                            <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Classroom Example & Trick</div>
+                            <p id="slide-example" class="text-sm text-slate-300 font-mono"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide Progress Dots -->
+                <div id="slide-dots" class="flex items-center justify-center gap-2 mt-6"></div>
+            </div>
+
+            <!-- Modal Footer Controls -->
+            <div class="px-5 py-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between gap-3">
+                <button id="prev-slide-btn" onclick="changeSlide(-1)" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous Slide
+                </button>
+
+                <button onclick="switchPptToPdf()" class="px-3.5 py-2 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-600/30 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Open Printable PDF
+                </button>
+
+                <button id="next-slide-btn" onclick="changeSlide(1)" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 hover:bg-amber-300 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                    Next Slide <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Printable PDF Notes Modal -->
+    <div id="pdf-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <!-- Top Action Bar (Hidden when printing) -->
+            <div class="no-print px-5 py-3.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-slate-700">
+                    <i data-lucide="printer" class="w-4 h-4 text-rose-600"></i>
+                    <span class="text-xs sm:text-sm font-bold">A4 Printable Study Handout Preview</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="triggerPrintPdf()" class="px-4 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition">
+                        <i data-lucide="download" class="w-4 h-4"></i> Print / Save as PDF
+                    </button>
+                    <button onclick="closePdfModal()" class="p-2 rounded-xl bg-slate-200 text-slate-600 hover:bg-slate-300 transition" title="Close PDF Preview">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable Document Sheet -->
+            <div id="printable-area" class="p-6 sm:p-10 overflow-y-auto bg-white text-slate-900 space-y-6">
+                <!-- Document Header -->
+                <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <div class="text-xs font-extrabold uppercase tracking-widest text-indigo-700">English Grammar By Pratap Sanjay Sir</div>
+                        <h2 id="pdf-doc-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Chapter Title</h2>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Official Study Notes</span>
+                        <div class="text-xs text-slate-500 mt-1">Revision Handout & Golden Rules</div>
+                    </div>
+                </div>
+
+                <!-- Summary Overview -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">Chapter Scope & Exam Weightage</h4>
+                    <p id="pdf-doc-summary" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Structured Rules & Notes Table/List -->
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-900 uppercase tracking-wide border-l-4 border-indigo-600 pl-3 mb-4">
+                        Key Concepts & Classroom Rules
+                    </h3>
+                    <div id="pdf-rules-container" class="space-y-4">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Practice Spot-the-Error Section -->
+                <div class="border-t border-slate-200 pt-5">
+                    <h3 class="text-base font-extrabold text-slate-900 uppercase tracking-wide border-l-4 border-emerald-600 pl-3 mb-3">
+                        Quick Practice & Exam Takeaways
+                    </h3>
+                    <div id="pdf-practice-box" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800 space-y-2">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                    <span>Prepared for Students of Pratap Sanjay Sir</span>
+                    <span class="font-semibold text-indigo-700">If any correction in notes then Contact - pratapsanjaysir@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <script>
+        // Complete 22-Chapter Syllabus Data for English Grammar By Pratap Sanjay Sir
+        const grammarChapters = [
+            {
+                id: 1,
+                initial: "S",
+                title: "Subject - Verb - Agreement",
+                classes: 2,
+                category: "syntax",
+                accent: "indigo",
+                summary: "Master the foundational rule of English syntax: a singular subject takes a singular verb, and a plural subject takes a plural verb, including tricky collective nouns, indefinite pronouns, and proximity rules.",
+                slides: [
+                    {
+                        heading: "Rule 1: Basic Concord & 'And' Conjunction",
+                        points: [
+                            "Two singular nouns joined by 'and' normally take a plural verb.",
+                            "Exception: If two nouns refer to the same person, idea, or single dish (e.g., Bread and butter, Rice and curry), use a singular verb.",
+                            "When 'Each' or 'Every' precedes subjects joined by 'and', the verb is always singular."
+                        ],
+                        example: "Correct: Bread and butter is my favorite breakfast. | Each boy and each girl was present."
+                    },
+                    {
+                        heading: "Rule 2: Proximity Rule (Either...or / Neither...nor)",
+                        points: [
+                            "When subjects are joined by 'either...or', 'neither...nor', or 'not only...but also', the verb agrees with the nearest subject.",
+                            "Place the plural subject closer to the verb in standard formal writing."
+                        ],
+                        example: "Correct: Neither the teacher nor the students were aware of the change."
+                    },
+                    {
+                        heading: "Rule 3: 'As well as', 'Along with', 'Together with'",
+                        points: [
+                            "When two subjects are connected by 'as well as', 'with', 'along with', 'besides', or 'in addition to', the verb agrees strictly with the FIRST subject."
+                        ],
+                        example: "Correct: The captain, along with his sailors, was drowned."
+                    }
+                ],
+                practice: [
+                    "1. A number of students (has/have) applied for the scholarship. -> Answer: have ('A number of' = plural; 'The number of' = singular).",
+                    "2. More than one employee (was/were) absent today. -> Answer: was ('More than one' takes a singular noun and singular verb)."
+                ]
+            },
+            {
+                id: 2,
+                initial: "N",
+                title: "Noun",
+                classes: 2,
+                category: "core",
+                accent: "blue",
+                summary: "Classification of nouns (Proper, Common, Collective, Material, Abstract), countable vs. uncountable rules, apostrophe usage, and nouns that look plural but take singular verbs.",
+                slides: [
+                    {
+                        heading: "Uncountable Nouns & Common Errors",
+                        points: [
+                            "Nouns like Scenery, Poetry, Furniture, Advice, Information, Luggage, Baggage, and Machinery are uncountable.",
+                            "Never add '-s' or '-es' to them and never use 'a/an' directly before them."
+                        ],
+                        example: "Incorrect: He gave me many advices. -> Correct: He gave me pieces of advice."
+                    },
+                    {
+                        heading: "Nouns Plural in Form, Singular in Function",
+                        points: [
+                            "Subjects: Mathematics, Physics, Economics, Politics, Ethics.",
+                            "Diseases & Games: Measles, Rickets, Billiards, Darts, News, Innings."
+                        ],
+                        example: "Correct: No news is good news. | Mathematics is an interesting subject."
+                    },
+                    {
+                        heading: "Possessive Case ('s) Rules",
+                        points: [
+                            "Use apostrophe ('s) with living beings, personified objects, time, weight, and distance.",
+                            "For compound nouns, add ('s) to the last word (e.g., Sister-in-law's house)."
+                        ],
+                        example: "Correct: A stone's throw away | Nature's fury | Commander-in-chief's orders."
+                    }
+                ],
+                practice: [
+                    "1. The sceneries of Kashmir are enchanting. -> Error: Replace 'sceneries' with 'scenery' and 'are' with 'is'.",
+                    "2. Five miles (is/are) a long distance to walk on foot. -> Answer: is (unit of distance treated as a single whole)."
+                ]
+            },
+            {
+                id: 3,
+                initial: "P",
+                title: "Pronoun",
+                classes: 3,
+                category: "core",
+                accent: "violet",
+                summary: "Personal, Reflexive, Relative, Distributive, and Indefinite pronouns. Covers the 231 & 123 order rules, Who vs. Whom, and One's vs. His.",
+                slides: [
+                    {
+                        heading: "Order of Personal Pronouns (231 & 123)",
+                        points: [
+                            "For positive/general actions: 2nd Person (You) + 3rd Person (He/She) + 1st Person (I) -> 231.",
+                            "For confessing guilt, mistake, or plural pronouns: 1st + 2nd + 3rd -> 123."
+                        ],
+                        example: "Positive: You, he and I have finished the work. | Guilt: I, you and he are responsible for this loss."
+                    },
+                    {
+                        heading: "Relative Pronouns: Who vs. Whom & That",
+                        points: [
+                            "'Who' acts as the subject of a verb; 'Whom' acts as the object.",
+                            "Use 'That' after superlative degrees, 'all', 'same', 'only', 'none', and 'nothing'."
+                        ],
+                        example: "Correct: All that glitters is not gold. | He is the best man that I have ever met."
+                    },
+                    {
+                        heading: "Reflexive Pronouns & 'One'",
+                        points: [
+                            "Verbs like enjoy, avail, pride, absent, resign, and adapt take a reflexive pronoun when there is no direct object.",
+                            "When 'One' is the subject, its possessive must be 'one's' (not 'his')."
+                        ],
+                        example: "Correct: One must do one's duty. | He availed himself of the opportunity."
+                    }
+                ],
+                practice: [
+                    "1. Let you and (I/me) solve this puzzle. -> Answer: me ('Let' is followed by objective case).",
+                    "2. Each of the boys has brought (his/their) own book. -> Answer: his."
+                ]
+            },
+            {
+                id: 4,
+                initial: "A",
+                title: "Adjective",
+                classes: 5,
+                category: "core",
+                accent: "emerald",
+                summary: "Detailed 5-class module on Degrees of Comparison, Latin comparatives (-ior), order of adjectives (OSASCOMP), and tricky determiners (Few/A few, Little/A little, Elder/Older).",
+                slides: [
+                    {
+                        heading: "Latin Comparatives Ending in '-ior'",
+                        points: [
+                            "Senior, Junior, Superior, Inferior, Prior, Anterior, Posterior are followed by 'to' instead of 'than'.",
+                            "Never use 'more' or 'most' before these words."
+                        ],
+                        example: "Correct: He is senior to me by two years. (Not 'senior than')"
+                    },
+                    {
+                        heading: "Few vs. A Few vs. The Few & Little Series",
+                        points: [
+                            "Few / Little = Hardly any (Negative meaning).",
+                            "A few / A little = Some, though not much/many (Positive meaning).",
+                            "The few / The little = Whatever small quantity/number exists (All of it)."
+                        ],
+                        example: "Correct: A little knowledge is a dangerous thing."
+                    },
+                    {
+                        heading: "Parallel Increase & Double Comparatives",
+                        points: [
+                            "Never use two comparative or two superlative degrees together.",
+                            "Parallel comparison structure: The + Comparative..., The + Comparative..."
+                        ],
+                        example: "Correct: The higher you go, the cooler it gets."
+                    }
+                ],
+                practice: [
+                    "1. Gold is more precious than (any/any other) metal. -> Answer: any other (to exclude gold from the comparison group).",
+                    "2. She is (elder/older) than her cousin. -> Answer: older ('Elder' is used only for blood siblings and takes 'to')."
+                ]
+            },
+            {
+                id: 5,
+                initial: "A",
+                title: "Articles",
+                classes: 3,
+                category: "core",
+                accent: "teal",
+                summary: "Indefinite (A, An) based on vowel/consonant sounds and Definite (The) usage with geographical features, superlatives, ordinals, and zero-article rules.",
+                slides: [
+                    {
+                        heading: "Sound-Based Usage of 'A' and 'An'",
+                        points: [
+                            "Choice between 'A' and 'An' depends on the initial pronunciation sound, not the spelling letter.",
+                            "Vowel sounds (अ, आ, इ, ई, उ, ऊ, ए, ऐ, ओ, औ) take 'An'."
+                        ],
+                        example: "An honest man, An M.A., An FIR | A university, A one-rupee note, A European."
+                    },
+                    {
+                        heading: "Mandatory Uses of Definite Article 'The'",
+                        points: [
+                            "Before mountain ranges (The Himalayas), rivers (The Ganga), oceans, holy books, newspapers, and unique celestial bodies.",
+                            "Before adjectives used as plural nouns representing a whole class (e.g., The rich, The poor)."
+                        ],
+                        example: "Correct: The rich should help the poor."
+                    },
+                    {
+                        heading: "Omission of Articles (Zero Article)",
+                        points: [
+                            "No article before names of languages, meals, games, diseases, and proper nouns in general.",
+                            "No article before School, College, Temple, Hospital, Prison when visited for their primary purpose."
+                        ],
+                        example: "Correct: He goes to school daily. | He went to the school to meet the principal."
+                    }
+                ],
+                practice: [
+                    "1. He is (a/an) honorary secretary of the club. -> Answer: an (silent 'h').",
+                    "2. Iron is (a/an/the) useful metal. -> Answer: a ('yu' consonant sound)."
+                ]
+            },
+            {
+                id: 6,
+                initial: "V",
+                title: "Verb",
+                classes: 15,
+                category: "core",
+                accent: "rose",
+                summary: "Our flagship 15-class module covering Finite & Non-Finite Verbs (Infinitive, Gerund, Participle), Modals, Causative Verbs (Make, Get, Have), and Transitive/Intransitive forms.",
+                slides: [
+                    {
+                        heading: "Non-Finite Verbs: Gerund (V1 + ing)",
+                        points: [
+                            "Verbs and phrases followed directly by a Gerund: Avoid, Mind, Enjoy, Stop, Deny, Worth, Look forward to, With a view to, Accustomed to, Used to (with be)."
+                        ],
+                        example: "Correct: I am looking forward to meeting you. | He is used to working late."
+                    },
+                    {
+                        heading: "Bare Infinitive (V1 without 'to')",
+                        points: [
+                            "Use Bare Infinitive after Modal Auxiliaries, 'Had better', 'Would rather', 'Let', 'Bid', 'Make' (in Active Voice), 'See', 'Hear', and 'Watch'."
+                        ],
+                        example: "Correct: You had better consult a doctor. | He made me laugh."
+                    },
+                    {
+                        heading: "Causative Verbs: Make, Get, Have",
+                        points: [
+                            "Make + Person + V1 (Active) | Be made + to + V1 (Passive).",
+                            "Get + Person + to + V1 | Get/Have + Object + V3."
+                        ],
+                        example: "Correct: I got my hair cut yesterday. | She got the mechanic to repair the car."
+                    }
+                ],
+                practice: [
+                    "1. Walking along the road, a snake bit him. -> Error: Dangling participle! Correct: While he was walking along the road, a snake bit him.",
+                    "2. I would rather die than (beg/to beg). -> Answer: beg."
+                ]
+            },
+            {
+                id: 7,
+                initial: "T",
+                title: "Tense",
+                classes: 5,
+                category: "syntax",
+                accent: "amber",
+                summary: "Complete 12-tense timeline mastery, Stative vs. Dynamic verbs, Since/For usage, Past Perfect two-action rule, and Future time clauses.",
+                slides: [
+                    {
+                        heading: "Simple Present & Stative Verbs",
+                        points: [
+                            "Used for universal truths, habitual actions, and scheduled future timetables.",
+                            "Stative verbs (know, believe, own, belong, love, hate, seem, consist) are generally not used in continuous (-ing) tenses."
+                        ],
+                        example: "Incorrect: I am knowing him for five years. -> Correct: I have known him for five years."
+                    },
+                    {
+                        heading: "Simple Past vs. Present Perfect",
+                        points: [
+                            "Whenever a specific past time marker (yesterday, ago, last night, in 2010) is given, ALWAYS use Simple Past (V2), never Present Perfect."
+                        ],
+                        example: "Incorrect: I have seen him yesterday. -> Correct: I saw him yesterday."
+                    },
+                    {
+                        heading: "Past Perfect: The Earlier of Two Past Actions",
+                        points: [
+                            "When two actions happen in the past, the 1st action takes Past Perfect (had + V3) and the 2nd action takes Simple Past (V2)."
+                        ],
+                        example: "Correct: The patient had died before the doctor arrived."
+                    }
+                ],
+                practice: [
+                    "1. It is high time we (start/started) studying seriously. -> Answer: started ('It is time / high time' + Subject takes V2).",
+                    "2. She has been teaching here (since/for) 2018. -> Answer: since (point of time)."
+                ]
+            },
+            {
+                id: 8,
+                initial: "C",
+                title: "Clause",
+                classes: 3,
+                category: "syntax",
+                accent: "cyan",
+                summary: "Identification and analysis of Principal, Coordinate, and Subordinate Clauses (Noun Clause, Adjective/Relative Clause, and Adverb Clause).",
+                slides: [
+                    {
+                        heading: "Types of Clauses Overview",
+                        points: [
+                            "Independent (Principal) Clause: Expresses a complete thought and stands alone.",
+                            "Subordinate (Dependent) Clause: Begins with a subordinating conjunction or relative pronoun and depends on the main clause."
+                        ],
+                        example: "Main: I know | Noun Clause: that he is honest."
+                    },
+                    {
+                        heading: "Noun Clause vs. Adjective Clause",
+                        points: [
+                            "Noun Clause answers 'What?' and acts as Subject or Object of a verb.",
+                            "Adjective Clause modifies a noun/pronoun placed right before it using who, which, that, whose, where."
+                        ],
+                        example: "Adjective Clause: The boy who won the gold medal is my brother."
+                    },
+                    {
+                        heading: "Adverb Clauses (Time, Condition, Reason, Result)",
+                        points: [
+                            "Modifies a verb, adjective, or adverb. Introduced by when, while, because, although, unless, if, so...that."
+                        ],
+                        example: "Adverb Clause of Concession: Although he worked hard, he could not pass."
+                    }
+                ],
+                practice: [
+                    "1. Identify the clause: 'Tell me where he lives.' -> Answer: Noun Clause (Object of verb 'tell').",
+                    "2. Identify the clause: 'This is the house where he lives.' -> Answer: Adjective Clause (qualifies 'house')."
+                ]
+            },
+            {
+                id: 9,
+                initial: "D",
+                title: "Direct and Indirect Speech",
+                classes: 2,
+                category: "syntax",
+                accent: "purple",
+                summary: "Narration transformation rules for Assertive, Interrogative, Imperative, Optative, and Exclamatory sentences, including tense backshift and time-word changes.",
+                slides: [
+                    {
+                        heading: "Tense Backshift & Universal Truth Exception",
+                        points: [
+                            "If Reporting Verb is in Past Tense ('said'), Present tenses shift to corresponding Past tenses.",
+                            "Exception: Universal truths, habitual facts, and proverbs do NOT change tense."
+                        ],
+                        example: "Direct: The teacher said, 'The Earth revolves around the Sun.' -> Indirect: The teacher said that the Earth revolves around the Sun."
+                    },
+                    {
+                        heading: "Interrogative Sentences (Yes/No & Wh-Questions)",
+                        points: [
+                            "Change 'said to' into 'asked' or 'enquired of'.",
+                            "Use 'if/whether' for Yes/No questions; keep the same Wh-word for Wh-questions.",
+                            "Always convert question order (Verb + Subject) into assertive order (Subject + Verb)."
+                        ],
+                        example: "Direct: He said to me, 'Where are you going?' -> Indirect: He asked me where I was going."
+                    },
+                    {
+                        heading: "Imperative & Optative Sentences",
+                        points: [
+                            "Imperative: Use ordered, requested, advised, forbade + to + V1.",
+                            "Optative: Use wished or prayed + that + Subject + might + V1."
+                        ],
+                        example: "Direct: She said, 'May God bless you!' -> Indirect: She prayed that God might bless me."
+                    }
+                ],
+                practice: [
+                    "1. Change to Indirect: He said to me, 'Do not waste your time.' -> Answer: He advised me not to waste my time / He forbade me to waste my time.",
+                    "2. 'Now' changes to '____' and 'Yesterday' changes to '____'. -> Answer: then; the previous day."
+                ]
+            },
+            {
+                id: 10,
+                initial: "A",
+                title: "Active and Passive Voice",
+                classes: 2,
+                category: "syntax",
+                accent: "fuchsia",
+                summary: "Golden conversion formula (Object -> Subject + Be-form + V3 + by + Agent) across all tenses, modals, imperatives, infinitives, and fixed-preposition verbs.",
+                slides: [
+                    {
+                        heading: "Core Passive Transformation Formula",
+                        points: [
+                            "Active: Subject + Verb + Object.",
+                            "Passive: New Subject + Appropriate 'Be' Auxiliary + Past Participle (V3) + by + New Object.",
+                            "Note: Only Transitive Verbs (verbs with objects) can be changed into Passive Voice."
+                        ],
+                        example: "Active: She is writing a letter. -> Passive: A letter is being written by her."
+                    },
+                    {
+                        heading: "Imperative & Modal Passive Structures",
+                        points: [
+                            "Imperative with Object: Let + Object + be + V3.",
+                            "Modals: Modal + be + V3 (Present/Future) | Modal + have been + V3 (Past)."
+                        ],
+                        example: "Active: Open the door. -> Passive: Let the door be opened."
+                    },
+                    {
+                        heading: "Verbs Taking Fixed Prepositions Instead of 'By'",
+                        points: [
+                            "Known to, Married to, Obliged to.",
+                            "Surprised at, Astonished at, Shocked at.",
+                            "Satisfied with, Pleased with, Contained in, Interested in."
+                        ],
+                        example: "Correct: He is known to me. (Never 'known by me')"
+                    }
+                ],
+                practice: [
+                    "1. Passive of 'Who wrote the Ramayana?' -> Answer: By whom was the Ramayana written?",
+                    "2. Passive of 'People speak English all over the world.' -> Answer: English is spoken all over the world."
+                ]
+            },
+            {
+                id: 11,
+                initial: "S",
+                title: "Synonym, Antonyms",
+                classes: 2,
+                category: "vocab",
+                accent: "orange",
+                summary: "High-frequency exam vocabulary built via Root Words, Prefixes/Suffixes, Contextual Tone matching, and elimination strategies.",
+                slides: [
+                    {
+                        heading: "Root Word & Affix Decoding Strategy",
+                        points: [
+                            "Root 'Bene' (Good): Benevolent, Benefactor, Benign.",
+                            "Root 'Mal' (Bad/Evil): Malevolent, Malign, Malice, Malpractice.",
+                            "Prefix 'A-/An-' (Without): Apathy, Anonymous, Anarchy."
+                        ],
+                        example: "Benevolent (Kind/Generous) <-> Antonym: Malevolent / Stingy."
+                    },
+                    {
+                        heading: "Tone & Part-of-Speech Matching Rule",
+                        points: [
+                            "Always match the exact Part of Speech: Noun answer for a Noun question, Adjective for Adjective.",
+                            "Identify positive (+), negative (-), or neutral tone of the target word."
+                        ],
+                        example: "Ephemeral (Adj, short-lived) -> Synonym: Transient / Fleeting | Antonym: Perpetual / Eternal."
+                    },
+                    {
+                        heading: "Top 5 Exam-Repeated Vocabulary Pairs",
+                        points: [
+                            "1. Pragmatic (Practical) <-> Idealistic",
+                            "2. Meticulous (Careful/Thorough) <-> Careless/Sloppy",
+                            "3. Mitigate (Lessen/Reduce) <-> Aggravate/Intensify",
+                            "4. Candid (Frank/Honest) <-> Deceptive/Evasive",
+                            "5. Obsolete (Outdated) <-> Contemporary/Modern"
+                        ],
+                        example: "Sentence: Proper measures were taken to mitigate the impact of the flood."
+                    }
+                ],
+                practice: [
+                    "1. Synonym of 'UBIQUITOUS': (a) Rare (b) Omnipresent (c) Hidden -> Answer: (b) Omnipresent.",
+                    "2. Antonym of 'TACITURN': (a) Silent (b) Garrulous (c) Reserved -> Answer: (b) Garrulous (talkative)."
+                ]
+            },
+            {
+                id: 12,
+                initial: "P",
+                title: "Phrase or Idiom Meaning",
+                classes: 2,
+                category: "vocab",
+                accent: "amber",
+                summary: "Figurative expressions, animal & color idioms, historical origin phrases, and contextual interpretation techniques.",
+                slides: [
+                    {
+                        heading: "High-Yield Color & Animal Idioms",
+                        points: [
+                            "A white elephant: An expensive but useless possession.",
+                            "Once in a blue moon: Very rarely.",
+                            "A dark horse: An unexpected winner or hidden talent.",
+                            "Let the cat out of the bag: Reveal a secret accidentally."
+                        ],
+                        example: "Usage: The new stadium turned out to be a white elephant for the city."
+                    },
+                    {
+                        heading: "Action & Situation Idioms",
+                        points: [
+                            "Burn the midnight oil: Study or work late into the night.",
+                            "Bite the bullet: Face a painful or difficult situation bravely.",
+                            "Hit the nail on the head: Say or do something exactly right.",
+                            "Spill the beans: Disclose confidential information."
+                        ],
+                        example: "Usage: Aspirants burn the midnight oil before competitive exams."
+                    },
+                    {
+                        heading: "How to Solve Unfamiliar Idioms in Exams",
+                        points: [
+                            "Eliminate options that give the literal word-for-word translation.",
+                            "Look for the metaphorical emotion or action implied by the imagery."
+                        ],
+                        example: "'Break the ice' does not mean breaking frozen water; it means initiating conversation."
+                    }
+                ],
+                practice: [
+                    "1. Meaning of 'To beat around the bush' -> Answer: To avoid talking about the main topic.",
+                    "2. Meaning of 'At sixes and sevens' -> Answer: In a state of total confusion or disorder."
+                ]
+            },
+            {
+                id: 13,
+                initial: "C",
+                title: "Conditional Sentence",
+                classes: 1,
+                category: "syntax",
+                accent: "sky",
+                summary: "All 4 Conditional Structures (Zero, First, Second, Third) plus Mixed Conditionals and Inversion structures (Had + Subject + V3).",
+                slides: [
+                    {
+                        heading: "Zero & First Conditional (Real Situations)",
+                        points: [
+                            "Zero Conditional (Scientific/General Facts): If + Simple Present, Simple Present.",
+                            "First Conditional (Probable Future): If + Simple Present, Subject + will/shall/can + V1."
+                        ],
+                        example: "Correct: If it rains, the match will be cancelled. (Never use 'will' in the 'If' clause)."
+                    },
+                    {
+                        heading: "Second Conditional (Hypothetical / Imaginary Present)",
+                        points: [
+                            "Structure: If + Simple Past (V2 / were), Subject + would + V1.",
+                            "Always use 'were' (not 'was') for all subjects in imaginary 'If' clauses."
+                        ],
+                        example: "Correct: If I were a bird, I would fly to you."
+                    },
+                    {
+                        heading: "Third Conditional (Unfulfilled Past & Inversion)",
+                        points: [
+                            "Structure: If + Past Perfect (had + V3), Subject + would have + V3.",
+                            "Inversion without 'If': Had + Subject + V3, Subject + would have + V3."
+                        ],
+                        example: "Correct: Had he worked hard, he would have passed the exam."
+                    }
+                ],
+                practice: [
+                    "1. If she (worked/had worked) hard, she would have succeeded. -> Answer: had worked.",
+                    "2. Unless you (do not work/work) hard, you cannot pass. -> Answer: work ('Unless' is already negative)."
+                ]
+            },
+            {
+                id: 14,
+                initial: "P",
+                title: "Phrasal Verb",
+                classes: 1,
+                category: "vocab",
+                accent: "rose",
+                summary: "Essential Verb + Preposition/Adverb combinations (Look, Put, Call, Take, Give, Break, Bring) that completely alter the base verb's meaning.",
+                slides: [
+                    {
+                        heading: "Must-Know 'LOOK' & 'PUT' Phrasal Verbs",
+                        points: [
+                            "Look after: Take care of | Look into: Investigate | Look up to: Respect/Admire | Look down upon: Hate/Despise.",
+                            "Put off: Postpone | Put out: Extinguish (fire) | Put up with: Tolerate."
+                        ],
+                        example: "Correct: The committee is looking into the matter. | Never look down upon the poor."
+                    },
+                    {
+                        heading: "Must-Know 'CALL', 'GIVE' & 'BREAK' Phrasal Verbs",
+                        points: [
+                            "Call off: Cancel | Call on: Visit a person | Call at: Visit a place.",
+                            "Give up: Quit/Surrender | Give in: Yield/Agree under pressure.",
+                            "Break into: Enter by force | Break out: Spread suddenly (epidemic/fire)."
+                        ],
+                        example: "Correct: The workers called off the strike. | Cholera has broken out in the village."
+                    },
+                    {
+                        heading: "Separable vs. Inseparable Phrasal Verbs",
+                        points: [
+                            "When the object of a separable phrasal verb is a pronoun (it, them, him), it MUST go between the verb and particle."
+                        ],
+                        example: "Correct: Turn it off. (Incorrect: Turn off it)."
+                    }
+                ],
+                practice: [
+                    "1. I cannot ____ his rude behavior anymore. (put out / put up with) -> Answer: put up with.",
+                    "2. Please ____ the lamp before sleeping. (put out / put off) -> Answer: put out."
+                ]
+            },
+            {
+                id: 15,
+                initial: "P",
+                title: "Preposition",
+                classes: 2,
+                category: "core",
+                accent: "indigo",
+                summary: "Prepositions of Time, Place, and Direction (In/Into, On/Upon, Between/Among, Beside/Besides, By/With) plus Fixed Prepositions and No-Preposition verbs.",
+                slides: [
+                    {
+                        heading: "Confusing Preposition Pairs",
+                        points: [
+                            "Between (two entities or mutual relationship) vs. Among (more than two).",
+                            "Beside (by the side of) vs. Besides (in addition to).",
+                            "By (agent/doer) vs. With (instrument/tool)."
+                        ],
+                        example: "Correct: The snake was killed by the farmer with a stick."
+                    },
+                    {
+                        heading: "High-Frequency Fixed Prepositions",
+                        points: [
+                            "Abide by, Accused of, Afraid of, Congratulate on, Consist of, Comprise (no preposition).",
+                            "Prefer to, Prevent from, Fond of, Die of (disease), Die from (cause like overeating/wound)."
+                        ],
+                        example: "Correct: He died of cancer. | She prevented me from going there."
+                    },
+                    {
+                        heading: "Verbs That Take NO Preposition in Active Voice",
+                        points: [
+                            "Discuss, Describe, Explain, Emphasize, Enter (a place), Resemble, Attack, Order, Comprise, Investigate."
+                        ],
+                        example: "Incorrect: We discussed about the plan. -> Correct: We discussed the plan."
+                    }
+                ],
+                practice: [
+                    "1. Distribute these sweets (between/among) the four children. -> Answer: among.",
+                    "2. She resembles (to/with/no preposition) her mother. -> Answer: no preposition."
+                ]
+            },
+            {
+                id: 16,
+                initial: "C",
+                title: "Conjunction",
+                classes: 2,
+                category: "core",
+                accent: "emerald",
+                summary: "Coordinating, Subordinating, and Correlative Conjunctions (Hardly...when, No sooner...than, Lest...should, Both...and, Although...yet).",
+                slides: [
+                    {
+                        heading: "Mandatory Correlative Conjunction Pairs",
+                        points: [
+                            "Hardly / Scarcely ... when (never 'than').",
+                            "No sooner ... than (never 'when' or 'then').",
+                            "Both ... and (never 'as well as').",
+                            "Lest ... should (always positive verb after 'lest')."
+                        ],
+                        example: "Correct: Walk carefully lest you should fall. | Hardly had I reached the station when the train left."
+                    },
+                    {
+                        heading: "Inversion with Negative Adverbs/Conjunctions",
+                        points: [
+                            "When a sentence starts with 'Hardly', 'Scarcely', 'Seldom', or 'No sooner', use interrogative helper order (Auxiliary + Subject + Main Verb)."
+                        ],
+                        example: "Correct: No sooner did the bell ring than the students ran out."
+                    },
+                    {
+                        heading: "Although / Though & Unless / Until",
+                        points: [
+                            "'Although/Though' is followed by 'yet' or a comma (never 'but').",
+                            "'Until' denotes time; 'Unless' denotes condition."
+                        ],
+                        example: "Correct: Though he is poor, yet he is honest."
+                    }
+                ],
+                practice: [
+                    "1. Scarcely had he stepped out (than/when) it started raining. -> Answer: when.",
+                    "2. Wait here (unless/until) I return. -> Answer: until."
+                ]
+            },
+            {
+                id: 17,
+                initial: "C",
+                title: "Cohesive Devices",
+                classes: 2,
+                category: "vocab",
+                accent: "teal",
+                summary: "Discourse markers and transitional linkers for Addition, Contrast, Cause-Effect, Illustration, and Para-Jumble / Cloze Test coherence.",
+                slides: [
+                    {
+                        heading: "What Are Cohesive Devices?",
+                        points: [
+                            "Words or phrases that link sentences and paragraphs logically so ideas flow smoothly.",
+                            "Essential for Cloze Tests, Sentence Rearrangement (PQRS), and Essay Writing."
+                        ],
+                        example: "Categories: Addition, Contrast, Cause & Effect, Sequence, Emphasis."
+                    },
+                    {
+                        heading: "Functional Categories of Linkers",
+                        points: [
+                            "Addition: Furthermore, Moreover, In addition, Additionally.",
+                            "Contrast: However, Nevertheless, On the other hand, Conversely, Nonetheless.",
+                            "Cause & Effect: Consequently, Therefore, Hence, Thus, As a result."
+                        ],
+                        example: "Sentence: The roads were icy; consequently, several flights were delayed."
+                    },
+                    {
+                        heading: "Para-Jumble Solving Clues via Cohesive Devices",
+                        points: [
+                            "A sentence starting with 'However', 'Therefore', or 'Moreover' is almost never the opening sentence of a paragraph.",
+                            "Pronouns (this, these, such, they) refer back to a noun introduced in the preceding sentence."
+                        ],
+                        example: "Rule: Noun introduction comes first -> Cohesive pronoun/linker follows."
+                    }
+                ],
+                practice: [
+                    "1. He did not study well; ____, he failed the test. (However / Consequently) -> Answer: Consequently.",
+                    "2. The weather was terrible; ____, we decided to continue our trek. (Nevertheless / Therefore) -> Answer: Nevertheless."
+                ]
+            },
+            {
+                id: 18,
+                initial: "P",
+                title: "Punctuations",
+                classes: 2,
+                category: "core",
+                accent: "slate",
+                summary: "Standard rules for Comma, Semicolon, Colon, Apostrophe, Hyphen, Dash, Quotation Marks, and Capitalization.",
+                slides: [
+                    {
+                        heading: "Comma (,) vs. Semicolon (;)",
+                        points: [
+                            "Comma separates items in a list, introductory phrases, and non-essential clauses.",
+                            "Semicolon joins two closely related independent clauses without a coordinating conjunction."
+                        ],
+                        example: "Correct: I came, I saw, I conquered. | She loves classical music; her brother prefers rock."
+                    },
+                    {
+                        heading: "Colon (:) vs. Hyphen (-)",
+                        points: [
+                            "Colon introduces a formal list, explanation, or quotation after a complete clause.",
+                            "Hyphen joins compound modifiers before a noun (e.g., well-known author, five-year-old boy)."
+                        ],
+                        example: "Correct: Bring three items: a pen, a notebook, and an ID card."
+                    },
+                    {
+                        heading: "Contractions vs. Possessive Pronouns",
+                        points: [
+                            "It's = It is / It has | Its = Possessive determiner (no apostrophe).",
+                            "Who's = Who is | Whose = Possessive pronoun."
+                        ],
+                        example: "Correct: The dog wagged its tail because it's happy."
+                    }
+                ],
+                practice: [
+                    "1. Punctuate: 'The girl who is wearing a red dress is my sister.' (Essential clause -> No commas needed).",
+                    "2. Choose: (Its/It's) a wonderful day today. -> Answer: It's."
+                ]
+            },
+            {
+                id: 19,
+                initial: "R",
+                title: "Reading Comprehension",
+                classes: 2,
+                category: "vocab",
+                accent: "blue",
+                summary: "Active reading frameworks, identifying Main Idea, Author's Tone, Inference vs. Fact questions, and time-saving skimming/scanning.",
+                slides: [
+                    {
+                        heading: "4-Step Passage Attack Strategy",
+                        points: [
+                            "Step 1: Read the questions first (keywords only) to set a mental radar.",
+                            "Step 2: Read the 1st and last paragraphs carefully to grasp the Central Theme.",
+                            "Step 3: Map structural shifts ('But', 'However', 'Yet') where the author's real opinion lies."
+                        ],
+                        example: "Tip: Never bring outside knowledge into RC; stick 100% to passage evidence."
+                    },
+                    {
+                        heading: "Decoding Author's Tone & Attitude",
+                        points: [
+                            "Critical / Condemning: Uses harsh negative words pointing out flaws.",
+                            "Objective / Analytical: Presents balanced facts and data without emotion.",
+                            "Laudatory / Optimistic: Praises achievements or expresses hope."
+                        ],
+                        example: "Extreme words in options ('always', 'never', 'only', 'completely') are usually trap answers."
+                    },
+                    {
+                        heading: "Fact vs. Inference Questions",
+                        points: [
+                            "Fact questions are directly stated in the text.",
+                            "Inference questions ask what must be logically true based on the given facts without over-assuming."
+                        ],
+                        example: "Formula: Passage Fact + Logical Deduction = Valid Inference."
+                    }
+                ],
+                practice: [
+                    "1. Which option should be eliminated first in Main Idea questions? -> Answer: Options that are too narrow (only a minor detail) or out of scope.",
+                    "2. When an author uses statistics and neutral verbs, the tone is ____. -> Answer: Objective / Informative."
+                ]
+            },
+            {
+                id: 20,
+                initial: "S",
+                title: "Sequence of Tense",
+                classes: 1,
+                category: "syntax",
+                accent: "violet",
+                summary: "Subordinate clause tense alignment rules: how the tense of the Principal Clause governs the tense of the Subordinate Clause.",
+                slides: [
+                    {
+                        heading: "Primary Rule of Sequence of Tense",
+                        points: [
+                            "If the Principal Clause is in the Past Tense, the Subordinate Clause MUST also be in the Past Tense.",
+                            "Example: Simple Past in main clause -> Past Simple, Past Continuous, or Past Perfect in subordinate clause."
+                        ],
+                        example: "Correct: He told me that he had completed his assignment."
+                    },
+                    {
+                        heading: "Three Major Exceptions to the Past Rule",
+                        points: [
+                            "1. Universal Truth / Habitual Fact: Subordinate clause stays in Simple Present.",
+                            "2. Comparison ('than' / 'as'): Subordinate clause can take any tense required by sense.",
+                            "3. Adjective Clause: Can take any tense appropriate to the context."
+                        ],
+                        example: "Correct: Galileo proved that the Earth moves around the Sun. | He helped me more than he helps his own brother."
+                    },
+                    {
+                        heading: "Present or Future Principal Clause Rule",
+                        points: [
+                            "If the Principal Clause is in the Present or Future Tense, the Subordinate Clause can be in ANY tense (Present, Past, or Future) according to meaning."
+                        ],
+                        example: "Correct: She says that she was ill yesterday. / She will say that she works hard."
+                    }
+                ],
+                practice: [
+                    "1. He worked hard so that he (may/might) pass. -> Answer: might ('so that' after Past Tense takes 'might').",
+                    "2. My teacher said that honesty (is/was) the best policy. -> Answer: is (Proverb/Universal truth)."
+                ]
+            },
+            {
+                id: 21,
+                initial: "A",
+                title: "Adverb",
+                classes: 3,
+                category: "core",
+                accent: "amber",
+                summary: "Types of Adverbs, MPT Order (Manner -> Place -> Time), Inversion after negative adverbs (Seldom, Never, Hardly), and Fairly vs. Rather / Too vs. Very.",
+                slides: [
+                    {
+                        heading: "MPT Sequence of Adverbs",
+                        points: [
+                            "When multiple adverbs appear in a sentence, follow the order: Manner -> Place -> Time (MPT).",
+                            "Exception: With verbs of movement (go, come, arrive), Place comes before Manner (PMT)."
+                        ],
+                        example: "Correct: She sang beautifully (M) in the hall (P) last night (T)."
+                    },
+                    {
+                        heading: "Law of Inversion with Negative Adverbs",
+                        points: [
+                            "When a sentence starts with Seldom, Never, Hardly, Scarcely, Rarely, or No sooner, place the helping verb BEFORE the subject."
+                        ],
+                        example: "Correct: Seldom have I seen such a breathtaking view."
+                    },
+                    {
+                        heading: "Key Adverb Pairs: Too/Very & Fairly/Rather",
+                        points: [
+                            "'Fairly' is used with pleasant/favorable adjectives; 'Rather' is used with unfavorable/unpleasant adjectives.",
+                            "'Too...to' expresses a negative result; 'Very' simply intensifies."
+                        ],
+                        example: "Correct: The tea is fairly hot (pleasant) vs. The tea is rather hot (too hot to drink)."
+                    }
+                ],
+                practice: [
+                    "1. He is (too/very) glad to meet you. -> Answer: very (glad is positive).",
+                    "2. Never I have seen such a mess. -> Error: Never have I seen such a mess."
+                ]
+            },
+            {
+                id: 22,
+                initial: "M",
+                title: "Miscellaneous",
+                classes: 1,
+                category: "vocab",
+                accent: "purple",
+                summary: "High-scoring exam boosters: Question Tags, Superfluous Expressions (Slang/Redundancy), One-Word Substitution, and Confusing Homonyms.",
+                slides: [
+                    {
+                        heading: "Golden Rules of Question Tags",
+                        points: [
+                            "Positive statement -> Negative tag | Negative statement -> Positive tag.",
+                            "Always use a pronoun (never a noun) in the tag, and use contracted forms (isn't, aren't, didn't).",
+                            "Special cases: 'I am' -> 'aren't I?' | 'Let's' -> 'shall we?'"
+                        ],
+                        example: "Correct: I am right, aren't I? | Let's go for a walk, shall we?"
+                    },
+                    {
+                        heading: "Superfluous & Redundant Expressions to Avoid",
+                        points: [
+                            "Avoid: Return back (use 'return'), Repeat again (use 'repeat'), Cousin brother/sister (use 'cousin'), Final conclusion (use 'conclusion'), Mutual friend (use 'common friend')."
+                        ],
+                        example: "Incorrect: Please repeat the question again. -> Correct: Please repeat the question."
+                    },
+                    {
+                        heading: "Frequently Confused Word Pairs",
+                        points: [
+                            "Affect (Verb: to influence) vs. Effect (Noun: result).",
+                            "Principal (Head / Main) vs. Principle (Moral rule / Law).",
+                            "Stationary (Not moving) vs. Stationery (Writing materials)."
+                        ],
+                        example: "Correct: Hard work always produces a positive effect."
+                    }
+                ],
+                practice: [
+                    "1. Nobody called yesterday, ____? -> Answer: did they? ('Nobody' is negative and takes 'they' in tags).",
+                    "2. Spot the redundancy: 'Suppose if it rains, what shall we do?' -> Error: Remove either 'Suppose' or 'if'."
+                ]
+            }
+        ];
+
+        // App State
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let completedChapters = JSON.parse(localStorage.getItem('ps_grammar_completed') || '[]');
+        let activeChapter = null;
+        let currentSlideIndex = 0;
+
+        // Color card & badge themes for vibrant colorful boxes (Light & Dark Mode)
+        const cardThemes = {
+            indigo: {
+                card: "bg-gradient-to-br from-indigo-50 via-white to-blue-50/80 dark:from-indigo-950/60 dark:via-slate-900 dark:to-blue-950/40 border-indigo-200/80 dark:border-indigo-800/60",
+                topBar: "from-indigo-500 to-blue-600",
+                badge: "bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-indigo-500/30",
+                chapterTag: "text-indigo-700 dark:text-indigo-300 bg-indigo-100/80 dark:bg-indigo-900/60"
+            },
+            blue: {
+                card: "bg-gradient-to-br from-sky-50 via-white to-cyan-50/80 dark:from-sky-950/60 dark:via-slate-900 dark:to-cyan-950/40 border-sky-200/80 dark:border-sky-800/60",
+                topBar: "from-sky-500 to-cyan-600",
+                badge: "bg-gradient-to-br from-sky-600 to-cyan-600 text-white shadow-sky-500/30",
+                chapterTag: "text-sky-700 dark:text-sky-300 bg-sky-100/80 dark:bg-sky-900/60"
+            },
+            violet: {
+                card: "bg-gradient-to-br from-violet-50 via-white to-purple-50/80 dark:from-violet-950/60 dark:via-slate-900 dark:to-purple-950/40 border-violet-200/80 dark:border-violet-800/60",
+                topBar: "from-violet-500 to-purple-600",
+                badge: "bg-gradient-to-br from-violet-600 to-purple-600 text-white shadow-violet-500/30",
+                chapterTag: "text-violet-700 dark:text-violet-300 bg-violet-100/80 dark:bg-violet-900/60"
+            },
+            emerald: {
+                card: "bg-gradient-to-br from-emerald-50 via-white to-teal-50/80 dark:from-emerald-950/60 dark:via-slate-900 dark:to-teal-950/40 border-emerald-200/80 dark:border-emerald-800/60",
+                topBar: "from-emerald-500 to-teal-600",
+                badge: "bg-gradient-to-br from-emerald-600 to-teal-600 text-white shadow-emerald-500/30",
+                chapterTag: "text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-900/60"
+            },
+            teal: {
+                card: "bg-gradient-to-br from-teal-50 via-white to-emerald-50/80 dark:from-teal-950/60 dark:via-slate-900 dark:to-emerald-950/40 border-teal-200/80 dark:border-teal-800/60",
+                topBar: "from-teal-500 to-emerald-600",
+                badge: "bg-gradient-to-br from-teal-600 to-emerald-600 text-white shadow-teal-500/30",
+                chapterTag: "text-teal-700 dark:text-teal-300 bg-teal-100/80 dark:bg-teal-900/60"
+            },
+            rose: {
+                card: "bg-gradient-to-br from-rose-50 via-white to-pink-50/80 dark:from-rose-950/60 dark:via-slate-900 dark:to-pink-950/40 border-rose-200/80 dark:border-rose-800/60",
+                topBar: "from-rose-500 to-pink-600",
+                badge: "bg-gradient-to-br from-rose-600 to-pink-600 text-white shadow-rose-500/30",
+                chapterTag: "text-rose-700 dark:text-rose-300 bg-rose-100/80 dark:bg-rose-900/60"
+            },
+            amber: {
+                card: "bg-gradient-to-br from-amber-50 via-white to-orange-50/80 dark:from-amber-950/60 dark:via-slate-900 dark:to-orange-950/40 border-amber-200/80 dark:border-amber-800/60",
+                topBar: "from-amber-500 to-orange-500",
+                badge: "bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-amber-500/30",
+                chapterTag: "text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-900/60"
+            },
+            cyan: {
+                card: "bg-gradient-to-br from-cyan-50 via-white to-sky-50/80 dark:from-cyan-950/60 dark:via-slate-900 dark:to-sky-950/40 border-cyan-200/80 dark:border-cyan-800/60",
+                topBar: "from-cyan-500 to-blue-600",
+                badge: "bg-gradient-to-br from-cyan-600 to-blue-600 text-white shadow-cyan-500/30",
+                chapterTag: "text-cyan-700 dark:text-cyan-300 bg-cyan-100/80 dark:bg-cyan-900/60"
+            },
+            purple: {
+                card: "bg-gradient-to-br from-purple-50 via-white to-fuchsia-50/80 dark:from-purple-950/60 dark:via-slate-900 dark:to-fuchsia-950/40 border-purple-200/80 dark:border-purple-800/60",
+                topBar: "from-purple-500 to-fuchsia-600",
+                badge: "bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white shadow-purple-500/30",
+                chapterTag: "text-purple-700 dark:text-purple-300 bg-purple-100/80 dark:bg-purple-900/60"
+            },
+            fuchsia: {
+                card: "bg-gradient-to-br from-fuchsia-50 via-white to-pink-50/80 dark:from-fuchsia-950/60 dark:via-slate-900 dark:to-pink-950/40 border-fuchsia-200/80 dark:border-fuchsia-800/60",
+                topBar: "from-fuchsia-500 to-pink-600",
+                badge: "bg-gradient-to-br from-fuchsia-600 to-pink-600 text-white shadow-fuchsia-500/30",
+                chapterTag: "text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-100/80 dark:bg-fuchsia-900/60"
+            },
+            orange: {
+                card: "bg-gradient-to-br from-orange-50 via-white to-amber-50/80 dark:from-orange-950/60 dark:via-slate-900 dark:to-amber-950/40 border-orange-200/80 dark:border-orange-800/60",
+                topBar: "from-orange-500 to-red-500",
+                badge: "bg-gradient-to-br from-orange-500 to-red-600 text-white shadow-orange-500/30",
+                chapterTag: "text-orange-700 dark:text-orange-300 bg-orange-100/80 dark:bg-orange-900/60"
+            },
+            sky: {
+                card: "bg-gradient-to-br from-sky-50 via-white to-indigo-50/80 dark:from-sky-950/60 dark:via-slate-900 dark:to-indigo-950/40 border-sky-200/80 dark:border-sky-800/60",
+                topBar: "from-sky-500 to-indigo-600",
+                badge: "bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-sky-500/30",
+                chapterTag: "text-sky-700 dark:text-sky-300 bg-sky-100/80 dark:bg-sky-900/60"
+            },
+            slate: {
+                card: "bg-gradient-to-br from-slate-100 via-white to-indigo-50/70 dark:from-slate-800/80 dark:via-slate-900 dark:to-indigo-950/40 border-slate-300/80 dark:border-slate-700",
+                topBar: "from-slate-600 to-indigo-600",
+                badge: "bg-gradient-to-br from-slate-700 to-indigo-700 text-white shadow-slate-500/30",
+                chapterTag: "text-slate-700 dark:text-slate-300 bg-slate-200/80 dark:bg-slate-800"
+            }
+        };
+
+        // Day / Night Theme Toggle Logic
+        function initTheme() {
+            const savedTheme = localStorage.getItem('ps_grammar_theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+                updateThemeUI(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateThemeUI(false);
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('ps_grammar_theme', isDark ? 'dark' : 'light');
+            updateThemeUI(isDark);
+            showToast(isDark ? 'Night Mode Activated' : 'Day Mode Activated');
+        }
+
+        function updateThemeUI(isDark) {
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            if (icon && label) {
+                icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+                label.textContent = isDark ? 'Day' : 'Night';
+                lucide.createIcons();
+            }
+        }
+
+        // Initialize App
+        function init() {
+            initTheme();
+            updateStats();
+            renderChapters();
+            setupEventListeners();
+            lucide.createIcons();
+        }
+
+        // Update Top Stats
+        function updateStats() {
+            const totalChapters = grammarChapters.length;
+            const pct = Math.round((completedChapters.length / totalChapters) * 100);
+
+            document.getElementById('total-chapters-stat').textContent = totalChapters;
+            document.getElementById('completed-count-stat').textContent = `${pct}%`;
+        }
+
+        // Render Chapter Boxes
+        function renderChapters() {
+            const grid = document.getElementById('chapters-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            const filtered = grammarChapters.filter(ch => {
+                const fullHeading = `chapter - ${ch.id} ${ch.title}`.toLowerCase();
+                const matchesSearch = fullHeading.includes(currentSearch.toLowerCase()) ||
+                                      ch.summary.toLowerCase().includes(currentSearch.toLowerCase());
+                if (!matchesSearch) return false;
+
+                if (currentFilter === 'all') return true;
+                if (currentFilter === 'completed') return completedChapters.includes(ch.id);
+                return ch.category === currentFilter;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map((ch) => {
+                const isDone = completedChapters.includes(ch.id);
+                const theme = cardThemes[ch.accent] || cardThemes.indigo;
+
+                return `
+                <article class="group relative rounded-3xl border ${isDone ? 'border-emerald-400 ring-2 ring-emerald-400/40' : ''} ${theme.card} shadow-md hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                    <!-- Colorful Top Gradient Strip -->
+                    <div class="h-2 w-full bg-gradient-to-r ${theme.topBar}"></div>
+
+                    <div class="p-6">
+                        <!-- Top Row: Initial Badge, Chapter Pill & Completion Toggle -->
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl ${theme.badge} font-extrabold text-xl flex items-center justify-center shadow-lg shrink-0">
+                                    ${ch.initial}
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wide ${theme.chapterTag}">
+                                    Chapter - ${ch.id}
+                                </span>
+                            </div>
+
+                            <!-- Mark Completed Checkbox Button -->
+                            <button 
+                                onclick="toggleComplete(${ch.id})"
+                                title="${isDone ? 'Marked as Completed' : 'Mark Chapter as Completed'}"
+                                class="p-2 rounded-xl border transition cursor-pointer ${isDone ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm' : 'bg-white/80 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-indigo-600 dark:hover:text-amber-400'}"
+                            >
+                                <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+
+                        <!-- Chapter Title & Brief Description -->
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-amber-300 transition-colors leading-snug">
+                            Chapter - ${ch.id} ${ch.title}
+                        </h2>
+                        <p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                            ${ch.summary}
+                        </p>
+                    </div>
+
+                    <!-- Two Interactive Action Links: PPT Notes & Printable PDF -->
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="grid grid-cols-2 gap-3">
+                            <button 
+                                onclick="openPptModal(${ch.id})"
+                                class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs transition-all duration-200 shadow-md shadow-amber-500/20 cursor-pointer"
+                            >
+                                <i data-lucide="presentation" class="w-4 h-4 shrink-0"></i>
+                                <span>PPT Notes</span>
+                            </button>
+
+                            <button 
+                                onclick="openPdfModal(${ch.id})"
+                                class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-xs transition-all duration-200 shadow-md shadow-rose-500/20 cursor-pointer"
+                            >
+                                <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+                                <span>Printable PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Toggle Chapter Completion
+        function toggleComplete(id) {
+            const index = completedChapters.indexOf(id);
+            const ch = grammarChapters.find(c => c.id === id);
+            if (index === -1) {
+                completedChapters.push(id);
+                showToast(`Completed: ${ch.title}`);
+            } else {
+                completedChapters.splice(index, 1);
+                showToast(`Unmarked: ${ch.title}`);
+            }
+            localStorage.setItem('ps_grammar_completed', JSON.stringify(completedChapters));
+            updateStats();
+            renderChapters();
+        }
+
+        // PPT Notes Modal Controls
+        function openPptModal(chapterId) {
+            activeChapter = grammarChapters.find(c => c.id === chapterId);
+            if (!activeChapter) return;
+
+            currentSlideIndex = 0;
+            document.getElementById('ppt-badge').textContent = activeChapter.initial;
+            document.getElementById('ppt-modal-title').textContent = `Chapter - ${activeChapter.id} ${activeChapter.title}`;
+
+            renderSlide();
+            document.getElementById('ppt-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function renderSlide() {
+            if (!activeChapter) return;
+            const slides = activeChapter.slides;
+            const slide = slides[currentSlideIndex];
+
+            document.getElementById('slide-indicator').textContent = `Slide ${currentSlideIndex + 1} of ${slides.length}`;
+            document.getElementById('slide-heading').textContent = slide.heading;
+            document.getElementById('slide-body').innerHTML = slide.points.map(pt => `
+                <div class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 shrink-0"></span>
+                    <span>${pt}</span>
+                </div>
+            `).join('');
+            document.getElementById('slide-example').textContent = slide.example;
+
+            // Update dots
+            const dotsContainer = document.getElementById('slide-dots');
+            dotsContainer.innerHTML = slides.map((_, idx) => `
+                <button 
+                    onclick="goToSlide(${idx})" 
+                    class="h-2 rounded-full transition-all ${idx === currentSlideIndex ? 'w-8 bg-amber-400' : 'w-2 bg-slate-600 hover:bg-slate-500'}"
+                    aria-label="Go to slide ${idx + 1}"
+                ></button>
+            `).join('');
+
+            // Button states
+            document.getElementById('prev-slide-btn').disabled = currentSlideIndex === 0;
+            document.getElementById('next-slide-btn').disabled = currentSlideIndex === slides.length - 1;
+        }
+
+        function changeSlide(delta) {
+            if (!activeChapter) return;
+            const nextIndex = currentSlideIndex + delta;
+            if (nextIndex >= 0 && nextIndex < activeChapter.slides.length) {
+                currentSlideIndex = nextIndex;
+                renderSlide();
+            }
+        }
+
+        function goToSlide(idx) {
+            currentSlideIndex = idx;
+            renderSlide();
+        }
+
+        function closePptModal() {
+            document.getElementById('ppt-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function switchPptToPdf() {
+            if (!activeChapter) return;
+            const id = activeChapter.id;
+            closePptModal();
+            openPdfModal(id);
+        }
+
+        // Printable PDF Modal Controls
+        function openPdfModal(chapterId) {
+            activeChapter = grammarChapters.find(c => c.id === chapterId);
+            if (!activeChapter) return;
+
+            document.getElementById('pdf-doc-title').textContent = `Chapter - ${activeChapter.id} ${activeChapter.title}`;
+            document.getElementById('pdf-doc-summary').textContent = activeChapter.summary;
+
+            // Populate structured notes
+            const rulesContainer = document.getElementById('pdf-rules-container');
+            rulesContainer.innerHTML = activeChapter.slides.map((s, idx) => `
+                <div class="border border-slate-200 rounded-xl p-4 bg-white">
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">${idx + 1}. ${s.heading}</h4>
+                    <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 mb-3">
+                        ${s.points.map(p => `<li>${p}</li>`).join('')}
+                    </ul>
+                    <div class="bg-slate-100 rounded-lg px-3 py-2 text-xs font-mono text-slate-800 border-l-2 border-indigo-600">
+                        <strong>Example:</strong> ${s.example}
+                    </div>
+                </div>
+            `).join('');
+
+            // Populate Practice Box
+            const practiceBox = document.getElementById('pdf-practice-box');
+            practiceBox.innerHTML = activeChapter.practice.map(item => `
+                <p class="leading-relaxed">${item}</p>
+            `).join('');
+
+            document.getElementById('pdf-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closePdfModal() {
+            document.getElementById('pdf-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function triggerPrintPdf() {
+            showToast("Opening Print / Save as PDF dialog...");
+            setTimeout(() => {
+                window.print();
+            }, 300);
+        }
+
+        // Filter & Search Listeners
+        function setupEventListeners() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value;
+                renderChapters();
+            });
+
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-amber-400', 'text-slate-950', 'active');
+                        b.classList.add('bg-white/10', 'text-slate-200');
+                    });
+                    btn.classList.remove('bg-white/10', 'text-slate-200');
+                    btn.classList.add('bg-amber-400', 'text-slate-950', 'active');
+
+                    currentFilter = btn.dataset.filter;
+                    renderChapters();
+                });
+            });
+
+            // Keyboard Navigation for PPT Modal & Escape Key
+            document.addEventListener('keydown', (e) => {
+                const pptOpen = !document.getElementById('ppt-modal').classList.contains('hidden');
+                const pdfOpen = !document.getElementById('pdf-modal').classList.contains('hidden');
+
+                if (e.key === 'Escape') {
+                    if (pptOpen) closePptModal();
+                    if (pdfOpen) closePdfModal();
+                } else if (pptOpen) {
+                    if (e.key === 'ArrowRight') changeSlide(1);
+                    if (e.key === 'ArrowLeft') changeSlide(-1);
+                }
+            });
+        }
+
+        function resetFilters() {
+            currentSearch = '';
+            currentFilter = 'all';
+            document.getElementById('search-input').value = '';
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-amber-400', 'text-slate-950', 'active');
+                b.classList.add('bg-white/10', 'text-slate-200');
+            });
+            const allBtn = document.querySelector('[data-filter="all"]');
+            allBtn.classList.remove('bg-white/10', 'text-slate-200');
+            allBtn.classList.add('bg-amber-400', 'text-slate-950', 'active');
+            renderChapters();
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Boot Portal
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
