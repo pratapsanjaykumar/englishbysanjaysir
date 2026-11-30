@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete English Grammar Notes: Noun (By Pratap Sanjay Sir)</title>
+  <!-- Load Google Fonts: Kalam (Handwritten Pen Style) & Nunito (Clean Modern Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            hand: ['Kalam', 'cursive'],
+            body: ['Nunito', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Base Typography & Pen-Note Aesthetics */
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-size: 19px;
+      line-height: 1.7;
+      color: #1e293b;
+      background-color: #f4f6fb;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .font-hand {
+      font-family: 'Kalam', cursive;
+    }
+
+    /* Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Notebook Card Shadow */
+    .note-card {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 25px -5px rgba(30, 41, 59, 0.08), 0 4px 10px -2px rgba(30, 41, 59, 0.04);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .note-card:hover {
+      box-shadow: 0 14px 30px -5px rgba(30, 41, 59, 0.12);
+    }
+
+    /* Table Styling */
+    .styled-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .styled-table th {
+      font-family: 'Kalam', cursive;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      padding: 0.85rem 1rem;
+      text-align: left;
+    }
+
+    .styled-table td {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .styled-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* Print Media Queries for Clean, Professional PDF Output */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm 14mm 12mm;
+      }
+
+      /* Running footer on every printed page */
+      .print-page-footer {
+        display: block !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: 'Kalam', cursive, sans-serif;
+        font-size: 11pt;
+        font-weight: 700;
+        color: #1e3a8a !important;
+        background: #ffffff !important;
+        border-top: 0.8pt solid #cbd5e1;
+        padding: 3pt 0;
+        z-index: 9999;
+      }
+
+      .print-wrapper-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+
+      .print-footer-spacer {
+        height: 22pt !important;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-sizing: border-box !important;
+      }
+
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+        font-size: 11.5pt !important;
+        line-height: 1.45 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      /* Hide all UI controls, navbars, and print buttons */
+      .no-print {
+        display: none !important;
+      }
+
+      /* Reset containers to full width */
+      .print-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-container > * + * {
+        margin-top: 12pt !important;
+      }
+
+      section {
+        margin-bottom: 12pt !important;
+      }
+
+      /* Clean white backgrounds & crisp borders for print - allow natural page flow */
+      .note-card {
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: 1.2pt solid #334155 !important;
+        border-radius: 6pt !important;
+        margin-bottom: 10pt !important;
+        padding: 10pt 12pt !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .hero-banner {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 2pt solid #1e3a8a !important;
+        border-radius: 8pt !important;
+        box-shadow: none !important;
+        padding: 12pt 14pt !important;
+        margin-bottom: 12pt !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .hero-banner h1 {
+        font-size: 20pt !important;
+        line-height: 1.25 !important;
+      }
+
+      .hero-banner p {
+        font-size: 12pt !important;
+      }
+
+      .hero-banner * {
+        color: #000000 !important;
+      }
+
+      .module-header {
+        background: #e2e8f0 !important;
+        color: #000000 !important;
+        border: 1.5pt solid #0f172a !important;
+        border-radius: 6pt !important;
+        padding: 7pt 11pt !important;
+        margin-bottom: 8pt !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .module-header h2 {
+        font-size: 16pt !important;
+        line-height: 1.25 !important;
+      }
+
+      .module-header * {
+        color: #000000 !important;
+      }
+
+      h1, h2, h3, h4, h5 {
+        color: #000000 !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      h3 {
+        font-size: 14.5pt !important;
+        margin-bottom: 5pt !important;
+      }
+
+      h4 {
+        font-size: 13pt !important;
+        margin-bottom: 4pt !important;
+      }
+
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+
+      li {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .highlight-box {
+        background: #f8fafc !important;
+        border: 1pt solid #64748b !important;
+        border-left: 4pt solid #0f172a !important;
+        border-radius: 5pt !important;
+        padding: 8pt 10pt !important;
+        margin-bottom: 8pt !important;
+        color: #000000 !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      /* Prevent horizontal overflow and force proper grid columns in print */
+      .overflow-x-auto {
+        overflow: visible !important;
+      }
+
+      .grid {
+        display: grid !important;
+        gap: 6pt !important;
+      }
+
+      .styled-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border: 1.2pt solid #000000 !important;
+        border-radius: 4pt !important;
+        font-size: 10.5pt !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .styled-table thead {
+        display: table-header-group !important;
+      }
+
+      .styled-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .styled-table th {
+        background-color: #e2e8f0 !important;
+        color: #000000 !important;
+        font-size: 11.5pt !important;
+        padding: 5pt 7pt !important;
+        border-bottom: 1.2pt solid #000000 !important;
+        word-wrap: break-word !important;
+      }
+
+      .styled-table td {
+        color: #000000 !important;
+        padding: 4.5pt 7pt !important;
+        border-top: 0.8pt solid #94a3b8 !important;
+        word-wrap: break-word !important;
+      }
+
+      .badge-wrong {
+        border: 1pt solid #991b1b !important;
+        background: #ffffff !important;
+        color: #991b1b !important;
+        padding: 1pt 4pt !important;
+        font-size: 9.5pt !important;
+      }
+
+      .badge-correct {
+        border: 1pt solid #065f46 !important;
+        background: #ffffff !important;
+        color: #065f46 !important;
+        padding: 1pt 4pt !important;
+        font-size: 9.5pt !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Running Footer for Every Printed Page -->
+  <div class="print-page-footer hidden">
+    English Grammar by Pratap Sanjay Sir
+  </div>
+
+  <table class="print-wrapper-table w-full">
+    <tbody>
+      <tr>
+        <td class="p-0">
+
+  <!-- Main Study Notes Container -->
+  <main class="print-container max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Hero Title Banner -->
+    <section class="hero-banner relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white p-7 sm:p-10 shadow-xl border-2 border-indigo-400/30">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="space-y-3">
+          <div class="inline-block px-4 py-1 rounded-full bg-amber-400 text-slate-950 font-hand font-bold text-lg sm:text-xl shadow-sm">
+            ✍️ Complete Handwritten-Style Study Notes
+          </div>
+          <h1 class="font-hand font-bold text-3xl sm:text-5xl text-white tracking-wide leading-tight">
+            COMPLETE ENGLISH GRAMMAR NOTES: <span class="text-amber-300 underline decoration-wavy decoration-orange-400">NOUN</span>
+          </h1>
+          <p class="text-blue-100 text-lg sm:text-xl font-semibold">
+            Class 01 to Class 04 • All Concepts, Rules, Exceptions, Tables & Error Corrections
+          </p>
+          <p class="font-hand text-2xl sm:text-3xl text-amber-300 font-bold pt-1">
+            By Pratap Sanjay Sir
+          </p>
+        </div>
+
+        <!-- Secondary Print Button inside Hero for convenience -->
+        <div class="no-print shrink-0">
+          <button
+            onclick="window.print()"
+            class="w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-lg shadow-lg hover:shadow-xl transition cursor-pointer"
+          >
+            <span>🖨️ Print / Save as PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: NOUN BASICS & CLASSIFICATION (Class 01)                     -->
+    <!-- ===================================================================== -->
+    <section id="module-1" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-blue-700 to-cyan-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🎯 MODULE 1: NOUN BASICS & CLASSIFICATION (Class 01)
+        </h2>
+      </div>
+
+      <!-- 1. Definition & Primary Classification -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-blue-600 space-y-5">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-blue-800">
+          1. What is a Noun?
+        </h3>
+
+        <div class="highlight-box rounded-2xl bg-blue-50 border-2 border-blue-200 border-l-8 border-l-blue-600 p-5">
+          <p class="font-bold text-blue-950 text-lg sm:text-xl">
+            <span class="font-hand text-2xl text-blue-700">📌 Definition:</span> A <span class="text-blue-700 underline decoration-2">Noun</span> is a naming word used for naming anything (person, place, thing, quality, condition, or action).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="highlight-box rounded-2xl bg-emerald-50/80 border border-emerald-200 p-5">
+            <h4 class="font-hand font-bold text-2xl text-emerald-800 mb-1">1. Concrete Noun</h4>
+            <p class="text-slate-800 font-medium">Things that have <strong>physical existence</strong> (can be seen, touched, heard, smelled, or tasted).</p>
+          </div>
+          <div class="highlight-box rounded-2xl bg-purple-50/80 border border-purple-200 p-5">
+            <h4 class="font-hand font-bold text-2xl text-purple-800 mb-1">2. Abstract Noun</h4>
+            <p class="text-slate-800 font-medium">Things that have <strong>no physical existence</strong> (feelings, ideas, qualities, states).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Five Kinds & 3. Countability -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-indigo-600 space-y-6">
+        <div>
+          <h3 class="font-hand font-bold text-2xl sm:text-3xl text-indigo-800 mb-4">
+            2. Five Kinds of Noun
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="rounded-xl bg-blue-50 border border-blue-200 p-3.5 text-center">
+              <span class="font-hand font-bold text-xl text-blue-800 block">1. Proper Noun</span>
+              <span class="text-sm font-bold text-blue-600">(Concrete)</span>
+            </div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-center">
+              <span class="font-hand font-bold text-xl text-emerald-800 block">2. Common Noun</span>
+              <span class="text-sm font-bold text-emerald-600">(Concrete)</span>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-center">
+              <span class="font-hand font-bold text-xl text-amber-800 block">3. Collective Noun</span>
+              <span class="text-sm font-bold text-amber-700">(Concrete)</span>
+            </div>
+            <div class="rounded-xl bg-orange-50 border border-orange-200 p-3.5 text-center">
+              <span class="font-hand font-bold text-xl text-orange-800 block">4. Material Noun</span>
+              <span class="text-sm font-bold text-orange-600">(Concrete)</span>
+            </div>
+            <div class="rounded-xl bg-purple-50 border border-purple-200 p-3.5 text-center">
+              <span class="font-hand font-bold text-xl text-purple-800 block">5. Abstract Noun</span>
+              <span class="text-sm font-bold text-purple-600">(Abstract)</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-hand font-bold text-2xl sm:text-3xl text-indigo-800 mb-3">
+            3. Countability Classification
+          </h3>
+          <p class="mb-3 font-medium text-slate-700">Nouns are also divided into two categories based on countability:</p>
+          <div class="overflow-x-auto">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th class="bg-emerald-600 text-white w-1/2">Countable Nouns <span class="text-sm font-body font-normal">(Can be counted in definite numbers)</span></th>
+                  <th class="bg-orange-600 text-white w-1/2">Uncountable Nouns <span class="text-sm font-body font-normal">(Cannot be counted in numbers)</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Common Noun</strong> <em>(e.g., boy, pen, river)</em></td>
+                  <td><strong>1. Proper Noun</strong> <em>(Originally uncountable)</em></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Collective Noun</strong> <em>(e.g., team, army, jury)</em></td>
+                  <td><strong>2. Material Noun</strong> <em>(e.g., gold, water, milk)</em></td>
+                </tr>
+                <tr>
+                  <td class="text-slate-400">—</td>
+                  <td><strong>3. Abstract Noun</strong> <em>(e.g., honesty, wisdom, love)</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Detailed Breakdown of the 5 Kinds of Noun -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-blue-700 space-y-6">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-blue-900">
+          4. Detailed Breakdown of the 5 Kinds of Noun
+        </h3>
+
+        <!-- A. Proper Noun -->
+        <div class="highlight-box rounded-2xl bg-blue-50/60 border border-blue-200 p-5 space-y-3">
+          <h4 class="font-hand font-bold text-2xl text-blue-800">🔹 A. Proper Noun</h4>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Definition:</strong> The particular name of a specific person, place, or thing <em>(one's own name; one thing at a time)</em>.
+              <div class="mt-1.5 flex flex-wrap gap-2 text-base">
+                <span class="px-3 py-1 rounded-lg bg-white border border-blue-200"><strong>Person:</strong> John, Ashoka, Pratap</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-blue-200"><strong>Place:</strong> Delhi, India, Agra</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-blue-200"><strong>Thing/Book:</strong> <em>Pride and Prejudice</em>, The Taj Mahal</span>
+              </div>
+            </li>
+            <li><strong>Key Rules:</strong>
+              <ol class="list-decimal pl-6 mt-1 space-y-2">
+                <li>The first letter of a Proper Noun is <strong>always capitalized</strong>.</li>
+                <li>Generally, it takes a <strong>Singular Verb</strong> and <strong>no indefinite article</strong> (<em>a/an</em>).
+                  <br><span class="text-blue-900 font-semibold">Example:</span> The Taj Mahal <strong>is</strong> a famous monument in India.
+                </li>
+                <li><strong>Exception (Proper Noun acting as a Common Noun):</strong> When a Proper Noun refers to multiple people with the same name or compares qualities, it becomes plural by adding <strong>'-s'</strong> (do <em>not</em> change <code class="bg-white px-1.5 py-0.5 rounded border">-y</code> to <code class="bg-white px-1.5 py-0.5 rounded border">-ies</code> for Proper Nouns).
+                  <div class="mt-2 space-y-1.5">
+                    <div><span class="badge-wrong inline-block px-2.5 py-0.5 rounded-md bg-red-100 text-red-800 font-bold text-sm">❌ Wrong</span> <em>There are two Harry in my class.</em></div>
+                    <div><span class="badge-wrong inline-block px-2.5 py-0.5 rounded-md bg-red-100 text-red-800 font-bold text-sm">❌ Wrong</span> <em>There are two Harries in my class.</em></div>
+                    <div><span class="badge-correct inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-sm">✅ Correct</span> <em>There are two <strong class="text-emerald-800 underline">Harrys</strong> in my class.</em></div>
+                    <div><span class="badge-correct inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-sm">✅ Correct</span> <em>There are three <strong class="text-emerald-800 underline">Anjalis</strong> and four <strong class="text-emerald-800 underline">Sherrys</strong> in this class.</em></div>
+                  </div>
+                </li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <!-- B. Common Noun -->
+        <div class="highlight-box rounded-2xl bg-emerald-50/60 border border-emerald-200 p-5 space-y-3">
+          <h4 class="font-hand font-bold text-2xl text-emerald-800">🔹 B. Common Noun</h4>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Definition:</strong> A name shared in common by every person or thing of the same class or kind (<em>जाति</em>).</li>
+            <li><strong>Properties:</strong> Can be both <strong>Singular and Plural</strong>.</li>
+            <li><strong>Examples:</strong> Boy, girl, brother, teacher, singer, artist, friend, enemy, cook, guest, baby, child, river, capital, emperor.</li>
+            <li><strong>Sentence Identification:</strong>
+              <ul class="list-circle pl-6 mt-1 space-y-1">
+                <li><strong>The Ganga</strong> <em>(Proper)</em> is the longest <strong>river</strong> <em>(Common)</em> in <strong>India</strong> <em>(Proper)</em>.</li>
+                <li><strong>Delhi</strong> <em>(Proper)</em> is the <strong>capital</strong> <em>(Common)</em> of <strong>India</strong> <em>(Proper)</em>.</li>
+                <li><strong>Ashoka</strong> <em>(Proper)</em> was a great <strong>emperor</strong> <em>(Common)</em> of <strong>India</strong> <em>(Proper)</em>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- C. Collective Noun -->
+        <div class="highlight-box rounded-2xl bg-amber-50/60 border border-amber-200 p-5 space-y-3">
+          <h4 class="font-hand font-bold text-2xl text-amber-900">🔹 C. Collective Noun</h4>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Definition:</strong> A specific name given to a group or collection of similar individuals taken together and spoken of as one whole.</li>
+            <li><strong>Verb Usage:</strong> Can take a <strong>Singular Verb</strong> (when acting as one unit) or a <strong>Plural Verb</strong> (when divided/acting individually).</li>
+            <li><strong>Important Collective Nouns List:</strong>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
+                <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">1. A group of <strong>ants</strong> → <strong class="text-amber-800">Colony</strong></div>
+                <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">2. A group of <strong>soldiers</strong> → <strong class="text-amber-800">Army</strong></div>
+                <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">3. A group of <strong>sheep</strong> → <strong class="text-amber-800">Flock</strong></div>
+                <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">4. A group of <strong>ships</strong> → <strong class="text-amber-800">Fleet</strong></div>
+                <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">5. A group of <strong>bees</strong> → <strong class="text-amber-800">Swarm</strong></div>
+                <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">6. A group of <strong>musicians</strong> → <strong class="text-amber-800">Band</strong></div>
+                <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">7. A group of <strong>singers</strong> → <strong class="text-amber-800">Choir</strong></div>
+                <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">8. A group of <strong>flying birds</strong> → <strong class="text-amber-800">Flight</strong> <em>(On ground = Flock)</em></div>
+                <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">9. A group of <strong>elephants</strong> → <strong class="text-amber-800">Herd</strong></div>
+                <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">10. A group of <strong>lions</strong> → <strong class="text-amber-800">Pride</strong></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- D. Material Noun -->
+        <div class="highlight-box rounded-2xl bg-orange-50/60 border border-orange-200 p-5 space-y-3">
+          <h4 class="font-hand font-bold text-2xl text-orange-900">🔹 D. Material Noun</h4>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Definition:</strong> The name of a matter or substance of which things are made.</li>
+            <li><strong>Properties:</strong>
+              <ul class="list-circle pl-6 mt-1 space-y-1">
+                <li>Has <strong>physical existence</strong> (<em>भौतिक अस्तित्व</em>).</li>
+                <li>Originally in <strong>singular form</strong> (Uncountable) and takes a <strong>singular verb</strong>.</li>
+                <li><strong>Examples:</strong> Gold, silver, ink, cotton, salt, rice, sugar, cheese, milk, butter, curd, wood, plastic, water, tea.</li>
+              </ul>
+            </li>
+            <li><strong>Special Note (Material vs. Common Noun):</strong>
+              <ul class="list-circle pl-6 mt-1 space-y-1">
+                <li><em>Tea</em> is a famous beverage in India. → <strong class="text-orange-800">Material Noun</strong></li>
+                <li><em>Fish</em> lives in <em>water</em>. → <strong>Fish</strong> = <span class="text-emerald-700 font-bold">Common Noun</span> | <strong>Water</strong> = <span class="text-orange-800 font-bold">Material Noun</span></li>
+                <li><em>Fish</em> is good for health. → <strong class="text-orange-800">Material Noun</strong> <em>(Used as food/meat)</em></li>
+                <li><em>Water</em> is life. → <strong class="text-orange-800">Material Noun</strong></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- E. Abstract Noun -->
+        <div class="highlight-box rounded-2xl bg-purple-50/60 border border-purple-200 p-5 space-y-4">
+          <h4 class="font-hand font-bold text-2xl text-purple-900">🔹 E. Abstract Noun</h4>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Definition:</strong> The name of a quality, state, feeling, or idea that we can only think of or feel, <strong>not see or touch</strong>.</li>
+            <li><strong>Properties:</strong> Has <strong>no physical existence</strong>; originally <strong>singular</strong> and <strong>uncountable</strong>.</li>
+          </ul>
+
+          <div class="space-y-4 pt-1">
+            <div class="bg-white rounded-xl p-4 border border-purple-200">
+              <h5 class="font-hand font-bold text-xl text-purple-800 mb-2">1. From Common Nouns (Common Noun + Suffix):</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-base">
+                <div>Man + <code class="bg-purple-50 px-1 rounded">-hood</code> = <strong>Manhood</strong></div>
+                <div>Child + <code class="bg-purple-50 px-1 rounded">-hood</code> = <strong>Childhood</strong></div>
+                <div>Adult + <code class="bg-purple-50 px-1 rounded">-hood</code> = <strong>Adulthood</strong></div>
+                <div>Friend + <code class="bg-purple-50 px-1 rounded">-ship</code> = <strong>Friendship</strong></div>
+                <div>Relation + <code class="bg-purple-50 px-1 rounded">-ship</code> = <strong>Relationship</strong></div>
+                <div>Partner + <code class="bg-purple-50 px-1 rounded">-ship</code> = <strong>Partnership</strong></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-4 border border-purple-200">
+              <h5 class="font-hand font-bold text-xl text-purple-800 mb-2">2. From Adjectives:</h5>
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-base">
+                <div>Mobile → <strong>Mobility</strong></div>
+                <div>Wise → <strong>Wisdom</strong></div>
+                <div>Poor → <strong>Poverty</strong></div>
+                <div>High → <strong>Height</strong></div>
+                <div>Broad → <strong>Breadth</strong></div>
+                <div>Dark → <strong>Darkness</strong></div>
+                <div>Happy → <strong>Happiness</strong></div>
+                <div>Long → <strong>Length</strong></div>
+                <div>Brave → <strong>Bravery</strong></div>
+                <div>Prudent → <strong>Prudence</strong></div>
+                <div>Sweet → <strong>Sweetness</strong></div>
+                <div>Hot → <strong>Heat</strong></div>
+                <div>Deep → <strong>Depth</strong></div>
+                <div>Wide → <strong>Width</strong></div>
+                <div>True → <strong>Truth</strong></div>
+                <div>Humble → <strong>Humility</strong></div>
+                <div>Hopeless → <strong>Hopelessness</strong></div>
+                <div>Just → <strong>Justice</strong></div>
+                <div>Proud → <strong>Pride</strong></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-4 border border-purple-200">
+              <h5 class="font-hand font-bold text-xl text-purple-800 mb-2">3. From Verbs (Verb → Noun):</h5>
+              <ul class="list-disc pl-6 space-y-1 text-base">
+                <li>Manage → <strong>Management</strong> <em>(Abstract)</em> / <strong>Manager</strong> <em>(Common - Agent)</em></li>
+                <li>Teach → <strong>Teacher</strong> <em>(Common - Agent)</em></li>
+                <li>Follow → <strong>Follower</strong> <em>(Common - Agent)</em></li>
+                <li>Audit → <strong>Auditor</strong> <em>(Common - Agent)</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Identification & Functions of a Noun -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-cyan-600 space-y-3">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-cyan-900">
+          5. Identification & Functions of a Noun
+        </h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Identification Suffixes:</strong> Words ending in <code class="bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded font-bold text-cyan-900">-er, -or, -nce, -ness, -ion, -ment, -th, -ity</code> are generally Nouns.</li>
+          <li><strong>Primary Functions in a Sentence:</strong>
+            <ol class="list-decimal pl-6 mt-1 space-y-1">
+              <li><strong>As a Subject</strong> (Answers <em>Who?</em> or <em>What?</em> before the verb)</li>
+              <li><strong>As an Object</strong> (Answers <em>Whom?</em> or <em>What?</em> after a verb or preposition)</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: NOUN & GENDER (Class 02)                                    -->
+    <!-- ===================================================================== -->
+    <section id="module-2" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          ⚧️ MODULE 2: NOUN & GENDER (Class 02)
+        </h2>
+      </div>
+
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-purple-600 space-y-6">
+        <p class="font-bold text-lg sm:text-xl text-slate-800">
+          There are <span class="text-purple-700 underline">four types of Gender</span> in English Grammar:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="highlight-box rounded-2xl bg-blue-50 border border-blue-200 p-4">
+            <span class="font-hand font-bold text-2xl text-blue-800 block">1. Masculine Gender</span>
+            <span>Denotes a male animal/person <em>(Boy, actor, bull, horse)</em>.</span>
+          </div>
+          <div class="highlight-box rounded-2xl bg-pink-50 border border-pink-200 p-4">
+            <span class="font-hand font-bold text-2xl text-pink-800 block">2. Feminine Gender</span>
+            <span>Denotes a female animal/person <em>(Cow, mare, sister, actress)</em>.</span>
+          </div>
+          <div class="highlight-box rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <span class="font-hand font-bold text-2xl text-emerald-800 block">3. Common Gender</span>
+            <span>Denotes either a male or a female <em>(Baby, child, student, teacher)</em>.</span>
+          </div>
+          <div class="highlight-box rounded-2xl bg-slate-100 border border-slate-300 p-4">
+            <span class="font-hand font-bold text-2xl text-slate-800 block">4. Neuter Gender</span>
+            <span>Denotes a lifeless thing (no sex/gender) <em>(School, park, book, car, pen)</em>.</span>
+          </div>
+        </div>
+
+        <!-- 1. Important Masculine & Feminine Pairs -->
+        <div>
+          <h3 class="font-hand font-bold text-2xl sm:text-3xl text-purple-800 mb-3">
+            1. Important Masculine & Feminine Pairs
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th class="bg-blue-700 text-white">Masculine</th>
+                  <th class="bg-pink-700 text-white">Feminine</th>
+                  <th class="bg-blue-700 text-white">Masculine</th>
+                  <th class="bg-pink-700 text-white">Feminine</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Actor</strong></td><td>Actress</td>
+                  <td><strong>Lord</strong></td><td>Lady</td>
+                </tr>
+                <tr>
+                  <td><strong>Author</strong></td><td>Authoress</td>
+                  <td><strong>Landlord</strong></td><td>Landlady</td>
+                </tr>
+                <tr>
+                  <td><strong>Mayor</strong></td><td>Mayoress</td>
+                  <td><strong>Gentleman</strong></td><td>Lady</td>
+                </tr>
+                <tr>
+                  <td><strong>Manager</strong></td><td>Manageress</td>
+                  <td><strong>Drake</strong> <em>(Male duck)</em></td><td>Duck</td>
+                </tr>
+                <tr>
+                  <td><strong>God</strong></td><td>Goddess</td>
+                  <td><strong>Stag</strong> <em>(Male deer)</em></td><td>Hind</td>
+                </tr>
+                <tr>
+                  <td><strong>Heir</strong></td><td>Heiress</td>
+                  <td><strong>Bull / Ox</strong></td><td>Cow</td>
+                </tr>
+                <tr>
+                  <td><strong>Monk / Friar</strong></td><td>Nun</td>
+                  <td><strong>Wizard</strong></td><td>Witch</td>
+                </tr>
+                <tr>
+                  <td><strong>Nephew</strong></td><td>Niece</td>
+                  <td><strong>Dog</strong></td><td>Bitch</td>
+                </tr>
+                <tr>
+                  <td><strong>Ram</strong> <em>(Male sheep)</em></td><td>Ewe</td>
+                  <td><strong>Boar</strong> <em>(Male pig)</em></td><td>Sow</td>
+                </tr>
+                <tr>
+                  <td><strong>Man-servant</strong></td><td>Maid-servant</td>
+                  <td><strong>Peacock</strong></td><td>Peahen</td>
+                </tr>
+                <tr>
+                  <td><strong>Sir</strong></td><td>Madam</td>
+                  <td><strong>Bullock</strong></td><td>Heifer</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Important Common Gender Nouns -->
+        <div>
+          <h3 class="font-hand font-bold text-2xl sm:text-3xl text-purple-800 mb-3">
+            2. Important Common Gender Nouns (With Clarifications)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th class="bg-emerald-700 text-white">Common Gender</th>
+                  <th class="bg-blue-700 text-white">Meaning / Pair</th>
+                  <th class="bg-purple-700 text-white">Important Usage Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Baby</strong></td><td>Male or Female infant</td><td>—</td></tr>
+                <tr><td><strong>Bird</strong></td><td>Cock or Hen</td><td>—</td></tr>
+                <tr><td><strong>Orphan</strong></td><td>Boy or Girl without parents</td><td>—</td></tr>
+                <tr><td><strong>Parent</strong></td><td>Mother <strong>or</strong> Father</td><td><strong>Parents</strong> = Mother <strong>and</strong> Father</td></tr>
+                <tr><td><strong>Cousin</strong></td><td>Brother <strong>or</strong> Sister</td><td>Never use <em>cousin brother/sister</em></td></tr>
+                <tr><td><strong>Spouse</strong></td><td>Husband <strong>or</strong> Wife</td><td>—</td></tr>
+                <tr><td><strong>Servant</strong></td><td>Man-servant or Maid-servant</td><td>—</td></tr>
+                <tr><td><strong>Teacher</strong></td><td>Master or Mistress</td><td>—</td></tr>
+                <tr><td><strong>Monarch</strong></td><td>King or Queen</td><td>—</td></tr>
+                <tr><td><strong>Sibling</strong></td><td>Brother or Sister</td><td>Offspring of same parents</td></tr>
+                <tr><td><strong>Calf</strong></td><td>Bullock or Heifer</td><td>Young one of cattle</td></tr>
+                <tr><td><strong>Grandparent</strong></td><td>Grandfather or Grandmother</td><td>—</td></tr>
+                <tr><td><strong>Sheep</strong></td><td>Ram or Ewe</td><td>—</td></tr>
+                <tr><td><strong>Pig</strong></td><td>Boar or Sow</td><td>—</td></tr>
+                <tr><td><strong>Deer</strong></td><td>Stag or Hind</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: NOUN & NUMBER (Class 02 & 03)                               -->
+    <!-- ===================================================================== -->
+    <section id="module-3" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🔢 MODULE 3: NOUN & NUMBER (Class 02 & 03)
+        </h2>
+      </div>
+
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-emerald-600 space-y-6">
+        <p class="font-bold text-lg sm:text-xl">
+          There are two numbers: <span class="text-blue-700">Singular</span> (denotes one) and <span class="text-emerald-700">Plural</span> (denotes more than one).
+        </p>
+
+        <div class="highlight-box rounded-2xl bg-amber-50 border-2 border-amber-300 border-l-8 border-l-amber-500 p-5">
+          <p class="font-bold text-amber-950 text-lg sm:text-xl">
+            <span class="font-hand text-2xl text-red-700">⭐ Golden Rule:</span> Material, Proper, and Abstract Nouns have <strong>no plural form</strong>, take a <strong>singular verb</strong>, and do <strong>not</strong> take indefinite articles (<em>a/an</em>).
+          </p>
+        </div>
+
+        <!-- 1. Rules for Forming Plurals -->
+        <div class="space-y-4">
+          <h3 class="font-hand font-bold text-2xl sm:text-3xl text-emerald-800">
+            1. Rules for Forming Plurals
+          </h3>
+
+          <ol class="list-decimal pl-6 space-y-3">
+            <li><strong>General Rule (Add <code class="bg-slate-100 px-1.5 py-0.5 rounded border">-s</code>):</strong>
+              <br>Hand → Hands | Finger → Fingers | Book → Books | Pen → Pens
+            </li>
+            <li><strong>Nouns ending in <code class="bg-slate-100 px-1.5 py-0.5 rounded border">-s, -ss, -sh, -ch, -x, -z</code> (Add <code class="bg-slate-100 px-1.5 py-0.5 rounded border">-es</code>):</strong>
+              <br>Tax → Taxes | Topaz → Topazes | Class → Classes | Watch → Watches | Brush → Brushes | Coach → Coaches
+            </li>
+            <li><strong>Nouns ending in <code class="bg-slate-100 px-1.5 py-0.5 rounded border">-y</code>:</strong>
+              <ul class="list-disc pl-6 mt-1 space-y-1">
+                <li><strong>Consonant + <code class="bg-slate-100 px-1 rounded">y</code> → Drop <code class="bg-slate-100 px-1 rounded">y</code> + <code class="bg-slate-100 px-1 rounded">-ies</code>:</strong>
+                  <br>Baby → Babies | Fly → Flies | Country → Countries | Army → Armies | Duty → Duties | Lady → Ladies
+                </li>
+                <li><strong>Vowel + <code class="bg-slate-100 px-1 rounded">y</code> → Add <code class="bg-slate-100 px-1 rounded">-s</code>:</strong>
+                  <br>Key → Keys | Monkey → Monkeys | Toy → Toys | Boy → Boys | Play → Plays
+                </li>
+              </ul>
+            </li>
+            <li><strong>Nouns ending in <code class="bg-slate-100 px-1.5 py-0.5 rounded border">-o</code>:</strong>
+              <ul class="list-disc pl-6 mt-1 space-y-1">
+                <li><strong>Consonant + <code class="bg-slate-100 px-1 rounded">o</code> → Add <code class="bg-slate-100 px-1 rounded">-es</code>:</strong>
+                  <br>Tomato → Tomatoes | Potato → Potatoes | Volcano → Volcanoes | Negro → Negroes | Buffalo → Buffaloes | Echo → Echoes
+                </li>
+                <li><strong>Vowel + <code class="bg-slate-100 px-1 rounded">o</code> → Add <code class="bg-slate-100 px-1 rounded">-s</code>:</strong>
+                  <br>Folio → Folios | Bamboo → Bamboos | Cameo → Cameos
+                </li>
+              </ul>
+            </li>
+            <li><strong>Nouns ending in <code class="bg-slate-100 px-1.5 py-0.5 rounded border">-f</code> or <code class="bg-slate-100 px-1.5 py-0.5 rounded border">-fe</code>:</strong>
+              <ul class="list-disc pl-6 mt-1 space-y-1">
+                <li><strong>General Rule (<code class="bg-slate-100 px-1 rounded">-f / -fe</code> → <code class="bg-slate-100 px-1 rounded">-ves</code>):</strong>
+                  <br>Loaf → Loaves | Wolf → Wolves | Wife → Wives | Knife → Knives | Life → Lives | Leaf → Leaves
+                </li>
+                <li><strong>Exceptions (Only add <code class="bg-slate-100 px-1 rounded">-s</code>):</strong>
+                  <br>Chief → Chiefs | Roof → Roofs | Proof → Proofs | Safe → Safes | Belief → Beliefs | Dwarf → Dwarfs | Gulf → Gulfs | Grief → Griefs | Strife → Strifes
+                </li>
+              </ul>
+            </li>
+            <li><strong>By Changing Inside Vowels:</strong>
+              <br>Man → Men | Woman → Women | Goose → Geese | Tooth → Teeth | Foot → Feet | Mouse → Mice
+              <br><strong>Exceptions (<code class="bg-slate-100 px-1 rounded">-en</code> / <code class="bg-slate-100 px-1 rounded">-ren</code>):</strong> Ox → <strong>Oxen</strong> | Child → <strong>Children</strong>
+            </li>
+            <li><strong>Compound Nouns (Add <code class="bg-slate-100 px-1.5 py-0.5 rounded border">-s</code> to the Root/Main Word):</strong>
+              <br>Brother-in-law → <strong>Brothers-in-law</strong> <em>(Not brother-in-laws)</em>
+              <br>Commander-in-chief → <strong>Commanders-in-chief</strong> <em>(Not commander-in-chiefs)</em>
+            </li>
+          </ol>
+        </div>
+
+        <!-- 2. Special Categories of Nouns -->
+        <div class="space-y-5">
+          <h3 class="font-hand font-bold text-2xl sm:text-3xl text-emerald-800">
+            2. Special Categories of Nouns (Exam High-Yield Rules)
+          </h3>
+
+          <!-- Category A -->
+          <div class="highlight-box rounded-2xl bg-blue-50/70 border border-blue-200 p-5 space-y-2">
+            <h4 class="font-hand font-bold text-2xl text-blue-900">📌 Category A: Identical Singular & Plural Form</h4>
+            <p><strong>Words:</strong> <span class="text-blue-800 font-bold">Sheep, Deer, Fish, Swine, Salmon, Trout, Aircraft, Series.</span></p>
+            <p><strong>Examples:</strong></p>
+            <ul class="list-disc pl-6 space-y-1.5">
+              <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>There are four sheeps grazing in the field.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>There are four <strong class="underline text-emerald-800">sheep</strong> grazing in the field.</em></li>
+              <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Two <strong class="underline text-emerald-800">deer</strong> are grazing here.</em></li>
+            </ul>
+          </div>
+
+          <!-- Category B -->
+          <div class="highlight-box rounded-2xl bg-purple-50/70 border border-purple-200 p-5 space-y-2">
+            <h4 class="font-hand font-bold text-2xl text-purple-900">📌 Category B: Plural in Form & Plural in Function (Pair Objects)</h4>
+            <p><strong>Words:</strong> <span class="text-purple-800 font-bold">Scissors, Tongs, Goggles, Spectacles, Pincers, Trousers, Shears, Shorts, Jeans, Glasses, Binoculars, Pants.</span></p>
+            <p><strong>Rules:</strong></p>
+            <ol class="list-decimal pl-6 space-y-1">
+              <li>Always end in <code class="bg-white px-1.5 rounded border">-s</code> and take a <strong>Plural Verb</strong>.</li>
+              <li>Never use <strong><code class="bg-white px-1.5 rounded border">a/an</code></strong> directly before them.</li>
+              <li>To make them singular/countable, use <strong>"a pair of / pairs of"</strong>.</li>
+            </ol>
+            <p><strong>Examples:</strong></p>
+            <ul class="list-disc pl-6 space-y-1.5">
+              <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>I have a scissor.</em> / <span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>I have scissor.</em></li>
+              <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>I have <strong class="underline text-emerald-800">scissors</strong>.</em> / <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>I have <strong class="underline text-emerald-800">a pair of scissors</strong>.</em></li>
+              <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>My father gave me <strong class="underline text-emerald-800">binoculars</strong> on my birthday.</em></li>
+              <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>I have purchased <strong class="underline text-emerald-800">a pair of pants</strong> for my party.</em></li>
+              <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>He gave me <strong class="underline text-emerald-800">a pair of jeans</strong>.</em> / <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>He gave me <strong class="underline text-emerald-800">a pair of trousers</strong>.</em></li>
+              <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>I have purchased <strong class="underline text-emerald-800">a pair of spectacles</strong> for my uncle.</em></li>
+            </ul>
+          </div>
+
+          <!-- Category C -->
+          <div class="highlight-box rounded-2xl bg-amber-50/70 border border-amber-200 p-5 space-y-2">
+            <h4 class="font-hand font-bold text-2xl text-amber-900">📌 Category C: Uncountable Nouns (Always Singular Form & Singular Verb)</h4>
+            <p><strong>Words:</strong> <span class="text-amber-900 font-bold">Furniture, Soap, Mischief, Baggage, Hair, Luggage, News, Advice, Scenery, Poetry, Bread.</span></p>
+            <p><strong>Rules:</strong> Never add <code class="bg-white px-1.5 rounded border">-s/-es</code>; never use <code class="bg-white px-1.5 rounded border">a/an</code> directly. Use specific unit phrases to count them:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 my-2">
+              <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200"><em>Furniture</em> → <strong>a piece of</strong> furniture</div>
+              <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200"><em>Hair</em> → <strong>a strand of</strong> hair / <strong>two strands of</strong> hair</div>
+              <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200"><em>Mischief</em> → <strong>an act of</strong> mischief</div>
+              <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200"><em>Baggage / Luggage</em> → <strong>an item of</strong> baggage/luggage</div>
+              <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200"><em>Bread</em> → <strong>a loaf of</strong> bread / <strong>two loaves of</strong> bread</div>
+              <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200"><em>Advice</em> → <strong>a piece of</strong> advice</div>
+              <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200 sm:col-span-2"><em>Soap</em> → <strong>a bar of</strong> soap / <strong>many bars of</strong> soap</div>
+            </div>
+            <p><strong>Examples:</strong></p>
+            <ul class="list-disc pl-6 space-y-1.5">
+              <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>He eats two breads daily.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>He eats <strong class="underline text-emerald-800">two loaves of bread</strong> daily.</em></li>
+              <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>He gave me an advice.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>He gave me <strong class="underline text-emerald-800">a piece of advice</strong>.</em></li>
+              <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>This news <strong class="underline text-emerald-800">is</strong> disappointing.</em></li>
+              <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>How many soaps do you use?</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>How <strong class="underline text-emerald-800">many bars of soap</strong> do you use in a month?</em></li>
+            </ul>
+          </div>
+
+          <!-- Category D -->
+          <div class="highlight-box rounded-2xl bg-emerald-50/70 border border-emerald-200 p-5 space-y-2">
+            <h4 class="font-hand font-bold text-2xl text-emerald-900">📌 Category D: Look Singular, Always Plural (Plural Verb)</h4>
+            <p><strong>Words:</strong> <span class="text-emerald-800 font-bold">People, Police, Gentry, Peasantry, Riches</span> <em>(wealth)</em>, <span class="text-emerald-800 font-bold">Cattle.</span></p>
+            <p><strong>Examples:</strong></p>
+            <ul class="list-disc pl-6 space-y-1.5">
+              <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>The police has caught the thief.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The police <strong class="underline text-emerald-800">have</strong> caught the thief.</em></li>
+              <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Riches has wings.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Riches <strong class="underline text-emerald-800">have</strong> wings.</em></li>
+              <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>The peoples of India are talented.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The <strong class="underline text-emerald-800">people</strong> of India are very talented.</em></li>
+            </ul>
+          </div>
+
+          <!-- Category E -->
+          <div class="highlight-box rounded-2xl bg-orange-50/70 border border-orange-200 p-5 space-y-2">
+            <h4 class="font-hand font-bold text-2xl text-orange-900">📌 Category E: Look Plural, Always Singular (Singular Verb)</h4>
+            <ul class="list-disc pl-6 space-y-1.5">
+              <li><strong>Diseases:</strong> Mumps, Measles, Rickets.</li>
+              <li><strong>Books/Titles:</strong> <em>Gulliver's Travels</em>, <em>Three Musketeers</em>, <em>The Arabian Nights</em>, <em>United Nations</em>.</li>
+              <li><strong>Games/Others:</strong> Gymnastics, Billiards, News, Innings, Summons, Series.</li>
+              <li><strong>Subjects (<code class="bg-white px-1.5 rounded border">-ics</code>):</strong> Physics, Mathematics, Politics, Economics.
+                <ul class="list-circle pl-6 mt-1 space-y-1">
+                  <li><strong>Special Rule for <code class="bg-white px-1 rounded">-ics</code> Subjects:</strong>
+                    <br>• General Subject = <strong>Singular Verb</strong> <em>(Mathematics <strong>is</strong> a difficult subject. / Politics <strong>is</strong> a dirty game.)</em>
+                    <br>• Preceded by Possessive (<code class="bg-white px-1 rounded">My/His/Our/Their/The</code>) = <strong>Plural Verb</strong> <em>(My mathematics <strong>are</strong> good. / The politics of Modi ji <strong>are</strong> really appreciable.)</em>
+                  </li>
+                </ul>
+              </li>
+              <li><strong>Examples:</strong>
+                <ul class="list-circle pl-6 mt-1 space-y-1">
+                  <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The first <strong class="underline text-emerald-800">innings</strong> of the match <strong class="underline text-emerald-800">was</strong> very interesting.</em></li>
+                  <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The <strong class="underline text-emerald-800">summons has</strong> been issued.</em></li>
+                  <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The Arabian Nights <strong class="underline text-emerald-800">is</strong> my favourite book.</em></li>
+                  <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The <strong class="underline text-emerald-800">series</strong> of matches <strong class="underline text-emerald-800">is</strong> being played.</em> / <em>Two <strong class="underline text-emerald-800">series</strong> of matches <strong class="underline text-emerald-800">are</strong> being played.</em></li>
+                  <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The <strong class="underline text-emerald-800">measles has</strong> broken out in my village.</em></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. Nouns with Different Meanings in Singular & Plural -->
+        <div>
+          <h3 class="font-hand font-bold text-2xl sm:text-3xl text-emerald-800 mb-3">
+            3. Nouns with Different Meanings in Singular & Plural
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th class="bg-blue-700 text-white">Singular Noun</th>
+                  <th class="bg-blue-600 text-white">Meaning</th>
+                  <th class="bg-orange-700 text-white">Plural Noun</th>
+                  <th class="bg-orange-600 text-white">Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Wood</strong></td><td>Timber/Material (<em>लकड़ी</em>)</td><td><strong>Woods</strong></td><td>Forest (<em>जंगल</em>)</td></tr>
+                <tr><td><strong>Advice</strong> <em>(Noun)</em></td><td>Suggestion (<em>सलाह</em>) <em>(Advise = Verb)</em></td><td><strong>Advices</strong></td><td>Information (<em>सूचना</em>)</td></tr>
+                <tr><td><strong>Custom</strong></td><td>Habit/Tradition (<em>रीति-रिवाज</em>)</td><td><strong>Customs</strong></td><td>Tax levied on imports/exports</td></tr>
+                <tr><td><strong>Work</strong></td><td>Labour/Job (<em>कार्य</em>)</td><td><strong>Works</strong></td><td>Literary writings (<em>रचनाएँ</em>)</td></tr>
+                <tr><td><strong>Good</strong></td><td>Advantage/Benefit (<em>भलाई</em>)</td><td><strong>Goods</strong></td><td>Merchandise (<em>सामान</em>)</td></tr>
+                <tr><td><strong>Effect</strong></td><td>Result (<em>परिणाम</em>)</td><td><strong>Effects</strong></td><td>Personal belongings/Goods</td></tr>
+                <tr><td><strong>Fruit</strong></td><td>Edible item (<em>फल</em>)</td><td><strong>Fruits</strong></td><td>Results/Outcomes (<em>परिणाम</em>)</td></tr>
+                <tr><td><strong>Arm</strong></td><td>Body organ (<em>बाँह</em>)</td><td><strong>Arms</strong></td><td>Weapons (<em>हथियार</em>)</td></tr>
+                <tr><td><strong>Iron</strong></td><td>Metal (<em>लोहा</em>)</td><td><strong>Irons</strong></td><td>Chains/Shackles (<em>हथकड़ी/बेड़ियाँ</em>)</td></tr>
+                <tr><td><strong>Colour</strong></td><td>Hue (<em>रंग</em>)</td><td><strong>Colours</strong></td><td>Flag of a regiment</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="highlight-box mt-4 rounded-xl bg-blue-50 border border-blue-200 p-4">
+            <p class="font-bold text-blue-900">Special Plural Distinction (<code class="bg-white px-1.5 rounded border">Brother</code>):</p>
+            <ul class="list-disc pl-6 mt-1">
+              <li><strong>Brothers:</strong> Sons of the same parents.</li>
+              <li><strong>Brethren:</strong> Members of the same society, community, or religious group.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Compound Nouns & Numeral Expressions -->
+        <div class="space-y-4">
+          <h3 class="font-hand font-bold text-2xl sm:text-3xl text-emerald-800">
+            4. Compound Nouns & Numeral Expressions
+          </h3>
+
+          <div class="highlight-box rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2">
+            <h4 class="font-hand font-bold text-2xl text-slate-900">🔹 Rule 1: Hyphenated / Compound Adjectives</h4>
+            <p>When a <strong>Number + Noun</strong> acts as a modifier (adjective) before another noun, the modifying noun <strong>never takes a plural form (<code class="bg-white px-1.5 rounded border">-s/-es</code>)</strong>.</p>
+            <ul class="list-disc pl-6 space-y-1.5">
+              <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>I have a ten rupees note.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>I have a <strong class="underline text-emerald-800">ten-rupee</strong> note.</em></li>
+              <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>He is a ten years old boy.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>He is a <strong class="underline text-emerald-800">ten-year-old</strong> boy.</em> <em>(Compare: He is ten <strong>years</strong> old.)</em></li>
+              <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>This is a two nations theory.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>This is a <strong class="underline text-emerald-800">two-nation</strong> theory.</em></li>
+              <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>I have a <strong class="underline text-emerald-800">two-hundred-rupee</strong> note.</em></li>
+            </ul>
+          </div>
+
+          <div class="highlight-box rounded-2xl bg-emerald-50/60 border border-emerald-200 p-5 space-y-3">
+            <h4 class="font-hand font-bold text-2xl text-emerald-900">🔹 Rule 2: Definite vs. Indefinite Units (<code class="bg-white px-1.5 rounded border">Hundred, Thousand, Million, Dozen</code>)</h4>
+            <ol class="list-decimal pl-6 space-y-2.5">
+              <li><strong>Definite Number (<code class="bg-white px-1.5 rounded border">One/Two/Five + Unit + Plural Noun</code>):</strong> The unit remains <strong>Singular</strong> (no <code class="bg-white px-1 rounded">-s</code>).
+                <ul class="list-disc pl-6 mt-1 space-y-1">
+                  <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>He has spent two hundreds rupees.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>He has spent <strong class="underline text-emerald-800">two hundred rupees</strong>.</em></li>
+                  <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">Two thousand devotees</strong> take a dip in the Ganga.</em></li>
+                  <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">Ten thousand rupees have</strong> been spent by him.</em> / <em><strong class="underline text-emerald-800">One thousand rupees has</strong> been spent.</em></li>
+                  <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">Five dozen pencils</strong> are sold.</em> <em>(Not "five dozens of pencils" or "five dozen pencil")</em></li>
+                </ul>
+              </li>
+              <li><strong>Indefinite Number (<code class="bg-white px-1.5 rounded border">Units + of + Plural Noun + Plural Verb</code>):</strong> The unit becomes <strong>Plural</strong> (<code class="bg-white px-1 rounded">-s</code>) followed by <code class="bg-white px-1 rounded">of</code>.
+                <ul class="list-disc pl-6 mt-1 space-y-1">
+                  <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">Thousands of devotees</strong> take a dip in the Ganga every year.</em></li>
+                  <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">Hundreds of books have</strong> been sold.</em></li>
+                  <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>There are <strong class="underline text-emerald-800">hundreds of</strong> partially built houses in my area.</em></li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: NOUN CASES & POSSESSIVE RULES (Class 03 & 04)               -->
+    <!-- ===================================================================== -->
+    <section id="module-4" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-orange-600 to-rose-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          ⚖️ MODULE 4: NOUN CASES & POSSESSIVE RULES (Class 03 & 04)
+        </h2>
+      </div>
+
+      <!-- 1. The Four Cases of a Noun -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-orange-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-orange-800">
+          1. The Four Cases of a Noun
+        </h3>
+
+        <ol class="list-decimal pl-6 space-y-3">
+          <li><strong>Nominative (Subjective) Case:</strong> Noun used as the <strong>Subject</strong> of a verb (Answers <em>Who?</em> or <em>What?</em>).
+            <br><span class="text-orange-900 font-semibold">Example:</span> <strong>The horse</strong> kicked John. / <strong>John</strong> writes a book.
+          </li>
+          <li><strong>Accusative (Objective) Case:</strong> Noun used as the <strong>Object</strong> of a verb or preposition (Answers <em>Whom?</em> or <em>What?</em>).
+            <ul class="list-disc pl-6 mt-1 space-y-1">
+              <li><em>Direct Object (Thing - What?)</em> &amp; <em>Indirect Object (Person - Whom?)</em>:
+                <br>• She gave <strong>me</strong> <em>(Indirect Obj)</em> <strong>a pen</strong> <em>(Direct Obj)</em>.
+                <br>• He gave <strong>me</strong> <em>(Indirect Obj)</em> <strong>a golden watch</strong> <em>(Direct Obj)</em>.
+                <br>• She goes to <strong>school</strong> <em>(Object to Preposition 'to')</em>.
+              </li>
+            </ul>
+          </li>
+          <li><strong>Genitive (Possessive) Case:</strong> Shows relation (<em>सम्बन्ध</em>), possession (<em>अधिकार</em>), or ownership (<em>स्वामित्व</em>) using <code class="bg-orange-50 px-1.5 rounded border">'s</code>, <code class="bg-orange-50 px-1.5 rounded border">'</code>, or <code class="bg-orange-50 px-1.5 rounded border">of</code> (Answers <em>Whose?</em>).
+            <br><span class="text-orange-900 font-semibold">Example:</span> This is <strong>Rudra's</strong> book.
+          </li>
+          <li><strong>Vocative Case:</strong> Used to address or call someone directly.
+            <br><span class="text-orange-900 font-semibold">Example:</span> <strong>Ram</strong>, come here.
+          </li>
+        </ol>
+      </div>
+
+      <!-- 2. Rules of Possessive (Genitive) Case -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-rose-600 space-y-5">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-rose-800">
+          2. Rules of Possessive (Genitive) Case
+        </h3>
+
+        <!-- Rule 1 -->
+        <div class="highlight-box rounded-2xl bg-blue-50/60 border border-blue-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-blue-900">🔹 Rule 1: Living vs. Non-Living Things</h4>
+          <ul class="list-disc pl-6 space-y-1.5">
+            <li><strong>Living Beings (Humans/Animals):</strong> Use <strong>Apostrophe + <code class="bg-white px-1 rounded">s</code> (<code class="bg-white px-1 rounded">'s</code>)</strong> or <strong>Bare Apostrophe (<code class="bg-white px-1 rounded">'</code>)</strong>.
+              <br><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Rohit's book</em> | <em>Rohan's car</em>
+            </li>
+            <li><strong>Non-Living Things:</strong> Do <strong>not</strong> use <code class="bg-white px-1 rounded">'s</code>; use <strong><code class="bg-white px-1 rounded">of</code></strong> instead.
+              <br><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Book's cover</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The cover <strong class="underline text-emerald-800">of</strong> the book</em>
+              <br><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>A chair's legs</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The legs <strong class="underline text-emerald-800">of</strong> a chair</em>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="highlight-box rounded-2xl bg-purple-50/60 border border-purple-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-purple-900">🔹 Rule 2: Singular vs. Plural Nouns & Hissing Sounds</h4>
+          <ol class="list-decimal pl-6 space-y-2">
+            <li><strong>Singular Noun (Not ending in <code class="bg-white px-1 rounded">s</code>):</strong> Add <strong><code class="bg-white px-1 rounded">'s</code></strong>.
+              <br><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Sohan's notebook</em>
+            </li>
+            <li><strong>Singular Noun ending in <code class="bg-white px-1 rounded">s</code> or Hissing Sound (<code class="bg-white px-1 rounded">स / श</code> sound):</strong> Use <strong>Bare Apostrophe (<code class="bg-white px-1 rounded">'</code>)</strong> only.
+              <br><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Tulsidas' book</em>
+              <br><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Bose's biography</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Bose' biography</em>
+            </li>
+            <li><strong>Plural Noun ending in <code class="bg-white px-1 rounded">s</code>:</strong> Use <strong>Bare Apostrophe (<code class="bg-white px-1 rounded">'</code>)</strong> only.
+              <br><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Boys's hostel</em> / <span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Boy's hostel</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">Boys' hostel</strong></em>
+            </li>
+            <li><strong>Plural Noun NOT ending in <code class="bg-white px-1 rounded">s</code>:</strong> Add <strong><code class="bg-white px-1 rounded">'s</code></strong>.
+              <br><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">Children's</strong> Park</em>
+              <br><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Womens hostel</em> / <span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Woman's hostel</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">Women's hostel</strong></em>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Rule 3 -->
+        <div class="highlight-box rounded-2xl bg-amber-50/60 border border-amber-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-amber-900">🔹 Rule 3: Joint vs. Separate Possession</h4>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Joint Possession (Shared ownership by two closely associated nouns):</strong> Add <code class="bg-white px-1 rounded">'s</code> <strong>only to the second noun</strong>.
+              <br>Structure: <code class="bg-white px-2 py-0.5 rounded border font-bold text-amber-900">Noun₁ and Noun₂'s + Noun</code>
+              <br><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Ramakant and <strong class="underline text-emerald-800">Jyoti's</strong> joint account.</em>
+              <br><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Yesterday, I went to Shweta and <strong class="underline text-emerald-800">Shubham's</strong> house and I found the couple absent.</em>
+            </li>
+            <li><strong>Separate Possession (Individual ownership by each noun):</strong> Add <code class="bg-white px-1 rounded">'s</code> to <strong>both nouns</strong>.
+              <br>Structure: <code class="bg-white px-2 py-0.5 rounded border font-bold text-amber-900">Noun₁'s and Noun₂'s + Plural Noun</code>
+              <br><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>I have read <strong class="underline text-emerald-800">Bachchan's</strong> and <strong class="underline text-emerald-800">Bhagat's</strong> novels.</em>
+              <br><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>I love to read <strong class="underline text-emerald-800">Dinkar's</strong> and <strong class="underline text-emerald-800">Nirala's</strong> books.</em>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Rule 4 -->
+        <div class="highlight-box rounded-2xl bg-emerald-50/60 border border-emerald-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-emerald-900">🔹 Rule 4: Compound Nouns</h4>
+          <p>Add <strong><code class="bg-white px-1 rounded">'s</code></strong> at the <strong>very end</strong> of a compound noun (never in the middle).</p>
+          <ul class="list-disc pl-6 space-y-1.5">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Brother's-in-law house</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">Brother-in-law's</strong> house</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>This is my <strong class="underline text-emerald-800">father-in-law's</strong> office.</em></li>
+          </ul>
+        </div>
+
+        <!-- Rule 5 -->
+        <div class="highlight-box rounded-2xl bg-rose-50/60 border border-rose-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-rose-900">🔹 Rule 5: Exceptions for Non-Living Things (Where <code class="bg-white px-1 rounded">'s</code> / <code class="bg-white px-1 rounded">'</code> is Allowed)</h4>
+          <p>Apostrophe (<code class="bg-white px-1 rounded">'s</code> or <code class="bg-white px-1 rounded">'</code>) is used with:</p>
+          <ol class="list-decimal pl-6 space-y-1.5">
+            <li><strong>Personified Objects:</strong> <em>Nature's law, Mind's eye, Death's icy hands.</em></li>
+            <li><strong>Time, Space, Weight, and Money:</strong>
+              <ul class="list-disc pl-6 mt-1 space-y-1">
+                <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Two minutes walk</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">Two minutes'</strong> walk</em> <em>(Plural ending in <code class="bg-white px-1 rounded">s</code>)</em></li>
+                <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>A stone's throw</em> <em>(Space)</em></li>
+                <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>A dollar's value</em> <em>(Money)</em></li>
+                <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Today's newspaper</em> <em>(Time)</em></li>
+                <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>A ton's weight</em> <em>(Weight)</em></li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Print / Save PDF Footer Action (Hidden in Print) -->
+    <footer class="no-print text-center py-8 space-y-4">
+      <div class="inline-block p-6 rounded-3xl bg-white border border-slate-200 shadow-md space-y-3">
+        <p class="font-hand text-2xl sm:text-3xl font-bold text-slate-800">
+          Ready to revise offline or save your study notes?
+        </p>
+        <button
+          onclick="window.print()"
+          class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-extrabold text-lg shadow-lg hover:shadow-xl transition cursor-pointer"
+        >
+          <span>🖨️ Print / Download PDF</span>
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+        </td>
+      </tr>
+    </tbody>
+    <tfoot class="hidden print:table-footer-group">
+      <tr>
+        <td class="print-footer-spacer"></td>
+      </tr>
+    </tfoot>
+  </table>
+
+</body>
+</html>
