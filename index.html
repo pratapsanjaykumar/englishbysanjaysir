@@ -1399,7 +1399,7 @@
                     </div>
 
                     <!-- Two Interactive Action Links: PPT Notes & Printable PDF -->
-                    <div class="px-6 pb-6 pt-2 space-y-2">
+                    <div class="px-6 pb-6 pt-2">
                         <div class="grid grid-cols-2 gap-3">
                             <a 
                                 href="ppt${ch.id}.html"
@@ -1422,17 +1422,6 @@
                                 <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
                                 <span>Printable PDF</span>
                             </a>
-                        </div>
-
-                        <!-- File Path Badge & Quick In-Portal Preview -->
-                        <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1 px-1">
-                            <span class="font-mono">ppt${ch.id}.html &bull; notes${ch.id}.html</span>
-                            <button 
-                                onclick="openPptModal(${ch.id})" 
-                                class="font-semibold text-indigo-600 dark:text-amber-400 hover:underline cursor-pointer"
-                            >
-                                Quick Preview
-                            </button>
                         </div>
                     </div>
                 </article>
