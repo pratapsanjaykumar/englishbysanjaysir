@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pronoun Complete Handwritten Notes | English By Pratap Sanjay Sir</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Kalam (Handwritten) & Nunito (Clean Readability) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Kalam', cursive;
+            font-size: 19px;
+            background-color: #f3efe6;
+            background-image: radial-gradient(#d6cfc2 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #1e293b;
+            line-height: 1.75;
+        }
+
+        .font-clean {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Realistic Notebook Ruled Lines */
+        .notebook-page {
+            background-color: #fffef9;
+            background-image: linear-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 100% 2.25rem;
+            box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        /* Red Notebook Margin Line */
+        .notebook-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 2.75rem;
+            width: 2px;
+            background-color: rgba(244, 63, 94, 0.35);
+            pointer-events: none;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                font-size: 18px;
+            }
+            .notebook-page::before {
+                left: 1.5rem;
+            }
+        }
+
+        /* Custom Handwritten Ink Colors */
+        .ink-blue { color: #1d4ed8; }
+        .ink-dark { color: #0f172a; }
+        .ink-red { color: #dc2626; }
+        .ink-green { color: #15803d; }
+        .ink-purple { color: #7e22ce; }
+        .ink-orange { color: #c2410c; }
+        .ink-slate { color: #475569; }
+
+        /* Hand-drawn Box Borders */
+        .hand-box-red {
+            border: 2.5px solid #dc2626;
+            border-radius: 6px 14px 8px 12px / 12px 6px 14px 8px;
+            box-shadow: 2px 3px 0px rgba(220, 38, 38, 0.18);
+        }
+
+        .hand-box-blue {
+            border: 2.5px solid #1d4ed8;
+            border-radius: 12px 6px 14px 8px / 6px 14px 8px 12px;
+            box-shadow: 2px 3px 0px rgba(29, 78, 216, 0.18);
+        }
+
+        .hand-box-green {
+            border: 2.5px solid #15803d;
+            border-radius: 8px 12px 6px 14px / 14px 8px 12px 6px;
+            box-shadow: 2px 3px 0px rgba(21, 128, 61, 0.18);
+        }
+
+        .hand-box-purple {
+            border: 2.5px solid #7e22ce;
+            border-radius: 10px 14px 8px 12px;
+            box-shadow: 2px 3px 0px rgba(126, 34, 206, 0.18);
+        }
+
+        .hand-box-orange {
+            border: 2.5px solid #c2410c;
+            border-radius: 10px 12px 14px 8px;
+            box-shadow: 2px 3px 0px rgba(194, 65, 12, 0.18);
+        }
+
+        /* Highlighter Effect */
+        .highlight-yellow {
+            background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.6) 5.8%, rgba(254, 240, 138, 0.3) 93%, rgba(254, 240, 138, 0.8) 96%, rgba(254, 240, 138, 0) 98%);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        .highlight-pink {
+            background: linear-gradient(104deg, rgba(251, 207, 232, 0) 0.9%, rgba(251, 207, 232, 0.9) 2.4%, rgba(251, 207, 232, 0.5) 95%, rgba(251, 207, 232, 0) 98%);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        .highlight-cyan {
+            background: linear-gradient(104deg, rgba(165, 243, 252, 0) 0.9%, rgba(165, 243, 252, 0.9) 2.4%, rgba(165, 243, 252, 0.5) 95%, rgba(165, 243, 252, 0) 98%);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        /* Strike-through */
+        .strike-red {
+            text-decoration: line-through;
+            text-decoration-color: #dc2626;
+            text-decoration-thickness: 2.5px;
+            color: #64748b;
+        }
+
+        /* Notebook Tables */
+        .nb-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #1d4ed8;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .nb-table th {
+            padding: 8px 12px;
+            text-align: left;
+            border: 1.5px solid #93c5fd;
+        }
+
+        .nb-table td {
+            padding: 6px 12px;
+            border: 1.5px solid #cbd5e1;
+            vertical-align: top;
+        }
+
+        .nb-table tr:nth-child(even) td {
+            background-color: rgba(241, 245, 249, 0.7);
+        }
+
+        /* Print optimization for A4 Pages */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 12mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+
+            html, body {
+                width: 100% !important;
+                max-width: 100% !important;
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                font-size: 11.5pt !important;
+                line-height: 1.48 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            main {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .notebook-page {
+                background: #ffffff !important;
+                background-image: none !important;
+                box-shadow: none !important;
+                border: 1.2pt solid #64748b !important;
+                border-top-width: 4pt !important;
+                border-radius: 6pt !important;
+                padding: 11pt 13pt 11pt 23pt !important;
+                margin-bottom: 11pt !important;
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
+
+            .notebook-page::before {
+                left: 15pt !important;
+                width: 1.5pt !important;
+                background-color: rgba(220, 38, 38, 0.45) !important;
+            }
+
+            .hand-box-red, .hand-box-blue, .hand-box-green, .hand-box-purple, .hand-box-orange {
+                box-shadow: none !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            h1, h2, h3, h4, h5 {
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+
+            p, li {
+                orphans: 3;
+                widows: 3;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .grid {
+                gap: 7pt !important;
+            }
+
+            .nb-table {
+                font-size: 10.5pt !important;
+                table-layout: fixed !important;
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
+
+            .nb-table thead {
+                display: table-header-group !important;
+            }
+
+            .nb-table tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .nb-table th, .nb-table td {
+                padding: 4pt 7pt !important;
+                word-wrap: break-word !important;
+            }
+        }
+    </style>
+</head>
+<body class="py-6">
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-10">
+
+        <!-- ========================================================= -->
+        <!-- CLASS - 01 SECTION (document.pdf - Pages 1 to 14)         -->
+        <!-- ========================================================= -->
+        <section id="pronoun-class-01" class="space-y-8">
+
+            <!-- Class 01 Title, Definition & Reasons Banner -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-red-500 space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-red-100 text-red-700 px-3 py-1 rounded-full">Class-01 • Pronoun Basics &amp; Personal Pronoun</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <div class="flex flex-col items-center text-center space-y-3 my-2">
+                    <div class="hand-box-red px-8 py-2 bg-red-50/60">
+                        <h1 class="text-2xl sm:text-3xl font-bold ink-dark">Pronoun — Class-01</h1>
+                    </div>
+
+                    <div class="hand-box-blue px-6 sm:px-12 py-3 bg-yellow-50/70 w-full max-w-2xl">
+                        <h2 class="text-2xl sm:text-3xl font-bold ink-blue">Def :- <span class="ink-dark">Pronoun: It is a word which is used instead of a Noun.</span></h2>
+                    </div>
+                </div>
+
+                <!-- Reasons for Using Pronoun -->
+                <div class="hand-box-purple bg-purple-50/60 p-5 space-y-2.5 font-bold">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-purple underline">Reason :- Why do we use a Pronoun?</h3>
+                    <p>i) It is used for <span class="highlight-yellow">unknown person / things</span>.</p>
+                    <p>ii) It is used as an <span class="highlight-pink">introductory / Dummy / Fake subject</span>.</p>
+                    <p>iii) To <span class="highlight-cyan">avoid repetition of a Noun</span>.</p>
+                    <p>iv) <span class="highlight-yellow">To join the clause</span> <span class="text-base ink-slate">(Clause = S + V)</span>.</p>
+
+                    <div class="border-t border-purple-200 pt-3 space-y-2">
+                        <p>1. <span class="ink-blue underline">It</span> is my friend <span class="ink-green underline">who</span> helped me. <span class="text-sm ink-slate">→ Introductory subject (which introduces Noun)</span></p>
+                        <p>2. <span class="ink-blue underline">Someone</span> is knocking at the door. <span class="text-sm ink-slate">→ (Unknown Person)</span></p>
+                        <p>3. Donald Trump is a crazy person. <span class="strike-red">Donald Trump</span> (<span class="ink-green underline">He</span>) has recently got a prize. <span class="text-sm ink-slate">→ (Avoid of Repetition)</span></p>
+                        <p>4. <span class="ink-blue underline">It is</span><sub>(S+V)</sub> you <span class="ink-green underline">who</span><sub>(Pronoun - Clause)</sub> <span class="ink-blue underline">make</span><sub>(V)</sub> me happy. <span class="text-sm ink-slate">→ (Clause - S + V)</span></p>
+                    </div>
+                </div>
+
+                <!-- Types of Pronoun & 1. Personal Pronoun -->
+                <div class="hand-box-green bg-emerald-50/60 p-5 space-y-2 font-bold">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-green underline">Types of Pronoun :- 1. Personal Pronoun</h3>
+                    <p>• <span class="ink-blue">I, We, you, he, she, it, they etc.</span></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-white/90 border border-emerald-300 rounded-xl p-3">
+                            <p class="ink-purple underline">i) Persons :</p>
+                            <p>• <span class="ink-blue">1<sup>st</sup></span> — speaker <span class="ink-slate">(I, We)</span></p>
+                            <p>• <span class="ink-blue">2<sup>nd</sup></span> — to speak <span class="ink-slate">(You)</span></p>
+                            <p>• <span class="ink-blue">3<sup>rd</sup></span> — to be spoken <span class="ink-slate">(He, She, It, They)</span></p>
+                        </div>
+                        <div class="bg-white/90 border border-emerald-300 rounded-xl p-3">
+                            <p class="ink-purple underline">ii) Cases :</p>
+                            <p>• <span class="ink-blue">Sub.</span> (Subjective Case)</p>
+                            <p>• <span class="ink-blue">Obj.</span> (Objective Case)</p>
+                            <p>• <span class="ink-blue">Poss.</span> (Possessive Case: Adj. &amp; Pronoun)</p>
+                        </div>
+                    </div>
+                    <p class="pt-2 text-base sm:text-lg ink-red">★ Note: <span class="ink-dark">Possessive Pronoun takes a <span class="underline">singular / plural verb</span> according to the noun it represents when it works like a subject.</span></p>
+                </div>
+            </div>
+
+            <!-- Personal Pronoun Chart & Possessive Adjective vs Possessive Pronoun -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-blue-600 space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Class-01 • Personal Pronoun Chart &amp; Possessive Case</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- Complete Table from Page 6 -->
+                <div class="space-y-2 font-bold">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-red underline">★ Personal Pronoun Case Chart :-</h3>
+                    <div class="overflow-x-auto">
+                        <table class="nb-table">
+                            <thead>
+                                <tr class="bg-blue-700 text-white">
+                                    <th>Persons</th>
+                                    <th>Subj.</th>
+                                    <th>Obj.</th>
+                                    <th>Poss. Adjective</th>
+                                    <th>Poss. Pronoun</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="ink-purple" rowspan="2">1<sup>st</sup></td><td class="ink-blue">I</td><td>me</td><td>my</td><td class="ink-green">mine</td></tr>
+                                <tr><td class="ink-blue">We</td><td>us</td><td>our</td><td class="ink-green">ours</td></tr>
+                                <tr><td class="ink-purple">2<sup>nd</sup></td><td class="ink-blue">You</td><td>you</td><td>your</td><td class="ink-green">yours</td></tr>
+                                <tr><td class="ink-purple" rowspan="5">3<sup>rd</sup></td><td class="ink-blue">He</td><td>him</td><td>his</td><td class="ink-green">his</td></tr>
+                                <tr><td class="ink-blue">She</td><td>her</td><td>her</td><td class="ink-green">hers</td></tr>
+                                <tr><td class="ink-blue">It</td><td>it</td><td>its</td><td class="ink-red">— (No Poss. Pro.)</td></tr>
+                                <tr><td class="ink-blue">They</td><td>them</td><td>their</td><td class="ink-green">theirs</td></tr>
+                                <tr><td class="ink-blue">Any other Name (Sohan)</td><td>Sohan</td><td>Sohan's</td><td class="ink-green">Sohan's</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Possessive Rules & Examples from Pages 7 & 8 -->
+                <div class="hand-box-red bg-rose-50/70 p-4 space-y-2 font-bold">
+                    <h4 class="text-xl ink-red underline">★ Possessive Adjective vs. Possessive Pronoun Rules :-</h4>
+                    <p>• <span class="ink-red">No Apostrophe ('s)</span> in Possessive Pronouns: <span class="strike-red">my's</span> ✗, <span class="strike-red">your's</span> ✗, <span class="strike-red">her's</span> ✗, <span class="strike-red">our's</span> ✗, <span class="strike-red">their's</span> ✗</p>
+                    <p>1. <span class="highlight-yellow">Possessive Adjective + Noun</span></p>
+                    <p>2. <span class="highlight-cyan">Possessive Pronoun + No Noun</span></p>
+                    <p>3. <span class="highlight-pink">Possessive Adjective + Noun = Possessive Pronoun</span></p>
+
+                    <div class="pl-4 space-y-1 pt-2 border-t border-rose-200">
+                        <p>1. This is <span class="strike-red">your's</span> bag. ✗ &nbsp;|&nbsp; This is <span class="strike-red">yours</span> bag. ✗ &nbsp;|&nbsp; This is <span class="ink-green underline">your bag</span>. <span class="ink-green">✓</span></p>
+                        <p>2. I am a big fan of <span class="strike-red">your</span> <span class="ink-green underline">yours</span>. <span class="ink-green">✓</span> <span class="text-sm ink-slate">(Options: yours / your / M.O.A / N.O.A / P.4.0)</span></p>
+                        <p>3. This bag is <span class="ink-green underline">mine</span>. <span class="ink-green">✓</span> &nbsp;|&nbsp; This bag is <span class="strike-red">me</span>. ✗</p>
+                        <p>4. It is <span class="strike-red">hers</span> car. ✗ <span class="text-sm ink-slate">(Correct: It is <strong>her</strong> car ✓)</span></p>
+                        <p>5. This is <span class="strike-red">mine</span> bag. ✗ <span class="text-sm ink-slate">(Correct: This is <strong>my</strong> bag ✓)</span></p>
+                        <p>6. <span class="ink-green underline">Mine</span> is beautiful. <span class="ink-green">✓</span> &nbsp;|&nbsp; <span class="ink-green underline">Ours</span> is famous. <span class="ink-green">✓</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Use of Objective Case & Subjective Case (Pages 9 to 14) -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-emerald-600 space-y-7">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Class-01 • Objective &amp; Subjective Case Rules</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- Objective Case Rules -->
+                <div class="space-y-2.5 font-bold">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        # Use of Objective Case in Personal Pronoun :-
+                    </h3>
+                    <div class="bg-blue-50/70 border-l-4 border-blue-600 p-4 rounded-r-xl space-y-1.5">
+                        <p>i) <span class="highlight-yellow">After 'let'</span> &nbsp;|&nbsp; ii) <span class="highlight-yellow">After Preposition</span> &nbsp;|&nbsp; iii) <span class="highlight-yellow">After Verb</span> &nbsp;|&nbsp; iv) <span class="highlight-cyan">In case of comparison, Object to Object.</span></p>
+                        <div class="pl-4 space-y-1 pt-2">
+                            <p>1. Let <span class="ink-green underline">me</span> play. <span class="text-sm ink-slate">(I / me / my / mine)</span> <span class="ink-green">✓</span></p>
+                            <p>2. She depends<sub>(Prep.)</sub> on <span class="ink-green underline">him</span>. <span class="text-sm ink-slate">(him / he / his)</span> <span class="ink-green">✓</span></p>
+                            <p>3. She gave<sub>(V)</sub> <span class="ink-green underline">me</span><sub>(I.O.)</sub> a pen. <span class="text-sm ink-slate">(me / his / our)</span> <span class="ink-green">✓</span></p>
+                            <p>4. She<sub>(S)</sub> loves you<sub>(Obj.)</sub> more than <span class="ink-green underline">me</span><sub>(Obj.)</sub>. <span class="text-sm ink-slate">(me / I / mine)</span> <span class="ink-green">✓</span></p>
+                            <p>5. He<sub>(S)</sub> respects you<sub>(Obj.)</sub> more than <span class="ink-green underline">her</span><sub>(Obj.)</sub>. <span class="text-sm ink-slate">(she / her)</span> <span class="ink-green">✓</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subjective Case Rules -->
+                <div class="border-t-2 border-dashed border-slate-300 pt-6 space-y-3 font-bold">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        # Use of Subjective Case in Personal Pronoun :-
+                    </h3>
+                    <div class="bg-emerald-50/70 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-2">
+                        <p>1. <span class="highlight-yellow">Before Verb</span> &nbsp;|&nbsp; 2. <span class="highlight-cyan">In case of Comparison — Subj. to Subj.</span> &nbsp;|&nbsp; 3. <span class="highlight-pink">In Question Tag</span> &nbsp;|&nbsp; 4. <span class="highlight-yellow">In case of Introductory Subject ('It')</span></p>
+
+                        <div class="pl-4 space-y-1.5 pt-2">
+                            <p>1. <span class="ink-green underline">She</span> is my friend. <span class="text-sm ink-slate">[She / her / Hers]</span> <span class="ink-green">✓</span></p>
+                            <p>2. She<sub>(S)</sub> is better than <span class="strike-red">me</span> <span class="ink-green underline">I</span><sub>(S)</sub>. <span class="text-sm ink-slate">(I am = Hidden)</span> <span class="ink-green">✓</span></p>
+                            <p>3. He<sub>(S)</sub> is better than <span class="ink-green underline">you</span><sub>(S)</sub>. <span class="ink-green">✓</span></p>
+                            <p>4. You<sub>(S)</sub> are better than <span class="ink-green underline">she</span><sub>(S)</sub>. <span class="text-sm ink-slate">(She / her)</span> <span class="ink-green">✓</span></p>
+                            <p>5. <span class="ink-purple underline">Question Tag [H.V. + Pro.(Sub.) + ?] :</span></p>
+                            <p class="pl-4">• She is a teacher, <span class="ink-green underline">isn't she?</span></p>
+                            <p class="pl-4">• Ruhi has not completed the task, <span class="ink-green underline">has she?</span></p>
+                            <p class="pl-4">• Sachin met<sub>(V2)</sub> me yesterday, <span class="ink-green underline">didn't he?</span></p>
+                        </div>
+
+                        <!-- Introductory Dummy/Fake Subject Note (Pages 13 & 14) -->
+                        <div class="hand-box-blue bg-white/95 p-4 mt-2 space-y-1.5">
+                            <p class="ink-blue underline text-xl">4. In case of Introductory / Dummy / Fake Subject ('It') :-</p>
+                            <p class="ink-purple">Note → <span class="bg-yellow-100 px-2 py-0.5 rounded">It + be + Pronoun (Subj.)</span> &nbsp;|&nbsp; <span class="bg-cyan-100 px-2 py-0.5 rounded">It + be + Pronoun (Subj.) + Relative Pronoun + Verb</span></p>
+                            <p class="pl-4">• It is <span class="strike-red">me</span> <span class="ink-green underline">I</span>. <span class="ink-green">✓</span></p>
+                            <p class="pl-4">1. It is I / who <span class="strike-red">is</span> <span class="ink-green underline">am</span> responsible / for this mistake / N.E. <span class="ink-green">✓</span></p>
+                            <p class="pl-4">2. It was he / who <span class="strike-red">have</span> <span class="ink-green underline">has</span> bought the car / N.E. <span class="ink-green">✓</span></p>
+                            <p class="pl-4">3. It is I who <span class="strike-red">is</span> <span class="ink-green underline">am</span> to blame. <span class="ink-green">✓</span></p>
+                            <p class="pl-4">4. He helps me<sub>(Obj.)</sub> more than <span class="ink-green underline">she</span><sub>(Subj. - does)</sub> / <span class="ink-green underline">her</span><sub>(Obj.)</sub>. <span class="text-sm ink-slate">(Both valid depending on meaning)</span></p>
+                            <p class="pl-4">5. The teacher praised Riya<sub>(Obj.)</sub> more than <span class="ink-green underline">me</span><sub>(Obj.)</sub> / <span class="ink-green underline">I</span><sub>(Subj. - praised Riya)</sub>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- DIVIDER BANNER: CLASS-02 (SEQUENCE, DEMONSTRATIVE, DIST.) -->
+        <!-- ========================================================= -->
+        <div id="pronoun-class-02" class="py-3">
+            <div class="hand-box-purple bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-700 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Pronoun Class-02</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Sequence of Pronouns, Demonstrative &amp; Distributive</h2>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- CLASS - 02 SECTION (document (1).pdf - Pages 2 to 13)     -->
+        <!-- ========================================================= -->
+        <section class="space-y-8">
+
+            <!-- Sequence of Personal Pronouns (Pages 2 to 6) -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-purple-600 space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Class-02 • Sequence of Personal Pronouns</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                    Sequence of Personal Pronouns in a Sentence :-
+                </h3>
+
+                <!-- i) Positive Sense: 2-3-1 -->
+                <div class="hand-box-green bg-emerald-50/70 p-4 space-y-2 font-bold">
+                    <p class="text-xl ink-green underline">i) Positive Sense → <span class="highlight-yellow">2 - 3 - 1</span> <span class="text-base ink-slate">(2 = 2<sup>nd</sup> P; 3 = 3<sup>rd</sup> P; 1 = 1<sup>st</sup> Person)</span></p>
+                    <p class="text-base ink-blue">Pairs: <span class="ink-dark">(2, 3, 1) &nbsp;|&nbsp; (2, 3) &nbsp;|&nbsp; (3, 1) &nbsp;|&nbsp; (2, 1)</span></p>
+                    <div class="pl-4 space-y-1">
+                        <p>1. You and I <span class="strike-red">am</span> <span class="ink-green underline">are</span> friends. <span class="ink-green">✓</span></p>
+                        <p>2. <span class="strike-red">Priya, you and I</span> <span class="ink-green underline">You, Priya and I</span> are going to join politics. <span class="ink-green">✓</span></p>
+                        <p>3. <span class="strike-red">I and Sarah</span> <span class="ink-green underline">Sarah and I</span> went to the store yesterday. <span class="ink-green">✓</span></p>
+                        <p>4. You and she <span class="strike-red">needs</span> <span class="ink-green underline">need</span> to complete this work. <span class="ink-green">✓</span></p>
+                        <p>5. <span class="strike-red">I and he has</span> <span class="ink-green underline">He and I have</span> decided to volunteer. <span class="ink-green">✓</span></p>
+                    </div>
+                </div>
+
+                <!-- ii) Negative Sense: 1-2-3 -->
+                <div class="hand-box-red bg-rose-50/70 p-4 space-y-2 font-bold">
+                    <p class="text-xl ink-red underline">ii) Negative Sense → <span class="highlight-pink">1 - 2 - 3</span> <span class="text-base ink-slate">(accept mistake / sin / crime / fault / blame etc.)</span></p>
+                    <div class="pl-4 space-y-1">
+                        <p>1. <span class="strike-red">You and I</span> <span class="ink-green underline">I and you</span> are responsible for the delay in project. <span class="ink-green">✓</span></p>
+                        <p>2. <span class="strike-red">You, I and he</span> <span class="ink-green underline">I, you and he</span> made a mistake in a final matter. <span class="ink-green">✓</span></p>
+                        <p>3. <span class="strike-red">Jasmin and I</span> <span class="ink-green underline">I and Jasmin</span> will take the blame for the misunderstanding. <span class="ink-green">✓</span></p>
+                        <p>4. <span class="ink-green underline">I and you</span> are at fault for not checking the map correctly. <span class="ink-green">✓</span></p>
+                    </div>
+                </div>
+
+                <!-- iii) All Plural Personal Pronouns: 1-2-3 -->
+                <div class="hand-box-blue bg-blue-50/70 p-4 space-y-2 font-bold">
+                    <p class="text-xl ink-blue underline">iii) Order : <span class="highlight-cyan">1 - 2 - 3</span> ⇒ All Plural Personal Pronouns <span class="ink-red">[We, You, They]</span></p>
+                    <p>• Whether they are <span class="ink-green">positive</span> or <span class="ink-red">negative</span>, always follow <span class="ink-blue">(1, 2, 3) &nbsp;|&nbsp; (1, 2) &nbsp;|&nbsp; (2, 3) &nbsp;|&nbsp; (1, 3)</span>.</p>
+                    <div class="pl-4 space-y-1">
+                        <p>1. <span class="ink-green underline">We and they</span> committed a crime. <span class="text-sm ink-slate">(-ve)</span> <span class="ink-green">✓</span></p>
+                        <p>2. <span class="ink-green underline">We, you and they</span> must work together to achieve the goal. <span class="text-sm ink-slate">(+ve)</span> <span class="ink-green">✓</span></p>
+                        <p>3. <span class="ink-green underline">We and you</span> should help them. <span class="ink-green">✓</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Demonstrative Pronoun & 3. Distributive Pronoun (Pages 7 to 13) -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-indigo-600 space-y-7">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Class-02 • Demonstrative &amp; Distributive Pronoun</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- 2. Demonstrative Pronoun -->
+                <div class="space-y-3 font-bold">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        2. Demonstrative Pronoun :- <span class="ink-blue">This, That, These, Those</span>
+                    </h3>
+                    <div class="bg-sky-50/70 border-l-4 border-sky-600 p-4 rounded-r-xl space-y-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <p>• <span class="ink-blue">This</span> = Near = Singular</p>
+                            <p>• <span class="ink-blue">These</span> = Near = Plural</p>
+                            <p>• <span class="ink-purple">That</span> = Far = Singular</p>
+                            <p>• <span class="ink-purple">Those</span> = Far = Plural</p>
+                        </div>
+                        <div class="pl-4 space-y-1 pt-2 border-t border-sky-200">
+                            <p>1. <span class="ink-green underline">This</span> is a car. → <span class="ink-blue">(Demonstrative Pronoun)</span></p>
+                            <p>2. <span class="ink-purple underline">This</span> car is mine. → <span class="ink-purple">(Demonstrative Adjective)</span> <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded">[TRE]</span></p>
+                            <p>3. <span class="ink-green underline">That</span> looks like a very expensive car. → <span class="ink-blue">(Demo. Pronoun)</span></p>
+                            <p>4. <span class="ink-green underline">Those</span> are the mountains. → <span class="ink-blue">(Demo. Pronoun)</span></p>
+                            <p>5. <span class="ink-green underline">These</span> are delicious. <span class="text-sm ink-slate">(i) This ii) That iii) These iv) M.O.A v) N.O.A)</span></p>
+                            <p>6. <span class="ink-green underline">This</span> is heavy. <span class="text-sm ink-slate">(This, These, Those, M.O.A, N.O.A)</span></p>
+                            <p>7. <span class="ink-purple underline">This</span> box is heavy. Here "this" is — <span class="ink-purple">ii) Adjective</span> <span class="text-sm ink-slate">(i) Pronoun ii) Adjective iii) Noun iv) M.O.A v) N.O.A)</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Distributive Pronoun -->
+                <div class="border-t-2 border-dashed border-slate-300 pt-6 space-y-3 font-bold">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        3. Distributive Pronoun :- <span class="ink-blue">Each, Either, Neither</span>
+                    </h3>
+                    <div class="bg-amber-50/70 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2">
+                        <p>1. <span class="ink-blue">Each</span> : प्रत्येक : for <span class="highlight-yellow">two or more</span> persons / things (Min = 2).</p>
+                        <p>2. <span class="ink-blue">Either</span> : दो में से कोई एक : for <span class="highlight-yellow">2 persons / things</span>.</p>
+                        <p>3. <span class="ink-blue">Neither</span> : दो में से एक भी नहीं : for <span class="highlight-yellow">2 persons / things</span>.</p>
+
+                        <div class="hand-box-blue bg-white p-3 my-2 text-center">
+                            <p class="ink-purple">Structure (Individual Singular Subject) :-</p>
+                            <p class="text-lg ink-dark"><span class="ink-red">Each / Either / Neither</span> + <span class="ink-blue">of + the + N/P (Plural)</span> + <span class="ink-green">Verb (Singular)</span> + <span class="ink-purple">Pronoun (Singular)</span></p>
+                        </div>
+
+                        <div class="pl-4 space-y-1">
+                            <p>1. Each of them <span class="ink-green underline">is</span> intelligent. <span class="text-sm ink-slate">(is / are)</span> <span class="ink-green">✓</span></p>
+                            <p>2. Either of the two books <span class="strike-red">are</span> <span class="ink-green underline">is</span> useful. <span class="ink-green">✓</span></p>
+                            <p>3. Neither of the pens <span class="strike-red">are</span> <span class="ink-green underline">is</span> mine. <span class="ink-green">✓</span></p>
+                        </div>
+
+                        <!-- Any & None (More than 2) -->
+                        <div class="border-t border-amber-300 pt-2 space-y-1.5">
+                            <p>• <span class="ink-green">Any</span> : कई में से एक = <span class="highlight-cyan">More than 2 persons / things</span></p>
+                            <p class="pl-4">Eg: <span class="ink-green underline">Any</span> of the five students has bought the bag. <span class="ink-green">✓</span></p>
+                            <p class="pl-4">Eg: <span class="strike-red">Either</span> <span class="ink-green underline">Any</span> of the three students is going with me. <span class="ink-green">✓</span></p>
+
+                            <p class="pt-1">• <span class="ink-red">None</span> : कई में से एक भी नहीं = <span class="highlight-pink">More than 2 P / Th.</span></p>
+                            <p class="pl-4">1. None of them <span class="ink-green underline">are / is</span> hardworking. <span class="ink-purple">[N.E.]</span></p>
+                            <p class="pl-4">2. None of the food<sub>(Unc.)</sub> <span class="ink-green underline">was</span> wasted. <span class="ink-purple">[N.E.]</span> <span class="text-sm ink-slate">→ [None of the + Noun (Unc.) + Verb (Sing.)]</span></p>
+                            <p class="pl-4">3. <span class="strike-red">Neither</span> <span class="ink-green underline">None</span> of five poets is writing <span class="strike-red">their</span> <span class="ink-green underline">his</span> poem. <span class="ink-green">✓</span></p>
+                        </div>
+
+                        <!-- Each vs Every / Everyone Note (Pages 12 & 13) -->
+                        <div class="hand-box-red bg-rose-50/80 p-3.5 mt-2 space-y-1">
+                            <p class="ink-red underline">★ Crucial Note: Each vs. Every / Everyone :-</p>
+                            <p>• <span class="ink-blue">Each</span> → i) Pronoun &nbsp;|&nbsp; ii) Determiner (Min = 2)</p>
+                            <p>• <span class="ink-red">Every</span> → Pronoun (✗) &nbsp;|&nbsp; Determiner (✓) — More than 2 P / Th.</p>
+                            <p>• <span class="ink-green">Everyone</span> → Pronoun (✓)</p>
+                            <p class="pl-4">1. <span class="strike-red">Every of them</span> <span class="ink-green underline">Everyone / Each of them</span> is hardworking. <span class="ink-green">✓</span></p>
+                            <p class="pl-4">2. <span class="strike-red">Every of the students</span> <span class="ink-green underline">Each of the students</span> is doing <span class="strike-red">their</span> <span class="ink-green underline">his</span> work. <span class="ink-green">✓</span></p>
+                            <p class="pl-4">3. <span class="ink-green underline">Every student</span> is doing <span class="ink-green underline">his</span> work. <span class="ink-green">✓</span> <span class="text-sm ink-purple">→ [Every + N (Sing.) + V (Sing.) + Pro. (Sing.)]</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- DIVIDER BANNER: CLASS-03 (ONE, REFLEXIVE, EMPHATIC, ETC.) -->
+        <!-- ========================================================= -->
+        <div id="pronoun-class-03" class="py-3">
+            <div class="hand-box-green bg-gradient-to-r from-emerald-700 via-teal-600 to-cyan-700 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Pronoun Class-03</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Rule of 'One', Reflexive, Emphatic, Reciprocal &amp; Interrogative</h2>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- CLASS - 03 SECTION (document (2).pdf - Pages 2 to 14)     -->
+        <!-- ========================================================= -->
+        <section class="space-y-8">
+
+            <!-- Rule of 'One' & 3. Reflexive Pronoun (Pages 2 to 6) -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-emerald-600 space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Class-03 • Rule of 'One' &amp; Reflexive Pronoun</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- Rule of 'One' -->
+                <div class="space-y-2.5 font-bold">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        Rule of "One" :- <span class="ink-blue">"कोई" / हर किसी को</span>
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="nb-table">
+                            <thead>
+                                <tr class="bg-emerald-700 text-white">
+                                    <th>Sub.</th>
+                                    <th>Obj.</th>
+                                    <th>Possessive Adj.</th>
+                                    <th>Poss. Pronoun</th>
+                                    <th>Reflexive Pronoun</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ink-blue">One</td>
+                                    <td>One</td>
+                                    <td class="ink-red">One's</td>
+                                    <td>Ones</td>
+                                    <td class="ink-purple">Oneself</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pl-4 space-y-1 pt-1">
+                        <p>1. One must respect <span class="strike-red">the</span> <span class="ink-green underline">one's</span> nation. <span class="ink-green">✓</span></p>
+                        <p>2. If one wishes to succeed, <span class="strike-red">he</span> <span class="ink-green underline">one</span> must work hard. <span class="ink-green">✓</span></p>
+                        <p>3. One must protect <span class="strike-red">themselves</span> <span class="ink-green underline">oneself</span> from the cold. <span class="ink-green">✓</span></p>
+                        <p>4. Everyone should bring <span class="strike-red">one's</span> / <span class="strike-red">their</span> <span class="ink-green underline">his</span> notebook. <span class="ink-green">✓</span></p>
+                    </div>
+                </div>
+
+                <!-- 3. Reflexive Pronoun -->
+                <div class="border-t-2 border-dashed border-slate-300 pt-6 space-y-3 font-bold">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        3. Reflexive Pronoun :- <span class="ink-blue">स्वयं को / खुद को</span>
+                    </h3>
+                    <div class="bg-blue-50/70 border-l-4 border-blue-600 p-4 rounded-r-xl space-y-2">
+                        <p>• <span class="highlight-yellow">Self (singular)</span> &nbsp;|&nbsp; <span class="highlight-cyan">Selves (plural)</span></p>
+                        <p>• I = <span class="ink-blue">myself</span> &nbsp;|&nbsp; We = <span class="ink-blue">ourselves</span> &nbsp;|&nbsp; You = <span class="ink-blue">yourself / yourselves</span> &nbsp;|&nbsp; He = <span class="ink-blue">himself</span> &nbsp;|&nbsp; She = <span class="ink-blue">herself</span> &nbsp;|&nbsp; It = <span class="ink-blue">itself</span> &nbsp;|&nbsp; They = <span class="ink-blue">themselves</span></p>
+                        <p>• <span class="ink-purple">Subj = Obj :</span> Reflexive Pronouns are used with specific verbs (<span class="ink-red underline">Transitive Verb</span>):</p>
+                        <p class="pl-4 ink-green">Eg: introduce, enjoy, avail, present, absent, hurt etc. → <span class="bg-white px-2 py-0.5 rounded border border-blue-300">(T.V. + self / selves)</span></p>
+                        <div class="pl-4 space-y-1 pt-2 border-t border-blue-200">
+                            <p>1. He introduced to the DM. ✗ → He introduced <span class="ink-green underline">himself</span> to the DM. <span class="ink-green">✓</span></p>
+                            <p>2. He was absent<sub>(Adj.)</sub> from the lecture. <span class="ink-green">✓</span> &nbsp;|&nbsp; He <span class="ink-blue">absented</span><sub>(T.V.)</sub> <span class="ink-green underline">himself</span> from the lecture. <span class="ink-green">✓</span></p>
+                            <p>3. She enjoyed <span class="ink-green underline">herself</span> at the party. <span class="ink-green">✓</span></p>
+                            <p>4. We enjoyed <span class="ink-green underline">ourselves</span> during the road trip. <span class="ink-green">✓</span></p>
+                            <p>5. They availed <span class="strike-red">themself</span> <span class="ink-green underline">themselves</span> of the opportunities. <span class="ink-green">✓</span></p>
+                            <p>6. You hurt in a hurry. ✗ → You hurt <span class="ink-green underline">yourself</span> in a hurry. <span class="ink-green">✓</span></p>
+                            <p>7. You avail <span class="ink-green underline">yourself / yourselves</span> of the opportunities. <span class="ink-green">✓</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Emphatic, 5. Reciprocal & 6. Interrogative Pronouns (Pages 7 to 14) -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-orange-500 space-y-7">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-orange-100 text-orange-800 px-3 py-1 rounded-full">Class-03 • Emphatic, Reciprocal &amp; Interrogative</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- 4. Emphatic Pronoun -->
+                <div class="space-y-2.5 font-bold">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        4. Emphatic Pronoun :- <span class="ink-blue">Emphasis = बल देना / जोर देना (Insist on)</span>
+                    </h3>
+                    <div class="bg-purple-50/70 border-l-4 border-purple-600 p-4 rounded-r-xl space-y-1.5">
+                        <p>• <span class="highlight-yellow">self / selves = खुद / स्वयं</span> → Structure: <span class="bg-white px-2 py-0.5 rounded border border-purple-300">Noun / Pronoun + Emphatic Pronoun</span></p>
+                        <p class="pl-4">1. I <span class="ink-purple underline">myself</span> <span class="strike-red">am</span> purchased this house. <span class="ink-green">✓</span></p>
+                        <p class="pl-4">2. They <span class="ink-purple underline">themselves</span> admit their mistake. → The underlined part is: <span class="ink-purple">ii) Emphatic Pronoun</span> <span class="text-sm ink-slate">(i) Reflexive Pronoun ii) Emphatic Pronoun iii) Indefinite Pronoun iv) M.O.A v) N.O.A)</span></p>
+                        <p class="pl-4">3. Sumit <span class="ink-purple underline">himself</span> saw that incident yesterday. → <span class="ink-purple">Emphatic Pronoun</span></p>
+
+                        <!-- Note: Never use Emphatic / Reflexive Pronoun as a subject -->
+                        <div class="hand-box-red bg-rose-50/90 p-3.5 mt-2 space-y-1">
+                            <p class="ink-red underline">★ Note: Never use Emphatic / Reflexive Pronoun as a Subject :-</p>
+                            <p>1. You and <span class="strike-red">Myself</span> <span class="ink-green underline">I</span> are going to Delhi. <span class="ink-green">✓</span></p>
+                            <p>2. <span class="strike-red">Myself</span> <span class="ink-green underline">I am</span> Sumit Verma. <span class="ink-green">✓</span></p>
+                            <p>3. You, Harish and <span class="strike-red">Myself</span> <span class="ink-green underline">I</span> are watching a movie. <span class="ink-green">✓</span></p>
+                            <p>4. <span class="strike-red">Me and my friend</span> <span class="ink-green underline">My friend and I</span> are going to Dubai. <span class="ink-green">✓</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Reciprocal Pronoun -->
+                <div class="border-t-2 border-dashed border-slate-300 pt-5 space-y-2 font-bold">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        5. Reciprocal Pronoun :- <span class="ink-blue">"एक-दूसरे"</span>
+                    </h3>
+                    <div class="bg-emerald-50/70 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-1.5">
+                        <p>• <span class="ink-blue">i) Each other</span> → for <span class="highlight-yellow">2 Persons / Things</span> &nbsp;|&nbsp; <span class="ink-purple">ii) One another</span> → <span class="highlight-cyan">More than 2 Persons / Things</span></p>
+                        <p class="pl-4">1. Two sisters love <span class="ink-green underline">each other</span>. <span class="ink-green">✓</span></p>
+                        <p class="pl-4">2. Three brothers hate <span class="ink-green underline">one another</span>. <span class="ink-green">✓</span></p>
+                        <p class="pl-4">3. During the debate, the two candidates interrupted <span class="strike-red">one another</span> <span class="ink-green underline">each other</span>. <span class="ink-green">✓</span></p>
+                    </div>
+                </div>
+
+                <!-- 6. Interrogative Pronouns -->
+                <div class="border-t-2 border-dashed border-slate-300 pt-5 space-y-2.5 font-bold">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        6. Interrogative Pronouns :- <span class="ink-blue">Interrogate (V) = पूछताछ करना | Interrogation (N) = पूछताछ</span>
+                    </h3>
+                    <div class="bg-amber-50/70 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2">
+                        <p class="ink-dark">Who, What, Where, How, Why, When, Whom, Whose, Which etc.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-base sm:text-lg">
+                            <p>• <span class="ink-blue">Who</span> = Subj. ⇒ Noun / Persons</p>
+                            <p>• <span class="ink-blue">Whom</span> = Obj. ⇒ Noun / Persons</p>
+                            <p>• <span class="ink-blue">What</span> = Subj. / Obj. = Things</p>
+                            <p>• <span class="ink-blue">Which</span> = Things (Subj./Obj./Poss.) &amp; Choice in Persons</p>
+                            <p>• <span class="ink-purple">Where</span> = Place &nbsp;|&nbsp; <span class="ink-purple">When</span> = Time</p>
+                            <p>• <span class="ink-purple">How</span> = Manner &nbsp;|&nbsp; <span class="ink-purple">Why</span> = Cause</p>
+                            <p class="sm:col-span-2">• <span class="ink-red">Whose</span> = Possession (Poss.)</p>
+                        </div>
+                        <div class="border-t border-amber-300 pt-2 space-y-1">
+                            <p class="ink-purple">Structure: <span class="bg-white px-2 py-0.5 rounded border border-amber-300">Q.W. + H.V. + S + M.V. + ?</span></p>
+                            <p class="pl-4">1. <span class="strike-red">Who are your book?</span> ✗ &nbsp;|&nbsp; 2. <span class="ink-green underline">Which is your book?</span> <span class="ink-green">✓</span></p>
+                            <p class="pl-4">3. <span class="ink-green underline">How is your health?</span> <span class="ink-green">✓</span> &nbsp;|&nbsp; 4. <span class="ink-green underline">When are you going?</span> <span class="ink-green">✓</span></p>
+                        </div>
+                        <div class="hand-box-blue bg-white/95 p-3 mt-1">
+                            <p class="ink-blue underline">Intro to Relative Pronoun (Antecedent Rule) :-</p>
+                            <p>• <span class="ink-red">Antecedent = पूर्ववर्ती = पहले वाला</span> → Structure: <span class="highlight-yellow">Noun + Relative Pronoun + Verb</span></p>
+                            <p>• <span class="ink-green">Verb agrees to the antecedent of R.P.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- DIVIDER BANNER: CLASS-04 (RELATIVE PRONOUN COMPLETE)      -->
+        <!-- ========================================================= -->
+        <div id="pronoun-class-04" class="py-3">
+            <div class="hand-box-blue bg-gradient-to-r from-blue-700 via-indigo-600 to-purple-700 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Pronoun Class-04</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Relative Pronoun (Who, Whom, Which, That, Whose, What)</h2>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- CLASS - 04 SECTION (document (3).pdf - Pages 1 to 10)     -->
+        <!-- ========================================================= -->
+        <section class="space-y-8">
+
+            <!-- 1. Who, 2. Whom, 3. Which (Pages 1 to 3) -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-blue-700 space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Class-04 • Who, Whom &amp; Which</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                    7. Relative Pronoun :- <span class="ink-blue">Which relates to its antecedent.</span>
+                </h3>
+                <p class="font-bold ink-dark">Eg: <span class="highlight-yellow">who, whom, which, that, whose, what</span></p>
+
+                <!-- 1. Who -->
+                <div class="bg-blue-50/70 border-l-4 border-blue-600 p-4 rounded-r-xl space-y-1.5 font-bold">
+                    <p class="text-xl ink-blue">1. Who → <span class="ink-dark">Human Being / Person ; Subjective Case</span> <span class="text-base ink-purple">[Ante.(P) + R.P.(Sub.) + V]</span></p>
+                    <p class="pl-4">1. I met the boy<sub>(Ante.)</sub> <span class="ink-green underline">who</span><sub>(Sub.)</sub> helped<sub>(V)</sub> me last night. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">2. I know the girl <span class="ink-green underline">who</span> helped him. <span class="text-sm ink-slate">(Who / Whom)</span> <span class="ink-green">✓</span></p>
+                </div>
+
+                <!-- 2. Whom -->
+                <div class="bg-purple-50/70 border-l-4 border-purple-600 p-4 rounded-r-xl space-y-1.5 font-bold">
+                    <p class="text-xl ink-purple">2. Whom → <span class="ink-dark">Human Being / Person ; Objective Case</span> <span class="text-base ink-blue">[Ante.(P) + R.P.(Obj.) + S + V]</span></p>
+                    <p class="pl-4">1. This is the man<sub>(P)</sub> <span class="ink-green underline">whom</span> I want to marry. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">2. The professor <span class="ink-green underline">whom</span> I respected most has retired. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">3. To <span class="ink-green underline">whom</span> did you send the confidential <span class="text-sm ink-slate">(गुप्त)</span> documents? <span class="text-sm ink-slate">[Who / whom]</span> <span class="ink-green">✓</span></p>
+                </div>
+
+                <!-- 3. Which -->
+                <div class="bg-emerald-50/70 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-1.5 font-bold">
+                    <p class="text-xl ink-green">3. Which → <span class="ink-dark">Things : Subj. / Obj. / Poss.</span></p>
+                    <p class="pl-4">1. This is the car<sub>(Th.)</sub> <span class="ink-green underline">which</span><sub>(O)</sub> I<sub>(S)</sub> want to purchase. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">2. This is the book<sub>(Th.)</sub> <span class="ink-green underline">which</span><sub>(S)</sub> helps<sub>(V)</sub> me a lot in my studies. <span class="ink-green">✓</span></p>
+                </div>
+            </div>
+
+            <!-- 4. That, 5. Whose & 6. What (Pages 4 to 10) -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-rose-600 space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-rose-100 text-rose-800 px-3 py-1 rounded-full">Class-04 • That, Whose &amp; What Rules</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- 4. That -->
+                <div class="hand-box-red bg-rose-50/70 p-4 space-y-2 font-bold">
+                    <p class="text-xl ink-red">4. That → <span class="ink-dark">Person + Thing ; Specific Case :</span></p>
+                    <p class="ink-blue">→ <span class="highlight-yellow">Superlative Degree, same, only, anything, something, everything, nothing, all, little, few</span></p>
+                    <div class="pl-4 space-y-1.5 pt-1">
+                        <p>1. I have spent the little money / <span class="strike-red">which</span> <span class="ink-green underline">that</span> I had / N.E. <span class="ink-green">✓</span></p>
+                        <p>2. This is the same book / <span class="strike-red">which</span> <span class="ink-green underline">that</span> I gave you yesterday / N.E. <span class="ink-green">✓</span></p>
+                        <p>3. Everything / <span class="strike-red">which</span> <span class="ink-green underline">that</span> she told us / turned out to be true / N.E. <span class="ink-green">✓</span></p>
+                        <p>4. This is the best idea <span class="ink-green underline">that</span> you ever gave. <span class="text-sm ink-slate">(i) that ii) which iii) whom iv) M.O.A v) N.O.A)</span> <span class="ink-green">✓</span></p>
+                        <p>5. This is the only book / <span class="strike-red">which</span> <span class="ink-green underline">that</span> helped me in my exams / N.E. <span class="ink-green">✓</span></p>
+                        <p>6. I have sold the few books / <span class="strike-red">which</span> <span class="ink-green underline">that</span> I had / N.E. <span class="ink-green">✓</span></p>
+                    </div>
+
+                    <div class="border-t border-rose-300 pt-2 space-y-1">
+                        <p class="ink-purple underline">Miscellaneous Errors :-</p>
+                        <p class="pl-4">7. He told a joke / <span class="strike-red">which</span> <span class="ink-green underline">that</span> nobody found funny / N.E. <span class="ink-green">✓</span></p>
+                        <p class="pl-4">8. He bought a new car, the screen of <span class="ink-green underline">which</span><sub>(Poss. case)</sub> is high definition. <span class="text-sm ink-slate">(that / whom / which / M.O.A / N.O.A)</span> <span class="ink-green">✓</span></p>
+                    </div>
+                </div>
+
+                <!-- 5. Whose -->
+                <div class="bg-amber-50/70 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-1.5 font-bold">
+                    <p class="text-xl ink-orange">5. Whose → <span class="ink-dark">Possessive Case</span> <span class="highlight-yellow">[Noun + Whose + Noun]</span></p>
+                    <p class="pl-4">1. This is Shruti Sharma <span class="ink-green underline">whose</span> brother is in Army. <span class="text-sm ink-slate">(whose / which / who / whom)</span> <span class="ink-green">✓</span></p>
+                    <p class="pl-4">2. The company <span class="ink-green underline">whose</span> profits doubled this year is expanding globally. <span class="text-sm ink-slate">(which / that / whose / M.O.A / N.O.A)</span> <span class="ink-green">✓</span></p>
+                    <p class="pl-4">3. She is my sister <span class="ink-green underline">whose</span> husband works in WIPRO. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">4. The car, <span class="strike-red">the engine of which</span> <span class="ink-green underline">whose engine</span> was smoking, pulled over to the side / M.O.A / N.O.A. <span class="ink-green">✓</span></p>
+                </div>
+
+                <!-- 6. What -->
+                <div class="bg-sky-50/70 border-l-4 border-sky-600 p-4 rounded-r-xl space-y-1.5 font-bold">
+                    <p class="text-xl ink-blue">6. What → <span class="ink-dark">Verb + What (Verb works as an antecedent) | What = जो / जिसे</span></p>
+                    <p class="pl-4">1. I do <span class="ink-green underline">what</span> I like. <span class="text-sm ink-slate">(that / what / which)</span> <span class="ink-green">✓</span></p>
+                    <p class="pl-4">2. You should do<sub>(V)</sub> / <span class="strike-red">that</span> <span class="ink-green underline">what</span> makes you happy / N.E. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">3. He didn't realize<sub>(V)</sub> / <span class="strike-red">which</span> <span class="ink-green underline">what</span> he had lost / N.E. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">4. I don't understand / <span class="strike-red">what do you mean</span> <span class="ink-green underline">what you mean</span> by that comment / N.E. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">5. We must decide / <span class="strike-red">what are we</span> <span class="ink-green underline">what we are</span><sub>(R.P. + S + V)</sub> going to do next / M.O.A / N.O.A. <span class="ink-green">✓</span></p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CLASSROOM BOARD PRACTICE SESSION (document (4).pdf)       -->
+        <!-- ========================================================= -->
+        <section id="pronoun-practice-session" class="space-y-8">
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-amber-500 space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Pronoun • Classroom Practice Session</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                    Pronoun — Practice Session (Exception: Choice / Selection) :-
+                </h3>
+
+                <div class="hand-box-orange bg-amber-50/70 p-5 space-y-3 font-bold">
+                    <p>• <span class="ink-blue">Which</span> → Generally — Things</p>
+                    <p>• <span class="ink-red">Exception (Choice / Selection) :</span> → <span class="highlight-yellow">Which (for Person)</span></p>
+
+                    <div class="pl-4 space-y-2 pt-2 border-t border-amber-300">
+                        <p>1. <span class="ink-green underline">Which</span> of these women is your sister? <span class="text-sm ink-slate">(Who / Whom / Which)</span> <span class="ink-green">✓</span></p>
+                        <p>2. <span class="ink-green underline">Which</span> of these gentlemen is your father? <span class="text-sm ink-slate">(Who / Which)</span> <span class="ink-green">✓</span></p>
+                        <p>3. <span class="ink-green underline">Which</span> of the two states has most population? <span class="ink-green">✓</span></p>
+                        <p>4. <span class="ink-green underline">Which</span> of these students is a monitor? <span class="ink-green">✓</span></p>
+                    </div>
+
+                    <!-- Verb & Pronoun Concept Check (Pages 2 & 3) -->
+                    <div class="hand-box-blue bg-white/95 p-4 mt-2 space-y-1.5">
+                        <p class="ink-blue underline">★ Quick Grammar Concept Check (Action Verb vs. Linking Verb) :-</p>
+                        <p>• <span class="ink-green">Who are you?</span> → <span class="ink-purple">I am Sheetal!</span> &nbsp;|&nbsp; <span class="ink-blue">Who is teaching you?</span></p>
+                        <p>• She was<sub>(L.V.)</sub> a doctor.</p>
+                        <p>• She was<sub>(H.V.)</sub> playing<sub>(M.V. - A.V.)</sub> tennis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- DIVIDER BANNER: 42 PRACTICE MCQs (document (5).pdf)       -->
+        <!-- ========================================================= -->
+        <div id="pronoun-mcq-set" class="py-3">
+            <div class="hand-box-red bg-gradient-to-r from-rose-700 via-red-600 to-orange-600 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Complete MCQ Set</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Pronoun Practice Questions (Q.1 to Q.42 with Answers)</h2>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 42 MCQs COMPLETE LIST (document (5).pdf - Pages 4 to 45)  -->
+        <!-- ========================================================= -->
+        <section class="space-y-8">
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-rose-600 space-y-5 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-rose-100 text-rose-800 px-3 py-1 rounded-full">Complete Practice Sheet • Q.1 to Q.42</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+
+                    <!-- Q.1 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.1</span> Each of the girls brought <span class="ink-green underline">her</span> own lunchbox.</p>
+                        <p class="text-base ink-slate pl-4">a) her &nbsp;&nbsp; b) their &nbsp;&nbsp; c) hers &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.2 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.2</span> Neither Riya nor her friends completed <span class="ink-green underline">their</span> assignment.</p>
+                        <p class="text-base ink-slate pl-4">a) her &nbsp;&nbsp; b) their &nbsp;&nbsp; c) its &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (b)</p>
+                    </div>
+
+                    <!-- Q.3 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.3</span> Everyone must submit <span class="ink-green underline">his / her</span> documents today.</p>
+                        <p class="text-base ink-slate pl-4">a) their &nbsp;&nbsp; b) his/her &nbsp;&nbsp; c) his &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (d)</p>
+                    </div>
+
+                    <!-- Q.4 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.4</span> The jury gave <span class="ink-green underline">its</span> verdict at last.</p>
+                        <p class="text-base ink-slate pl-4">a) their &nbsp;&nbsp; b) its &nbsp;&nbsp; c) his &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (b)</p>
+                    </div>
+
+                    <!-- Q.5 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.5</span> This is the boy <span class="ink-green underline">whose</span> science project won the first prize.</p>
+                        <p class="text-base ink-slate pl-4">a) who &nbsp;&nbsp; b) whom &nbsp;&nbsp; c) whose &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (c)</p>
+                    </div>
+
+                    <!-- Q.6 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.6</span> No one admitted that the mistake was <span class="ink-green underline">his / his or her</span>.</p>
+                        <p class="text-base ink-slate pl-4">a) his &nbsp;&nbsp; b) theirs &nbsp;&nbsp; c) his/her &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (d)</p>
+                    </div>
+
+                    <!-- Q.7 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.7</span> Neither of the two plans has proved workable, has <span class="ink-green underline">it</span>?</p>
+                        <p class="text-base ink-slate pl-4">a) it &nbsp;&nbsp; b) they &nbsp;&nbsp; c) he &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.8 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.8</span> The teacher asked Rohan and <span class="ink-green underline">me</span> to submit the notebooks.</p>
+                        <p class="text-base ink-slate pl-4">a) I &nbsp;&nbsp; b) me &nbsp;&nbsp; c) myself &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (b)</p>
+                    </div>
+
+                    <!-- Q.9 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.9</span> The students, many of <span class="ink-green underline">whom</span> were absent, missed the announcement.</p>
+                        <p class="text-base ink-slate pl-4">a) which &nbsp;&nbsp; b) who &nbsp;&nbsp; c) whom &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (c)</p>
+                    </div>
+
+                    <!-- Q.10 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.10</span> Between you and <span class="ink-green underline">me</span>, the plan seems risky.</p>
+                        <p class="text-base ink-slate pl-4">a) I &nbsp;&nbsp; b) me &nbsp;&nbsp; c) myself &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (b)</p>
+                    </div>
+
+                    <!-- Q.11 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.11</span> Such mistakes will never correct <span class="ink-green underline">themselves / itself</span> by merely ignoring them.</p>
+                        <p class="text-base ink-slate pl-4">a) them &nbsp;&nbsp; b) themselves &nbsp;&nbsp; c) itself &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (c) <span class="text-xs ink-slate">(As per PDF answer key; grammatically plural 'mistakes' takes 'themselves')</span></p>
+                    </div>
+
+                    <!-- Q.12 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.12</span> The committee expressed <span class="ink-green underline">its</span> gratitude to the chairman.</p>
+                        <p class="text-base ink-slate pl-4">a) their &nbsp;&nbsp; b) its &nbsp;&nbsp; c) his &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (b)</p>
+                    </div>
+
+                    <!-- Q.13 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.13</span> This is the same girl <span class="ink-green underline">who</span> scored highest last year.</p>
+                        <p class="text-base ink-slate pl-4">a) who &nbsp;&nbsp; b) whom &nbsp;&nbsp; c) whose &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (A)</p>
+                    </div>
+
+                    <!-- Q.14 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.14</span> Each of us must judge <span class="ink-green underline">our own</span> actions honestly.</p>
+                        <p class="text-base ink-slate pl-4">a) our &nbsp;&nbsp; b) our own &nbsp;&nbsp; c) ourselves &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (b)</p>
+                    </div>
+
+                    <!-- Q.15 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.15</span> He behaved in a manner <span class="ink-green underline">which / that</span> surprised everyone.</p>
+                        <p class="text-base ink-slate pl-4">a) who &nbsp;&nbsp; b) which &nbsp;&nbsp; c) that &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (d)</p>
+                    </div>
+
+                    <!-- Q.16 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.16</span> She prepared the entire presentation <span class="ink-green underline">(herself)</span> without any help.</p>
+                        <p class="text-base ink-slate pl-4">a) themselves &nbsp;&nbsp; b) themselves &nbsp;&nbsp; c) himself &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (e)</p>
+                    </div>
+
+                    <!-- Q.17 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.17</span> They looked at <span class="ink-green underline">themselves</span> in the mirror before leaving.</p>
+                        <p class="text-base ink-slate pl-4">a) themselves &nbsp;&nbsp; b) each other &nbsp;&nbsp; c) himself &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.18 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.18</span> The two friends always support <span class="ink-green underline">each other</span> in difficult times.</p>
+                        <p class="text-base ink-slate pl-4">a) each other &nbsp;&nbsp; b) one another &nbsp;&nbsp; c) themselves &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (d) <span class="text-xs ink-slate">(As per PDF answer key; for two friends 'each other' (a) is exact)</span></p>
+                    </div>
+
+                    <!-- Q.19 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.19</span> <span class="ink-green underline">These / Those</span> of the books on the table belongs to me.</p>
+                        <p class="text-base ink-slate pl-4">a) These &nbsp;&nbsp; b) This &nbsp;&nbsp; c) Those &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (d)</p>
+                    </div>
+
+                    <!-- Q.20 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.20</span> I don't know <span class="ink-green underline">who</span> called me last night.</p>
+                        <p class="text-base ink-slate pl-4">a) who &nbsp;&nbsp; b) whom &nbsp;&nbsp; c) whose &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.21 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.21</span> The manager, <span class="ink-green underline">whose</span> advice we always follow, is on leave.</p>
+                        <p class="text-base ink-slate pl-4">a) whose &nbsp;&nbsp; b) who &nbsp;&nbsp; c) whom &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.22 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.22</span> I have never seen <span class="ink-green underline">anyone</span> as talented as her.</p>
+                        <p class="text-base ink-slate pl-4">a) someone &nbsp;&nbsp; b) anyone &nbsp;&nbsp; c) no one &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (b)</p>
+                    </div>
+
+                    <!-- Q.23 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.23</span> <span class="ink-green underline">Anyone / Everyone</span> wants to join the team should apply today.</p>
+                        <p class="text-base ink-slate pl-4">a) Anyone &nbsp;&nbsp; b) Everyone &nbsp;&nbsp; c) Somebody &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (d)</p>
+                    </div>
+
+                    <!-- Q.24 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.24</span> We should rely on <span class="ink-green underline">each other</span> in times of trouble.</p>
+                        <p class="text-base ink-slate pl-4">a) themselves &nbsp;&nbsp; b) oneself &nbsp;&nbsp; c) each other &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (c)</p>
+                    </div>
+
+                    <!-- Q.25 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.25</span> The players congratulated <span class="ink-green underline">one another / each other</span> after winning the match.</p>
+                        <p class="text-base ink-slate pl-4">a) one another &nbsp;&nbsp; b) themselves &nbsp;&nbsp; c) each other &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (d)</p>
+                    </div>
+
+                    <!-- Q.26 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.26</span> I couldn't understand <span class="ink-green underline">what</span> he meant by that remark.</p>
+                        <p class="text-base ink-slate pl-4">a) what &nbsp;&nbsp; b) which &nbsp;&nbsp; c) whom &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.27 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.27</span> She doesn't know <span class="ink-green underline">who</span> will help her in this matter.</p>
+                        <p class="text-base ink-slate pl-4">a) who &nbsp;&nbsp; b) whom &nbsp;&nbsp; c) whose &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.28 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.28</span> <span class="ink-green underline">All / Some</span> of the mistakes were noticed by the teacher.</p>
+                        <p class="text-base ink-slate pl-4">a) All &nbsp;&nbsp; b) Some &nbsp;&nbsp; c) None &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (d)</p>
+                    </div>
+
+                    <!-- Q.29 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.29</span> I have no idea <span class="ink-green underline">who</span> took my pen.</p>
+                        <p class="text-base ink-slate pl-4">a) who &nbsp;&nbsp; b) whom &nbsp;&nbsp; c) whose &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.30 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.30</span> She can take care of <span class="ink-green underline">herself</span> very well.</p>
+                        <p class="text-base ink-slate pl-4">a) herself &nbsp;&nbsp; b) himself &nbsp;&nbsp; c) themselves &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.31 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.31</span> The students divided the tasks among <span class="ink-green underline">themselves / one another</span>.</p>
+                        <p class="text-base ink-slate pl-4">a) themselves &nbsp;&nbsp; b) each other &nbsp;&nbsp; c) one another &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (d)</p>
+                    </div>
+
+                    <!-- Q.32 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.32</span> <span class="ink-green underline">Which</span> of the two roads leads to the station?</p>
+                        <p class="text-base ink-slate pl-4">a) Which &nbsp;&nbsp; b) What &nbsp;&nbsp; c) Who &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.33 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.33</span> I don't trust <span class="ink-green underline">anyone</span> in this matter.</p>
+                        <p class="text-base ink-slate pl-4">a) anyone &nbsp;&nbsp; b) somebody &nbsp;&nbsp; c) no one &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.34 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.34</span> We congratulated the winners and thanked <span class="ink-green underline">one another</span>.</p>
+                        <p class="text-base ink-slate pl-4">a) themselves &nbsp;&nbsp; b) each other &nbsp;&nbsp; c) one another &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (c)</p>
+                    </div>
+
+                    <!-- Q.35 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.35</span> <span class="ink-green underline">Few / Several / All</span> of the candidates scored above 90%.</p>
+                        <p class="text-base ink-slate pl-4">a) Few &nbsp;&nbsp; b) Several &nbsp;&nbsp; c) All &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (d)</p>
+                    </div>
+
+                    <!-- Q.36 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.36</span> I cannot find the student <span class="ink-green underline">whose</span> bag was left in the classroom.</p>
+                        <p class="text-base ink-slate pl-4">a) whose &nbsp;&nbsp; b) who &nbsp;&nbsp; c) whom &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.37 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.37</span> She completed the experiment all by <span class="ink-green underline">herself</span> without any guidance.</p>
+                        <p class="text-base ink-slate pl-4">a) herself &nbsp;&nbsp; b) themselves &nbsp;&nbsp; c) himself &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.38 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.38</span> I want to know <span class="ink-green underline">which</span> of these two proposals is more viable.</p>
+                        <p class="text-base ink-slate pl-4">a) who &nbsp;&nbsp; b) which &nbsp;&nbsp; c) whom &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (b)</p>
+                    </div>
+
+                    <!-- Q.39 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.39</span> The teacher explained the solution to the students, and they understood it by <span class="ink-green underline">themselves</span>.</p>
+                        <p class="text-base ink-slate pl-4">a) themselves &nbsp;&nbsp; b) himself &nbsp;&nbsp; c) herself &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.40 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.40</span> We have invited the speaker <span class="ink-green underline">whose</span> books have inspired many students.</p>
+                        <p class="text-base ink-slate pl-4">a) whose &nbsp;&nbsp; b) who &nbsp;&nbsp; c) whom &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                    <!-- Q.41 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.41</span> I myself will handle the complaints, not <span class="ink-green underline">you / them</span>.</p>
+                        <p class="text-base ink-slate pl-4">a) you &nbsp;&nbsp; b) them &nbsp;&nbsp; c) myself &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (d)</p>
+                    </div>
+
+                    <!-- Q.42 -->
+                    <div class="bg-white/90 border-2 border-slate-300 rounded-xl p-4 space-y-1">
+                        <p class="ink-dark"><span class="ink-blue">Q.42</span> Do you know <span class="ink-green underline">who</span> wrote the letter to the editor?</p>
+                        <p class="text-base ink-slate pl-4">a) who &nbsp;&nbsp; b) whom &nbsp;&nbsp; c) whose &nbsp;&nbsp; d) More than one of the above &nbsp;&nbsp; e) None of the above</p>
+                        <p class="text-base ink-green pl-4">Ans. (a)</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CLOSING MOTIVATIONAL BANNER                               -->
+        <!-- ========================================================= -->
+        <footer class="pt-2 pb-6">
+            <div class="notebook-page rounded-2xl p-6 sm:p-8 pl-10 sm:pl-16 border-t-8 border-emerald-600 text-center space-y-3">
+                <div class="inline-block hand-box-green bg-gradient-to-r from-emerald-50 via-yellow-50 to-sky-50 px-6 sm:px-10 py-4">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+                        ★ End of Pronoun Complete Notes ★
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold ink-blue mt-3 tracking-wide">
+                        Keep it up with <span class="ink-red underline decoration-wavy">Pratap Sanjay Sir</span>
+                    </h2>
+                    <p class="text-base sm:text-lg font-bold ink-slate mt-1">
+                        Practice Daily • Revise Regularly • Succeed Confidently
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+</html>
