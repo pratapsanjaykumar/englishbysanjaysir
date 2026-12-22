@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adjective Complete Handwritten Notes | English By Pratap Sanjay Sir</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Kalam (Handwritten) & Nunito (Clean Readability) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Kalam', cursive;
+            font-size: 19px;
+            background-color: #f3efe6;
+            background-image: radial-gradient(#d6cfc2 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #1e293b;
+            line-height: 1.75;
+        }
+
+        .font-clean {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Realistic Notebook Ruled Lines */
+        .notebook-page {
+            background-color: #fffef9;
+            background-image: linear-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 100% 2.25rem;
+            box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        /* Red Notebook Margin Line */
+        .notebook-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 2.75rem;
+            width: 2px;
+            background-color: rgba(244, 63, 94, 0.35);
+            pointer-events: none;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                font-size: 18px;
+            }
+            .notebook-page::before {
+                left: 1.5rem;
+            }
+        }
+
+        /* Custom Handwritten Ink Colors */
+        .ink-blue { color: #1d4ed8; }
+        .ink-dark { color: #0f172a; }
+        .ink-red { color: #dc2626; }
+        .ink-green { color: #15803d; }
+        .ink-purple { color: #7e22ce; }
+        .ink-orange { color: #c2410c; }
+        .ink-slate { color: #475569; }
+
+        /* Hand-drawn Box Borders */
+        .hand-box-red {
+            border: 2.5px solid #dc2626;
+            border-radius: 6px 14px 8px 12px / 12px 6px 14px 8px;
+            box-shadow: 2px 3px 0px rgba(220, 38, 38, 0.18);
+        }
+
+        .hand-box-blue {
+            border: 2.5px solid #1d4ed8;
+            border-radius: 12px 6px 14px 8px / 6px 14px 8px 12px;
+            box-shadow: 2px 3px 0px rgba(29, 78, 216, 0.18);
+        }
+
+        .hand-box-green {
+            border: 2.5px solid #15803d;
+            border-radius: 8px 12px 6px 14px / 14px 8px 12px 6px;
+            box-shadow: 2px 3px 0px rgba(21, 128, 61, 0.18);
+        }
+
+        .hand-box-purple {
+            border: 2.5px solid #7e22ce;
+            border-radius: 10px 14px 8px 12px;
+            box-shadow: 2px 3px 0px rgba(126, 34, 206, 0.18);
+        }
+
+        .hand-box-orange {
+            border: 2.5px solid #c2410c;
+            border-radius: 10px 12px 14px 8px;
+            box-shadow: 2px 3px 0px rgba(194, 65, 12, 0.18);
+        }
+
+        /* Highlighter Effect */
+        .highlight-yellow {
+            background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.6) 5.8%, rgba(254, 240, 138, 0.3) 93%, rgba(254, 240, 138, 0.8) 96%, rgba(254, 240, 138, 0) 98%);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        .highlight-pink {
+            background: linear-gradient(104deg, rgba(251, 207, 232, 0) 0.9%, rgba(251, 207, 232, 0.9) 2.4%, rgba(251, 207, 232, 0.5) 95%, rgba(251, 207, 232, 0) 98%);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        .highlight-cyan {
+            background: linear-gradient(104deg, rgba(165, 243, 252, 0) 0.9%, rgba(165, 243, 252, 0.9) 2.4%, rgba(165, 243, 252, 0.5) 95%, rgba(165, 243, 252, 0) 98%);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        /* Strike-through */
+        .strike-red {
+            text-decoration: line-through;
+            text-decoration-color: #dc2626;
+            text-decoration-thickness: 2.5px;
+            color: #64748b;
+        }
+
+        /* Notebook Tables */
+        .nb-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #1d4ed8;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .nb-table th {
+            padding: 8px 12px;
+            text-align: left;
+            border: 1.5px solid #93c5fd;
+        }
+
+        .nb-table td {
+            padding: 6px 12px;
+            border: 1.5px solid #cbd5e1;
+            vertical-align: top;
+        }
+
+        .nb-table tr:nth-child(even) td {
+            background-color: rgba(241, 245, 249, 0.7);
+        }
+
+        /* Print optimization for A4 Pages */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 12mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+
+            html, body {
+                width: 100% !important;
+                max-width: 100% !important;
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                font-size: 11.5pt !important;
+                line-height: 1.48 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            main {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .notebook-page {
+                background: #ffffff !important;
+                background-image: none !important;
+                box-shadow: none !important;
+                border: 1.2pt solid #64748b !important;
+                border-top-width: 4pt !important;
+                border-radius: 6pt !important;
+                padding: 11pt 13pt 11pt 23pt !important;
+                margin-bottom: 11pt !important;
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
+
+            .notebook-page::before {
+                left: 15pt !important;
+                width: 1.5pt !important;
+                background-color: rgba(220, 38, 38, 0.45) !important;
+            }
+
+            .hand-box-red, .hand-box-blue, .hand-box-green, .hand-box-purple, .hand-box-orange {
+                box-shadow: none !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            h1, h2, h3, h4, h5 {
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+
+            p, li {
+                orphans: 3;
+                widows: 3;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .grid {
+                gap: 7pt !important;
+            }
+
+            .nb-table {
+                font-size: 10.5pt !important;
+                table-layout: fixed !important;
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
+
+            .nb-table thead {
+                display: table-header-group !important;
+            }
+
+            .nb-table tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .nb-table th, .nb-table td {
+                padding: 4pt 7pt !important;
+                word-wrap: break-word !important;
+            }
+        }
+    </style>
+</head>
+<body class="py-6">
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-10">
+
+        <!-- ========================================================= -->
+        <!-- CLASS - 01 SECTION (document_2.pdf - Pages 2 to 11)       -->
+        <!-- ========================================================= -->
+        <section id="adjective-class-01" class="space-y-8">
+
+            <!-- Class 01 Title, Definition & Position -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-red-500 space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-red-100 text-red-700 px-3 py-1 rounded-full">Class-01 • Adjective Basics &amp; Position</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <div class="flex flex-col items-center text-center space-y-3 my-2">
+                    <div class="hand-box-red px-8 py-2 bg-red-50/60">
+                        <h1 class="text-2xl sm:text-3xl font-bold ink-dark">Adjective — Class-01</h1>
+                    </div>
+
+                    <div class="hand-box-blue px-6 sm:px-12 py-3 bg-yellow-50/70 w-full max-w-2xl">
+                        <h2 class="text-2xl sm:text-3xl font-bold ink-blue">Def :- <span class="ink-dark">The word which qualifies Noun and Pronoun.</span></h2>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50/70 border-l-4 border-blue-600 p-4 rounded-r-xl space-y-1.5 font-bold">
+                    <p>• i) <span class="highlight-yellow">It adds the meaning in Noun.</span></p>
+                    <p class="pl-4">1. He is an <span class="ink-green underline">excellent</span><sub>(Adjective)</sub> <span class="ink-blue underline">author</span><sub>(Noun)</sub>.</p>
+                    <p class="pl-4">2. He is <span class="ink-green underline">laborious</span>.</p>
+                    <p class="pl-4">3. Aman is <span class="ink-green underline">hard working</span>.</p>
+                </div>
+
+                <!-- Position of Adjective -->
+                <div class="hand-box-purple bg-purple-50/60 p-5 space-y-3 font-bold">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-purple underline">Position of Adjective :-</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white/90 border-2 border-purple-300 rounded-xl p-4 space-y-1">
+                            <p class="ink-blue text-xl">1. Attributive Adjective :</p>
+                            <p class="text-base ink-slate">Before Noun</p>
+                            <p>Eg: She is a <span class="ink-green underline">melodious</span><sub>(Adj.)</sub> <span class="ink-blue underline">singer</span><sub>(Noun)</sub>.</p>
+                        </div>
+                        <div class="bg-white/90 border-2 border-purple-300 rounded-xl p-4 space-y-1">
+                            <p class="ink-red text-xl">2. Predicative Adjective :</p>
+                            <p class="text-base ink-slate">After the Verb (Linking)</p>
+                            <p class="text-base">Linking Verbs: <span class="ink-purple">is / am / are / was / were / look / smell / taste etc.</span></p>
+                        </div>
+                    </div>
+
+                    <div class="pl-4 space-y-1 pt-2 border-t border-purple-200">
+                        <p>1. He is <span class="ink-green underline">clever</span>. <span class="text-sm ink-slate">(V + Adj.)</span> &nbsp;|&nbsp; 2. She is <span class="ink-green underline">brilliant</span>. &nbsp;|&nbsp; 3. Raman is <span class="ink-green underline">absent</span>.</p>
+                        <p>4. Ruhi looks <span class="ink-green underline">beautiful</span>. &nbsp;|&nbsp; 5. The cake is <span class="ink-green underline">delicious</span>.</p>
+                        <p class="pt-1 ink-blue">Structures: <span class="bg-white px-2 py-0.5 rounded border border-purple-300">1. S + V + O</span> &nbsp;&nbsp; <span class="bg-white px-2 py-0.5 rounded border border-purple-300">2. S + V + P</span> &nbsp;&nbsp; <span class="bg-white px-2 py-0.5 rounded border border-purple-300">3. S + V + C</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complement, Phrase & Classification (Pages 5 to 11) -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-blue-600 space-y-6 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Class-01 • Complement, Phrase &amp; Classification</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- Complement = पूरक -->
+                <div class="hand-box-green bg-emerald-50/70 p-4 space-y-2">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-green underline">Complement = पूरक :- (i) Adjective Complement &nbsp;|&nbsp; (ii) Noun Complement</h3>
+                    <p class="pl-4">1. She is<sub>(V)</sub> <span class="ink-green underline">beautiful</span><sub>(Adjective Complement)</sub>. → <span class="ink-purple">S + V + C</span></p>
+                    <p class="pl-4">2. I am<sub>(V)</sub> <span class="ink-blue underline">a teacher</span><sub>(Noun Complement)</sub>. → <span class="ink-purple">S + V + C</span></p>
+                    <p class="pl-4">3. I am teaching<sub>(Action)</sub> <span class="ink-blue underline">you / the students</span><sub>(O)</sub>. → <span class="ink-purple">S + V + O</span></p>
+                    <p class="pl-4">4. She writes<sub>(A.V.)</sub> <span class="ink-blue underline">a book</span><sub>(O)</sub>. → <span class="ink-purple">S + V + O</span></p>
+                    <p class="pl-4">5. She is<sub>(L.V.)</sub> <span class="ink-blue underline">an authoress</span><sub>(C)</sub>. → <span class="ink-purple">S + V + C</span></p>
+                </div>
+
+                <!-- Phrase -->
+                <div class="bg-amber-50/70 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-orange underline">Phrase :- <span class="ink-dark">Group of words which do not give complete sense.</span></h3>
+                    <p>• Phrase → with Preposition: <span class="highlight-yellow">S + V + P</span> <span class="text-sm ink-slate">(Object of Preposition)</span></p>
+                    <p class="pl-4">1. He<sub>(S)</sub> went<sub>(V)</sub> <span class="ink-orange underline">to hospital</span><sub>(Phrase)</sub>. → <span class="ink-green">S + V + P</span> <span class="strike-red">(S+V+O ✗)</span></p>
+                    <p class="pl-4">2. He<sub>(S)</sub> goes<sub>(V)</sub> <span class="ink-orange underline">to school</span><sub>(Phrase)</sub>. → <span class="ink-green">S + V + P</span> <span class="strike-red">(S+V+C ✗)</span></p>
+                    <p class="pl-4">3. He<sub>(S)</sub> <span class="ink-orange underline">with his parents</span><sub>(Phrase)</sub> <span class="strike-red">are</span> <span class="ink-green underline">is</span><sub>(V)</sub> going to Dubai.</p>
+                    <p class="pl-4">4. One<sub>(S)</sub> <span class="ink-orange underline">of the problems</span><sub>(Phrase)</sub> <span class="ink-orange underline">with you</span><sub>(Phrase)</sub> <span class="ink-green underline">is</span><sub>(V)</sub> that...</p>
+                </div>
+
+                <!-- Classification: Determiners vs Original Adjectives -->
+                <div class="hand-box-blue bg-sky-50/70 p-4 space-y-3">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-red underline">Classification :-</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white/95 border-2 border-blue-400 rounded-xl p-4 space-y-1">
+                            <p class="ink-blue text-xl underline">1. Determiners :</p>
+                            <p class="text-base ink-slate">It is only used for Noun.</p>
+                            <p class="text-base">A, An, The, This, That, These, Those, My, our, his, her, their, each, either, neither, many, much, some, all, any etc.</p>
+                        </div>
+                        <div class="bg-white/95 border-2 border-emerald-400 rounded-xl p-4 space-y-1">
+                            <p class="ink-green text-xl underline">2. Original Adjectives :</p>
+                            <p class="text-base ink-slate">It is used for Noun / Pronoun.</p>
+                            <p class="text-base">Quality, Colour, Size, Opinion</p>
+                        </div>
+                    </div>
+                    <div class="pl-4 space-y-1">
+                        <p>1. I have <span class="ink-blue underline">a</span><sub>(Det.)</sub> <span class="ink-dark underline">pen</span><sub>(Noun)</sub>. &nbsp;|&nbsp; 2. I have <span class="ink-blue underline">a</span><sub>(Det.)</sub> <span class="ink-green underline">blue</span><sub>(Adj.)</sub> <span class="ink-dark underline">pen</span><sub>(N)</sub>.</p>
+                        <p>3. She is <span class="ink-green underline">honest</span><sub>(Adj.)</sub>. &nbsp;|&nbsp; 4. She is <span class="ink-blue underline">an</span><sub>(Det.)</sub> <span class="ink-green underline">honest</span><sub>(Adj.)</sub> <span class="ink-dark underline">girl</span><sub>(N)</sub>.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- DIVIDER BANNER: CLASS-02 (SUFFIX, PARTICIPLE, TYPES)      -->
+        <!-- ========================================================= -->
+        <div id="adjective-class-02" class="py-3">
+            <div class="hand-box-purple bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-700 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Adjective Class-02</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Identification, Participles &amp; Types of Adjectives</h2>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- CLASS - 02 SECTION (document (1)_2.pdf - Pages 2 to 16)   -->
+        <!-- ========================================================= -->
+        <section class="space-y-8">
+
+            <!-- Identification by Suffix & Participle Adjectives (Pages 2 to 7) -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-purple-600 space-y-6 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Class-02 • Suffixes &amp; Participle Adjectives</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                    Identification of Adjectives by using Suffix :-
+                </h3>
+                <p><span class="highlight-yellow">-nt, -ic, -ate, -y, -able, -ible, -ous, -ful, -less, -ish etc.</span></p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base sm:text-lg">
+                    <div class="bg-blue-50/70 border-l-4 border-blue-600 p-4 rounded-r-xl space-y-1">
+                        <p class="ink-blue underline">(-ate / -nt) :</p>
+                        <p>• Fortune → <span class="ink-green">Fortunate</span></p>
+                        <p>• Absence → <span class="ink-green">Absent</span></p>
+                        <p>• Intelligence → <span class="ink-green">Intelligent</span></p>
+                        <p>• Brilliance → <span class="ink-green">Brilliant</span></p>
+                        <p>• Presence → <span class="ink-green">Present</span></p>
+                    </div>
+
+                    <div class="bg-emerald-50/70 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-1">
+                        <p class="ink-green underline">(Noun → Adj. : -y) :</p>
+                        <p>• Sun → <span class="ink-blue">Sunny</span></p>
+                        <p>• Rain → <span class="ink-blue">Rainy</span></p>
+                        <p>• Leaf → <span class="ink-blue">Leafy</span></p>
+                    </div>
+
+                    <div class="bg-purple-50/70 border-l-4 border-purple-600 p-4 rounded-r-xl space-y-1">
+                        <p class="ink-purple underline">(Verb → Adj. : -able / -ible) :</p>
+                        <p>• Edible &nbsp;|&nbsp; Breakable</p>
+                        <p>• Commend (V) → <span class="ink-blue">Commendable</span></p>
+                        <p>• Read (V) → <span class="ink-blue">Readable</span></p>
+                        <p>• Adore (V) → <span class="ink-blue">Adorable</span></p>
+                        <p>• Rely (V) → <span class="ink-blue">Reliable</span></p>
+                        <p>• Flex → <span class="ink-blue">Flexible</span></p>
+                    </div>
+
+                    <div class="bg-amber-50/70 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-1">
+                        <p class="ink-orange underline">(-ous) :</p>
+                        <p>• Fame → <span class="ink-blue">Famous</span></p>
+                        <p>• Danger → <span class="ink-blue">Dangerous</span></p>
+                        <p>• Hazard → <span class="ink-blue">Hazardous</span></p>
+                        <p>• Joy → <span class="ink-blue">Joyous</span></p>
+                        <p>• Adventure → <span class="ink-blue">Adventurous</span></p>
+                        <p>• Poison → <span class="ink-blue">Poisonous</span></p>
+                        <p>• Victory → <span class="ink-blue">Victorious</span></p>
+                    </div>
+                </div>
+
+                <!-- -ish & -ful / -less -->
+                <div class="hand-box-orange bg-orange-50/60 p-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-base sm:text-lg">
+                    <div class="space-y-1">
+                        <p class="ink-orange underline">(-ish : Noun → Adj. &amp; Adj. → Adj.) :</p>
+                        <p>• Self → <span class="ink-blue">Selfish</span> &nbsp;|&nbsp; Child → <span class="ink-blue">Childish</span></p>
+                        <p>• Book → <span class="ink-blue">Bookish</span> &nbsp;|&nbsp; Fool → <span class="ink-blue">Foolish</span></p>
+                        <p>• Red → <span class="ink-purple">Reddish</span> &nbsp;|&nbsp; Blue → <span class="ink-purple">Blueish</span></p>
+                        <p>• White → <span class="ink-purple">Whitish</span> &nbsp;|&nbsp; Yellow → <span class="ink-purple">Yellowish</span></p>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="ink-red underline">(-ful / -less) :</p>
+                        <p>1. Fear → <span class="ink-blue">Fearless</span> &nbsp;|&nbsp; 6. End → <span class="ink-blue">Endless</span></p>
+                        <p>2. Hope → <span class="ink-blue">Hopeful / Hopeless</span> &nbsp;|&nbsp; 7. Price → <span class="ink-blue">Priceless</span></p>
+                        <p>3. Care → <span class="ink-blue">Careful / Careless</span> &nbsp;|&nbsp; 8. Use → <span class="ink-blue">Useful / Useless</span></p>
+                        <p>4. Wire → <span class="ink-blue">Wireless</span> &nbsp;|&nbsp; 9. Harm → <span class="ink-blue">Harmful / Harmless</span></p>
+                        <p>5. Beauty → <span class="ink-blue">Beautiful</span> &nbsp;|&nbsp; 10. Power → <span class="ink-blue">Powerful</span></p>
+                    </div>
+                </div>
+
+                <!-- Participle Adjectives -->
+                <div class="hand-box-blue bg-sky-50/70 p-4 space-y-1.5">
+                    <p class="text-xl ink-blue underline">★ Note: Participle Adjectives (-ed / -ing) :-</p>
+                    <p>• <span class="highlight-yellow">V-ing = Present Participle</span> &nbsp;|&nbsp; <span class="highlight-cyan">V<sup>3</sup> (-ed) = Past Participle</span></p>
+                    <p class="pl-4">1. Mumbai is the most <span class="ink-green underline">populated</span><sub>(V³=Adj.)</sub> city in India.</p>
+                    <p class="pl-4">2. This is the <span class="ink-green underline">burning</span><sub>(V-ing=Adj.)</sub> candle.</p>
+                    <p class="pl-4">3. I have just read an <span class="ink-green underline">interesting</span> book.</p>
+                    <p class="pl-4">4. She has a <span class="ink-green underline">charming</span> personality.</p>
+                    <p class="pl-4">5. I am <span class="ink-green underline">interested</span> in learning. &nbsp;|&nbsp; 6. I felt <span class="ink-green underline">relaxed</span>. <span class="text-sm ink-slate">(Participle Adj.)</span></p>
+                </div>
+            </div>
+
+            <!-- Types of Adjectives: 1. Proper, 2. Demonstrative, 3. Distributive -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-emerald-600 space-y-7 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Class-02 • Proper, Demonstrative &amp; Distributive Adj.</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- 1. Proper Adjective -->
+                <div class="space-y-3">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        1. Proper Adjective :-
+                    </h3>
+                    <p>• These adjectives are derived from <span class="highlight-yellow">Proper Noun</span> and begin with a <span class="highlight-cyan">capital letter</span>.</p>
+                    <div class="overflow-x-auto">
+                        <table class="nb-table">
+                            <thead>
+                                <tr class="bg-emerald-700 text-white">
+                                    <th>Proper Noun</th>
+                                    <th>Proper Adjective</th>
+                                    <th>Proper Noun</th>
+                                    <th>Proper Adjective</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1. India (भारत)</td><td class="ink-blue">Indian (भारतीय)</td><td>6. Shakespeare</td><td class="ink-blue">Shakespearean</td></tr>
+                                <tr><td>2. America (अमेरिका)</td><td class="ink-blue">American (अमरीकी)</td><td>7. Europe</td><td class="ink-blue">European</td></tr>
+                                <tr><td>3. Australia</td><td class="ink-blue">Australian</td><td>8. Egypt</td><td class="ink-blue">Egyptian</td></tr>
+                                <tr><td>4. Japan</td><td class="ink-blue">Japanese</td><td>9. Gandhi</td><td class="ink-blue">Gandhian</td></tr>
+                                <tr><td>5. China</td><td class="ink-blue">Chinese</td><td>—</td><td>—</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pl-4 space-y-1 bg-rose-50/70 p-3 rounded-xl border border-rose-200">
+                        <p class="ink-red underline">Error Questions :-</p>
+                        <p>1. I love to eat <span class="strike-red">Italy</span> <span class="ink-green underline">Italian</span> pasta in Pizza Hut / N.E.</p>
+                        <p>2. The <span class="strike-red">Shakespeare</span> <span class="ink-green underline">Shakespearean</span> play performed in the park / N.E.</p>
+                        <p>3. They served <span class="strike-red">Mexico</span> <span class="ink-green underline">Mexican</span> street corn.</p>
+                        <p>4. I am currently reading a <span class="strike-red">Dickinson</span> <span class="ink-green underline">Dickensian</span> novel.</p>
+                    </div>
+                </div>
+
+                <!-- 2. Demonstrative Adjective -->
+                <div class="border-t-2 border-dashed border-slate-300 pt-5 space-y-2.5">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        2. Demonstrative Adjective :-
+                    </h3>
+                    <p>• Used to point out specific people or things and indicate whether the noun is singular or plural.</p>
+                    <p class="ink-blue">1. This = Near = Sing. &nbsp;|&nbsp; 2. That = Far = Sing. &nbsp;|&nbsp; 3. These = Near = Pl. &nbsp;|&nbsp; 4. Those = Far = Pl.</p>
+                    <div class="pl-4 space-y-1 bg-blue-50/60 p-3.5 rounded-xl border border-blue-200">
+                        <p>1. <span class="ink-blue underline">This</span> is a pen. <span class="ink-slate">(Pronoun)</span> &nbsp;|&nbsp; 2. <span class="ink-purple underline">This</span> pen is costly. <span class="ink-purple">(Adj.)</span></p>
+                        <p>3. <span class="ink-purple underline">That</span> car parked across the street has a flat tire. <span class="ink-purple">(Adj.)</span></p>
+                        <p>4. Could you handle <span class="ink-purple underline">this</span> folder? &nbsp;|&nbsp; 5. <span class="ink-purple underline">These</span> students are doing their project. <span class="ink-purple">(Adj.)</span></p>
+                        <p>6. I will never forget <span class="ink-purple underline">that</span> movie. &nbsp;|&nbsp; 7. <span class="ink-blue underline">This</span> is the best movie. <span class="ink-slate">(Pronoun)</span></p>
+                        <p>8. I don't like <span class="ink-purple underline">that</span> colour. <span class="ink-purple">(Adj.)</span> &nbsp;|&nbsp; 9. <span class="ink-purple underline">Those</span> mountains are covered with snow. <span class="ink-purple">(Adj.)</span></p>
+                    </div>
+                </div>
+
+                <!-- 3. Distributive Adjective -->
+                <div class="border-t-2 border-dashed border-slate-300 pt-5 space-y-2.5">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                        3. Distributive Adjective :-
+                    </h3>
+                    <div class="hand-box-green bg-emerald-50/70 p-4 space-y-1.5">
+                        <p class="ink-purple">Structure: <span class="highlight-yellow">Every / Each / Either / Neither + Noun (Sing.) + V (Sing.) + Pro. (Sing.)</span></p>
+                        <p class="pl-4">1. <span class="ink-green underline">Each</span> <span class="strike-red">villages</span> <span class="ink-green underline">village</span> has its own beauty. <span class="text-sm ink-slate">(Here 'Each' is: Adjective)</span></p>
+                        <p class="pl-4">2. <span class="ink-green underline">Every</span> man should know his duty. <span class="ink-green">✓</span></p>
+                        <p class="pl-4">3. <span class="ink-blue underline">Each</span> of the boys is hardworking. <span class="ink-slate">(Pronoun)</span> &nbsp;|&nbsp; <span class="ink-green underline">Each</span> boy is hardworking. <span class="ink-green">(Adj.)</span></p>
+                        <p class="pl-4">4. <span class="ink-blue underline">Either</span> of the boys is playing. <span class="ink-slate">(Pronoun)</span> &nbsp;|&nbsp; <span class="ink-green underline">Either</span> boy is playing. <span class="ink-green">(Adj.)</span></p>
+                        <p class="pl-4">5. <span class="ink-blue underline">Neither</span> of the pens is mine. <span class="ink-slate">(Pronoun)</span> &nbsp;|&nbsp; <span class="ink-green underline">Neither</span> pen <span class="strike-red">are</span> <span class="ink-green underline">is</span> yours. <span class="ink-green">(Adj.)</span></p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- DIVIDER BANNER: CLASS-03 (EXCLAMATORY, EMPHASISING, ETC.) -->
+        <!-- ========================================================= -->
+        <div id="adjective-class-03" class="py-3">
+            <div class="hand-box-orange bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Adjective Class-03</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Exclamatory, Emphasising, Possessive, Interrogative &amp; Numeral</h2>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- CLASS - 03 SECTION (document (2)_2.pdf - Pages 2 to 11)   -->
+        <!-- ========================================================= -->
+        <section class="space-y-8">
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-orange-500 space-y-6 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-orange-100 text-orange-800 px-3 py-1 rounded-full">Class-03 • Remaining Types of Adjectives</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- Warmup Questions -->
+                <div class="bg-amber-50/70 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-1">
+                    <p>1. Each rose has <span class="strike-red">their</span> <span class="ink-green underline">its</span> own thorn / N.E.</p>
+                    <p>2. Every action has a reaction. <span class="ink-green">✓</span></p>
+                    <p>3. Every citizen must vote for <span class="strike-red">their</span> <span class="ink-green underline">his / its</span> country / M.O.A / N.O.A</p>
+                    <p>4. The <span class="ink-blue underline">crying</span> baby woke the house. → Identify the adjective: <span class="ink-green">Crying (Present Participle)</span></p>
+                </div>
+
+                <!-- 4. Exclamatory Adjective -->
+                <div class="space-y-1.5">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-red underline">4. Exclamatory Adjective :- <span class="ink-blue">What (expresses strong emotions)</span></h3>
+                    <p class="pl-4">1. <span class="ink-green underline">What</span> an idea! &nbsp;|&nbsp; 2. <span class="ink-green underline">What</span> a fool! &nbsp;|&nbsp; 3. <span class="ink-green underline">What</span> a beautiful day!</p>
+                    <p class="pl-4">4. <span class="ink-green underline">What</span> a blessing! → Underlined part is: <span class="ink-purple">3. Exclamatory Adjective</span></p>
+                </div>
+
+                <!-- 5. Emphasising Adjective -->
+                <div class="space-y-1.5 border-t border-dashed border-slate-300 pt-4">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-red underline">5. Emphasising Adjective :- <span class="ink-blue">Emphasis = बल / जोर देना (to increase the effect on Noun)</span></h3>
+                    <p>• Words: <span class="highlight-yellow">Very (वही)</span> &nbsp;|&nbsp; <span class="highlight-cyan">Own (खुद का / की / के)</span></p>
+                    <p class="pl-4">1. This is the <span class="ink-green underline">very</span> man whom I met yesterday. → <span class="ink-purple">Adjective</span></p>
+                    <p class="pl-4">2. This is the <span class="ink-green underline">very</span> pen I wanted. → <span class="ink-purple">1) Emphasising Adjective</span></p>
+                    <p class="pl-4">3. It is his <span class="ink-green underline">own</span> car. (vs. It is his car.)</p>
+                </div>
+
+                <!-- 6. Possessive Adjective -->
+                <div class="space-y-1.5 border-t border-dashed border-slate-300 pt-4">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-red underline">6. Possessive Adjective :- <span class="ink-blue">अधिकार (Possession) / सम्बन्ध (Relation)</span></h3>
+                    <p>• Eg: <span class="ink-blue">my, our, his, her, their, Shiva's, Ram's etc.</span></p>
+                    <p class="pl-4">1. You are <span class="ink-green underline">my</span> teacher. <span class="strike-red">(me / mine / I teacher ✗)</span> &nbsp;|&nbsp; This is <span class="ink-green underline">my</span> car / <span class="ink-green underline">his</span> car / <span class="ink-green underline">Shiva's</span> car.</p>
+                    <p class="pl-4">2. Ram's career is very serious. &nbsp;|&nbsp; Ram's children are very intelligent.</p>
+                    <p class="pl-4">3. <span class="strike-red">The chair's legs are broken</span> ✗ → <span class="ink-green underline">The legs of the chair are broken</span> by my brother. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">4. <span class="ink-green underline">My</span> father is a teacher. → "My" is: <span class="ink-purple">Possessive Adjective</span></p>
+                </div>
+
+                <!-- 7. Interrogative Adjective -->
+                <div class="space-y-1.5 border-t border-dashed border-slate-300 pt-4">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-red underline">7. Interrogative Adjective :- <span class="ink-blue">Which / Whose / What + Noun</span></h3>
+                    <p class="pl-4">1. <span class="ink-blue underline">Which</span> is your book? <span class="ink-slate">(Interrogative Pronoun)</span> &nbsp;|&nbsp; 2. <span class="ink-green underline">Which</span> book is yours? <span class="ink-purple">(Interrogative Adjective)</span></p>
+                    <p class="pl-4">3. <span class="ink-blue underline">What</span> is your name? <span class="ink-slate">(Interrogative Pronoun)</span> &nbsp;|&nbsp; 4. <span class="ink-green underline">What</span> kind of work is this? <span class="ink-purple">(Int. Adj.)</span></p>
+                </div>
+
+                <!-- 8. Numeral Adjectives & OCM Rule -->
+                <div class="hand-box-blue bg-sky-50/80 p-4 space-y-2 mt-2">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-blue underline">8. Numeral Adjectives :-</h3>
+                    <p>• <span class="ink-purple">i) Definite Numeral Adjectives :</span></p>
+                    <p class="pl-4">a) <span class="ink-blue">Ordinal</span> = Sequence (first, second, last, next...)</p>
+                    <p class="pl-4">b) <span class="ink-blue">Cardinal</span> = Counting (one, two, three...)</p>
+                    <p class="pl-4">c) <span class="ink-blue">Multiplicative</span> = Multiply (single, double, triple...)</p>
+                    <p>• <span class="ink-purple">ii) Indefinite Numeral Adjectives :</span> Many, few, a few, the few, several, various, some, all, enough etc.</p>
+
+                    <div class="hand-box-red bg-white p-3.5 mt-2 space-y-1">
+                        <p class="ink-red underline">★ OCM Rule (Definite Numeral Adjectives Sequence) :-</p>
+                        <p>→ Sequence should be: <span class="highlight-yellow">Ordinal → Cardinal → Multiplicative</span></p>
+                        <p class="pl-4">1. He has read <span class="strike-red">the two first</span> <span class="ink-green underline">the first two</span> chapters of this book.</p>
+                        <p class="pl-4">2. <span class="strike-red">The two double first</span> <span class="ink-green underline">The first two double</span> rooms are reserved for VIPs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- DIVIDER BANNER: CLASS-04 (DEGREES OF COMPARISON)          -->
+        <!-- ========================================================= -->
+        <div id="adjective-class-04" class="py-3">
+            <div class="hand-box-blue bg-gradient-to-r from-blue-700 via-indigo-600 to-purple-700 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Adjective Class-04</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Degrees of Comparison (Positive &amp; Comparative)</h2>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- CLASS - 04 SECTION (document (3)_2.pdf - Pages 16 to 30)  -->
+        <!-- ========================================================= -->
+        <section class="space-y-8">
+
+            <!-- Positive & Comparative Degree Basics -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-blue-700 space-y-6 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Class-04 • Positive &amp; Comparative Degree</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <h3 class="text-2xl sm:text-3xl font-bold ink-red underline decoration-wavy">
+                    Degrees of Comparison :- <span class="ink-blue">1. Positive &nbsp;|&nbsp; 2. Comparative &nbsp;|&nbsp; 3. Superlative</span>
+                </h3>
+
+                <!-- 1. Positive Degree -->
+                <div class="bg-emerald-50/70 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-2">
+                    <p class="text-xl ink-green underline">1. Positive Degree :-</p>
+                    <p>• For one person / thing. Original form of Adjective. Eg: He is a <span class="ink-green underline">good</span> singer.</p>
+                    <p>• <span class="ink-blue">i) so + P.D. + as :</span> Used in <span class="ink-red">negative sense</span>; shows inequality. (He ≠ Brother)</p>
+                    <p class="pl-4">Eg: He is not <span class="ink-green underline">so handsome as</span> his brother. <span class="ink-green">✓</span></p>
+                    <p>• <span class="ink-blue">ii) as + P.D. + as :</span> Used with <span class="ink-green">affirmative</span> (and also negative) sentences; shows equality. (He = Brother)</p>
+                    <p class="pl-4">1. She is <span class="strike-red">so</span> <span class="ink-green underline">as</span> beautiful as her sister. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">2. He is not <span class="ink-green underline">as intelligent as</span> his friend. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">3. My house is <span class="ink-green underline">as big as</span> yours. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">4. Today is <span class="strike-red">so</span> <span class="ink-green underline">as</span> cold as yesterday. <span class="ink-green">✓</span></p>
+                </div>
+
+                <!-- 2. Comparative Degree -->
+                <div class="space-y-3">
+                    <p class="text-xl ink-blue underline">2. Comparative Degree :- <span class="ink-dark">Used for comparison between two entities (-er / more + P.D. + than)</span></p>
+                    <div class="overflow-x-auto">
+                        <table class="nb-table">
+                            <thead>
+                                <tr class="bg-blue-700 text-white">
+                                    <th>Positive</th>
+                                    <th>Comparative</th>
+                                    <th>Superlative</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Bad / Ill</td><td class="ink-blue">Worse</td><td class="ink-green">Worst</td></tr>
+                                <tr><td>Good</td><td class="ink-blue">Better</td><td class="ink-green">Best</td></tr>
+                                <tr><td>Handsome</td><td class="ink-blue">More handsome</td><td class="ink-green">Most handsome</td></tr>
+                                <tr><td>Little</td><td class="ink-blue">Less / Lesser</td><td class="ink-green">Least</td></tr>
+                                <tr><td>Few</td><td class="ink-blue">Fewer</td><td class="ink-green">Fewest</td></tr>
+                                <tr><td>Fore</td><td class="ink-blue">Former</td><td class="ink-green">Foremost / First</td></tr>
+                                <tr><td>Much / Many</td><td class="ink-blue">More</td><td class="ink-green">Most</td></tr>
+                                <tr><td>Old</td><td class="ink-blue">Older / Elder</td><td class="ink-green">Oldest / Eldest</td></tr>
+                                <tr><td>Late</td><td class="ink-blue">Later / Latter</td><td class="ink-green">Last / Latest</td></tr>
+                                <tr><td>Far</td><td class="ink-blue">Further / Farther</td><td class="ink-green">Farthest / Furthest</td></tr>
+                                <tr><td>Tall</td><td class="ink-blue">Taller</td><td class="ink-green">Tallest</td></tr>
+                                <tr><td>Populated</td><td class="ink-blue">More populated</td><td class="ink-green">Most populated</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="hand-box-red bg-rose-50/70 p-4 space-y-1.5">
+                        <p class="ink-red underline">★ Note: Do NOT use double comparative &amp; Compare in equal rank :-</p>
+                        <p>• <span class="strike-red">More better</span> → <span class="ink-green">Better</span> &nbsp;|&nbsp; <span class="strike-red">More worse</span> → <span class="ink-green">Worse</span> &nbsp;|&nbsp; <span class="strike-red">More taller</span> → <span class="ink-green">Taller</span></p>
+                        <p class="pl-4">1. She is <span class="strike-red">more</span> <span class="ink-green underline">taller</span> than I. <span class="ink-green">✓</span></p>
+                        <p class="pl-4">2. The hotels of Pune are better than <span class="strike-red">Patna</span> <span class="ink-green underline">the hotels of Patna (those of Patna)</span>.</p>
+                        <p class="pl-4">3. This book is more interesting than <span class="ink-green underline">that one</span>. <span class="ink-green">✓</span></p>
+                        <p class="pl-4">4. India's economy is better than <span class="strike-red">Pakistan</span> <span class="ink-green underline">Pakistan's economy</span>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confusing Pairs: Foremost/Former/First, Late/Later/Latter, Far/Farther/Further -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-teal-600 space-y-6 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-teal-100 text-teal-800 px-3 py-1 rounded-full">Class-04 • Confusing Adjective Pairs</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- Foremost / Former / First -->
+                <div class="bg-blue-50/70 border-l-4 border-blue-600 p-4 rounded-r-xl space-y-1.5">
+                    <p class="text-xl ink-blue underline"># Foremost / Former / First :-</p>
+                    <p>• <span class="ink-purple">Foremost</span> = महत्वपूर्ण (Superlative Degree — 2+) &nbsp;|&nbsp; <span class="ink-purple">Former</span> = भूतपूर्व / पहले वाला (Comparative — 2) &nbsp;|&nbsp; <span class="ink-purple">First</span> = प्रथम (Superlative — 2+)</p>
+                    <p class="pl-4">1. Mahatma Gandhi was the <span class="strike-red">first</span> <span class="ink-green underline">foremost</span> leader of his time.</p>
+                    <p class="pl-4">2. She is one of the <span class="ink-green underline">foremost</span> scientists in India. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">3. This is my <span class="ink-green underline">first</span> visit to Patna. &nbsp;|&nbsp; 4. Monday is the <span class="strike-red">foremost</span> <span class="ink-green underline">first</span> day of the week.</p>
+                    <p class="pl-4">5. Between tea and coffee, I prefer the <span class="strike-red">first</span> <span class="ink-green underline">former</span> one.</p>
+                    <p class="pl-4">6. Ruhi and Suhani applied for the job. The <span class="strike-red">first</span> <span class="ink-green underline">former</span> was selected.</p>
+                    <p class="pl-4">7. She lived in Mumbai and Delhi. The <span class="ink-green underline">former</span> was expensive. <span class="ink-green">✓</span></p>
+                </div>
+
+                <!-- Late / Later / Latter -->
+                <div class="bg-purple-50/70 border-l-4 border-purple-600 p-4 rounded-r-xl space-y-1.5">
+                    <p class="text-xl ink-purple underline"># Late / Later / Latter :-</p>
+                    <p>• <span class="ink-blue">Late</span> (P.D.) = देर से (Time) &nbsp;|&nbsp; <span class="ink-blue">Later</span> (C.D.) = बाद में (Time) &nbsp;|&nbsp; <span class="ink-blue">Latter</span> (C.D.) = बाद वाला (Sequence)</p>
+                    <p class="pl-4">1. I am busy right now. I'll talk to you <span class="ink-green underline">later</span>.</p>
+                    <p class="pl-4">2. I have read Bachchan's and Nirala's books. I like the <span class="ink-green underline">latter</span> one.</p>
+                    <p class="pl-4">3. She comes <span class="ink-green underline">late</span>. &nbsp;|&nbsp; 4. She came <span class="ink-green underline">later</span> than he. <span class="text-sm ink-slate">(Time)</span></p>
+                </div>
+
+                <!-- Far / Farther / Further -->
+                <div class="bg-emerald-50/70 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-1.5">
+                    <p class="text-xl ink-green underline"># Far / Farther / Further :-</p>
+                    <p>• <span class="ink-blue">Far</span> = A great distance &nbsp;|&nbsp; <span class="ink-blue">Farther</span> = A greater distance (Farthest = S.D.) &nbsp;|&nbsp; <span class="ink-blue">Further</span> = In addition / आगे (Furthest = S.D.)</p>
+                    <p class="pl-4">1. Mumbai is <span class="strike-red">further</span> <span class="ink-green underline">farther</span> from Delhi than Patna.</p>
+                    <p class="pl-4">2. Kolkata is <span class="ink-green underline">farther</span> from Delhi than Jaipur.</p>
+                    <p class="pl-4">3. Please, give me <span class="strike-red">farther</span> <span class="ink-green underline">further</span> information about this project.</p>
+                    <p class="pl-4">4. We need <span class="ink-green underline">further</span> discussion before proceeding.</p>
+                    <p class="pl-4">5. The teacher will provide <span class="strike-red">farther</span> <span class="ink-green underline">further</span> guidance.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- DIVIDER BANNER: CLASS-05 (SUPERLATIVE & GOLDEN RULES)     -->
+        <!-- ========================================================= -->
+        <div id="adjective-class-05" class="py-3">
+            <div class="hand-box-red bg-gradient-to-r from-rose-700 via-red-600 to-orange-600 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Adjective Class-05</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Superlative Degree &amp; 5 Golden Notes</h2>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- CLASS - 05 SECTION (document (4)_2.pdf - Pages 1 to 8)    -->
+        <!-- ========================================================= -->
+        <section class="space-y-8">
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-rose-600 space-y-6 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-rose-100 text-rose-800 px-3 py-1 rounded-full">Class-05 • Superlative Degree &amp; Special Rules</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- Superlative Degree Rules -->
+                <div class="bg-blue-50/70 border-l-4 border-blue-600 p-4 rounded-r-xl space-y-1.5">
+                    <h3 class="text-2xl sm:text-3xl font-bold ink-blue underline">3. Superlative Degree :-</h3>
+                    <p>1. Used for <span class="highlight-yellow">more than two</span> persons / things.</p>
+                    <p>2. Form: <span class="ink-purple">-est / Most + P.D.</span> &nbsp;|&nbsp; 3. Comparison prepositions: <span class="ink-purple">in, of, among</span> &nbsp;|&nbsp; 4. Always use <span class="highlight-cyan">The + S.D.</span></p>
+                    <p class="pl-4">• 1. The Ganga is the <span class="strike-red">long</span> <span class="ink-green underline">longest</span> river in India. &nbsp;|&nbsp; 2. Sohan is the <span class="strike-red">worse</span> <span class="ink-green underline">worst</span> student among us.</p>
+                </div>
+
+                <!-- Note 1: Same degree with 'and' -->
+                <div class="hand-box-green bg-emerald-50/70 p-4 space-y-1.5">
+                    <p class="text-xl ink-green underline">★ Note 1 :- Same form of degree is used before 'and' and after 'and' :-</p>
+                    <p>• i) <span class="ink-blue">P + and + P</span> &nbsp;|&nbsp; ii) <span class="ink-blue">C + and + C</span> &nbsp;|&nbsp; iii) <span class="ink-blue">S + and + S</span></p>
+                    <p class="pl-4">1. Shyam is better and <span class="strike-red">tall</span> <span class="ink-green underline">taller</span>.</p>
+                    <p class="pl-4">2. Shreya is <span class="ink-green underline">good and beautiful</span>. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">3. Manish is the <span class="ink-green underline">best and tallest</span>. <span class="ink-green">✓</span></p>
+                </div>
+
+                <!-- Note 2: 1 Person, 2 Qualities -->
+                <div class="hand-box-purple bg-purple-50/70 p-4 space-y-1.5">
+                    <p class="text-xl ink-purple underline">★ Note 2 :- 1 Person, 2 Qualities Comparison :-</p>
+                    <p>• Structure: <span class="highlight-yellow">More + P.D. + than + P.D.</span></p>
+                    <p class="pl-4">1. She is <span class="ink-green underline">more intelligent than beautiful</span>. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">2. She is <span class="ink-green underline">more beautiful than wise</span>. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">3. She is <span class="strike-red">wiser</span> <span class="ink-green underline">more wise</span> than beautiful.</p>
+                    <p class="pl-4">4. He is <span class="strike-red">more braver</span> <span class="ink-green underline">more brave</span> than strong.</p>
+                    <p class="pl-4">5. The movie is <span class="ink-green underline">more emotional than logical</span>. <span class="ink-green">✓</span></p>
+                </div>
+
+                <!-- Note 3: No Double Comparative / Superlative -->
+                <div class="hand-box-red bg-rose-50/70 p-4 space-y-1">
+                    <p class="text-xl ink-red underline">★ Note 3 :- Do NOT use Double Comparative &amp; Double Superlative :-</p>
+                    <p class="pl-4">1. He is the <span class="strike-red">most</span> <span class="ink-green underline">bravest</span> person of our village.</p>
+                    <p class="pl-4">2. She is <span class="strike-red">more</span> <span class="ink-green underline">better</span> than I.</p>
+                </div>
+
+                <!-- Note 4: Exceptional Case ('of the two' & Parallel Construction) -->
+                <div class="hand-box-blue bg-sky-50/70 p-4 space-y-1.5">
+                    <p class="text-xl ink-blue underline">★ Note 4 :- [Exceptional Case] :-</p>
+                    <p>• i) <span class="highlight-yellow">"of the two" → The + Comparative Degree</span></p>
+                    <p>• ii) <span class="highlight-cyan">Parallel Construction of Degrees → The + C.D. ... , the + C.D. ...</span></p>
+                    <p class="pl-4">1. <span class="ink-green underline">The more</span> you get, <span class="strike-red">the most</span> <span class="ink-green underline">the more</span> you want.</p>
+                    <p class="pl-4">2. <span class="ink-green underline">The higher</span> you go, <span class="ink-green underline">the cooler</span> it is. <span class="ink-green">✓</span></p>
+                    <p class="pl-4">3. Of the two sisters, Rohini is <span class="ink-green underline">the more beautiful</span>.</p>
+                    <p class="pl-4">4. This is the <span class="strike-red">best</span> <span class="ink-green underline">better</span> of the two ideas.</p>
+                </div>
+
+                <!-- Note 5: Comparatively / Relatively / Very / Much -->
+                <div class="hand-box-orange bg-amber-50/80 p-4 space-y-1.5">
+                    <p class="text-xl ink-orange underline">★ Note 5 :- Comparatively / Relatively / Very / Much :-</p>
+                    <p>• <span class="ink-blue">Comparatively + P.D.</span> &nbsp;|&nbsp; <span class="ink-blue">Relatively + P.D.</span> &nbsp;|&nbsp; <span class="ink-green">Very + P.D.</span> &nbsp;|&nbsp; <span class="ink-purple">Much + C.D.</span></p>
+                    <p class="pl-4">1. He is <span class="ink-green underline">much</span> better than Richa. <span class="text-sm ink-slate">(Much / Very / Many)</span></p>
+                    <p class="pl-4">2. Today is comparatively <span class="strike-red">colder</span> <span class="ink-green underline">cold</span>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CLOSING MOTIVATIONAL BANNER                               -->
+        <!-- ========================================================= -->
+        <footer class="pt-2 pb-6">
+            <div class="notebook-page rounded-2xl p-6 sm:p-8 pl-10 sm:pl-16 border-t-8 border-emerald-600 text-center space-y-3">
+                <div class="inline-block hand-box-green bg-gradient-to-r from-emerald-50 via-yellow-50 to-sky-50 px-6 sm:px-10 py-4">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+                        ★ End of Adjective Complete Notes ★
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold ink-blue mt-3 tracking-wide">
+                        Keep it up with <span class="ink-red underline decoration-wavy">Pratap Sanjay Sir</span>
+                    </h2>
+                    <p class="text-base sm:text-lg font-bold ink-slate mt-1">
+                        Practice Daily • Revise Regularly • Succeed Confidently
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+</html>
