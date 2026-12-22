@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete English Grammar Notes: Adjective (By Pratap Sanjay Sir)</title>
+  <!-- Load Google Fonts: Kalam (Handwritten Pen Style) & Nunito (Clean Modern Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            hand: ['Kalam', 'cursive'],
+            body: ['Nunito', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Base Typography & Pen-Note Aesthetics */
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-size: 19px;
+      line-height: 1.7;
+      color: #1e293b;
+      background-color: #f4f6fb;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .font-hand {
+      font-family: 'Kalam', cursive;
+    }
+
+    /* Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Notebook Card Shadow */
+    .note-card {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 25px -5px rgba(30, 41, 59, 0.08), 0 4px 10px -2px rgba(30, 41, 59, 0.04);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .note-card:hover {
+      box-shadow: 0 14px 30px -5px rgba(30, 41, 59, 0.12);
+    }
+
+    /* Table Styling */
+    .styled-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .styled-table th {
+      font-family: 'Kalam', cursive;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      padding: 0.85rem 1rem;
+      text-align: left;
+    }
+
+    .styled-table td {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .styled-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* Print Media Queries for Clean, Professional PDF Output */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm 16mm 12mm;
+      }
+
+      /* Running footer on every printed page */
+      .print-page-footer {
+        display: block !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: 'Kalam', cursive, sans-serif;
+        font-size: 11pt;
+        font-weight: 700;
+        color: #1e3a8a !important;
+        background: #ffffff !important;
+        border-top: 0.8pt solid #cbd5e1;
+        padding: 3pt 0;
+        z-index: 9999;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-sizing: border-box !important;
+      }
+
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        line-height: 1.45 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 0 24pt 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-container > * + * {
+        margin-top: 12pt !important;
+      }
+
+      section {
+        margin-bottom: 12pt !important;
+      }
+
+      .note-card {
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: 1.2pt solid #334155 !important;
+        border-radius: 6pt !important;
+        margin-bottom: 10pt !important;
+        padding: 10pt 12pt !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .hero-banner {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 2pt solid #1e3a8a !important;
+        border-radius: 8pt !important;
+        box-shadow: none !important;
+        padding: 12pt 14pt !important;
+        margin-bottom: 12pt !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .hero-banner h1 {
+        font-size: 19pt !important;
+        line-height: 1.25 !important;
+      }
+
+      .hero-banner p {
+        font-size: 11.5pt !important;
+      }
+
+      .hero-banner * {
+        color: #000000 !important;
+      }
+
+      .module-header {
+        background: #e2e8f0 !important;
+        color: #000000 !important;
+        border: 1.5pt solid #0f172a !important;
+        border-radius: 6pt !important;
+        padding: 7pt 11pt !important;
+        margin-bottom: 8pt !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .module-header h2 {
+        font-size: 15.5pt !important;
+        line-height: 1.25 !important;
+      }
+
+      .module-header * {
+        color: #000000 !important;
+      }
+
+      h1, h2, h3, h4, h5 {
+        color: #000000 !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      h3 {
+        font-size: 14pt !important;
+        margin-bottom: 5pt !important;
+      }
+
+      h4 {
+        font-size: 12.5pt !important;
+        margin-bottom: 4pt !important;
+      }
+
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+
+      li {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .highlight-box {
+        background: #f8fafc !important;
+        border: 1pt solid #64748b !important;
+        border-left: 4pt solid #0f172a !important;
+        border-radius: 5pt !important;
+        padding: 8pt 10pt !important;
+        margin-bottom: 8pt !important;
+        color: #000000 !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .overflow-x-auto {
+        overflow: visible !important;
+      }
+
+      .grid {
+        display: grid !important;
+        gap: 6pt !important;
+      }
+
+      .styled-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border: 1.2pt solid #000000 !important;
+        border-radius: 4pt !important;
+        font-size: 10pt !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .styled-table thead {
+        display: table-header-group !important;
+      }
+
+      .styled-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .styled-table th {
+        background-color: #e2e8f0 !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        padding: 5pt 7pt !important;
+        border-bottom: 1.2pt solid #000000 !important;
+        word-wrap: break-word !important;
+      }
+
+      .styled-table td {
+        color: #000000 !important;
+        padding: 4.5pt 7pt !important;
+        border-top: 0.8pt solid #94a3b8 !important;
+        word-wrap: break-word !important;
+      }
+
+      .badge-wrong {
+        border: 1pt solid #991b1b !important;
+        background: #ffffff !important;
+        color: #991b1b !important;
+        padding: 1pt 4pt !important;
+        font-size: 9.5pt !important;
+      }
+
+      .badge-correct {
+        border: 1pt solid #065f46 !important;
+        background: #ffffff !important;
+        color: #065f46 !important;
+        padding: 1pt 4pt !important;
+        font-size: 9.5pt !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Running Footer for Every Printed Page -->
+  <div class="print-page-footer hidden">
+    English Grammar By Pratap Sanjay Sir
+  </div>
+
+  <!-- Main Study Notes Container -->
+  <main class="print-container max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Hero Title Banner -->
+    <section class="hero-banner relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white p-7 sm:p-10 shadow-xl border-2 border-indigo-400/30">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="space-y-3">
+          <h1 class="font-hand font-bold text-3xl sm:text-5xl text-white tracking-wide leading-tight">
+            COMPLETE ENGLISH GRAMMAR NOTES: <span class="text-amber-300 underline decoration-wavy decoration-orange-400">ADJECTIVE</span>
+          </h1>
+          <p class="font-hand text-2xl sm:text-3xl text-amber-300 font-bold pt-1">
+            English Grammar By Pratap Sanjay Sir
+          </p>
+        </div>
+
+        <div class="no-print shrink-0">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-lg shadow-lg hover:shadow-xl transition cursor-pointer"
+          >
+            <span>🖨️ Print / Save as PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: ADJECTIVE BASICS, POSITIONS & CLASSIFICATION (Class 01)     -->
+    <!-- ===================================================================== -->
+    <section id="module-1" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-blue-700 to-cyan-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🎯 MODULE 1: ADJECTIVE BASICS, POSITIONS &amp; CLASSIFICATION (Class 01)
+        </h2>
+      </div>
+
+      <!-- 1. Definition -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-blue-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-blue-800">
+          1. What is an Adjective?
+        </h3>
+        <div class="highlight-box rounded-2xl bg-blue-50 border-2 border-blue-200 border-l-8 border-l-blue-600 p-5">
+          <p class="font-bold text-blue-950 text-lg sm:text-xl">
+            <span class="font-hand text-2xl text-blue-700">📌 Definition:</span> The word which qualifies a <strong>Noun</strong> and a <strong>Pronoun</strong> (it adds meaning to a Noun).
+          </p>
+        </div>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>He is an <strong>excellent</strong> <em>(Adjective)</em> <strong>author</strong> <em>(Noun)</em>.</li>
+          <li>He is <strong>laborious</strong>.</li>
+          <li>Aman is <strong>hard working</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- 2. Position of Adjective & Sentence Structures -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-indigo-600 space-y-5">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-indigo-800">
+          2. Position of Adjective &amp; Sentence Structures
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="highlight-box rounded-2xl bg-emerald-50/80 border border-emerald-200 p-5 space-y-2">
+            <h4 class="font-hand font-bold text-2xl text-emerald-800">1. Attributive Adjective</h4>
+            <p>Placed <strong>before a Noun</strong> (<code class="bg-white px-1.5 rounded border">Adjective + Noun</code>).</p>
+            <p><strong>Example:</strong> She is a <strong>melodious</strong> <em>(Adj)</em> <strong>singer</strong> <em>(Noun)</em>.</p>
+          </div>
+          <div class="highlight-box rounded-2xl bg-purple-50/80 border border-purple-200 p-5 space-y-2">
+            <h4 class="font-hand font-bold text-2xl text-purple-800">2. Predicative Adjective</h4>
+            <p>Placed <strong>after a Linking Verb</strong> (<code class="bg-white px-1.5 rounded border">is, am, are, was, were, look, smell, taste</code> etc.).</p>
+            <p><strong>Examples:</strong> He is <strong>clever</strong>. | She is <strong>brilliant</strong>. | Raman is <strong>absent</strong>. | Ruhi looks <strong>beautiful</strong>. | The cake is <strong>delicious</strong>.</p>
+          </div>
+        </div>
+
+        <div class="highlight-box rounded-2xl bg-amber-50/80 border-2 border-amber-300 p-5 space-y-3">
+          <h4 class="font-hand font-bold text-2xl text-amber-950">⭐ Sentence Structures: S + V + O vs. S + V + C vs. S + V + P</h4>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Complement (पूरक):</strong> Completes the meaning after a Linking Verb (<code class="bg-white px-1.5 rounded border">S + V + C</code>).
+              <ul class="list-disc pl-6 mt-1 space-y-1">
+                <li><strong>Adjective Complement:</strong> She is <strong>beautiful</strong>. <em>(S + V + C)</em></li>
+                <li><strong>Noun Complement:</strong> I am <strong>a teacher</strong>. / She is <strong>an authoress</strong>. <em>(S + V + C)</em></li>
+              </ul>
+            </li>
+            <li><strong>Object:</strong> Follows an Action Verb (<code class="bg-white px-1.5 rounded border">S + V + O</code>).
+              <ul class="list-disc pl-6 mt-1 space-y-1">
+                <li>I am teaching <strong>you / the students</strong>. <em>(Action Verb + Object → S + V + O)</em></li>
+                <li>She writes <strong>a book</strong>. <em>(Action Verb + Object → S + V + O)</em></li>
+              </ul>
+            </li>
+            <li><strong>Phrase:</strong> A group of words which does <strong>not</strong> give complete sense (often starts with a Preposition → <code class="bg-white px-1.5 rounded border">S + V + P</code>).
+              <ul class="list-disc pl-6 mt-1 space-y-1">
+                <li>He went <strong>to hospital</strong>. <em>(S + V + P — Object of Preposition 'to')</em></li>
+                <li>He goes <strong>to school</strong>. <em>(S + V + P)</em></li>
+                <li>He <strong>with his parents</strong> <em>(Phrase)</em> <strong>is</strong> going to Dubai. <em>(Verb agrees with 'He', not 'parents'!)</em></li>
+                <li>One <strong>of the problems with you</strong> <em>(Phrase)</em> <strong>is</strong> that... <em>(Verb agrees with 'One', not 'problems'!)</em></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Classification: Determiners vs Original Adjectives -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-cyan-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-cyan-900">
+          3. Classification: Determiners vs. Original Adjectives
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th class="bg-blue-700 text-white w-1/2">Determiners</th>
+                <th class="bg-emerald-700 text-white w-1/2">Original Adjectives</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Used <strong>only for a Noun</strong>.</td>
+                <td>Used for both <strong>Noun and Pronoun</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Examples:</strong> <em>A, An, The, This, That, These, Those, My, Our, His, Her, Their, Each, Either, Neither, Many, Much, Some, All, Any</em> etc.</td>
+                <td>Shows <strong>Quality, Colour, Size, Opinion</strong> etc.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list-disc pl-6 space-y-1">
+          <li>I have <strong>a</strong> <em>(Det.)</em> <strong>pen</strong> <em>(Noun)</em>.</li>
+          <li>I have <strong>a</strong> <em>(Det.)</em> <strong>blue</strong> <em>(Adj.)</em> <strong>pen</strong> <em>(Noun)</em>.</li>
+          <li>She is <strong>honest</strong> <em>(Adj.)</em>.</li>
+          <li>She is <strong>an</strong> <em>(Det.)</em> <strong>honest</strong> <em>(Adj.)</em> <strong>girl</strong> <em>(Noun)</em>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: IDENTIFICATION, SUFFIXES & TYPES 1–3 (Class 02)             -->
+    <!-- ===================================================================== -->
+    <section id="module-2" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🔍 MODULE 2: SUFFIXES, PARTICIPLES &amp; TYPES 1–3 (Class 02)
+        </h2>
+      </div>
+
+      <!-- 1. Identification of Adjectives by Suffixes -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-purple-600 space-y-5">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-purple-800">
+          1. Identification of Adjectives by Using Suffixes
+        </h3>
+        <p class="font-bold text-slate-800">
+          Common Adjective Suffixes: <code class="bg-purple-50 border border-purple-200 px-2 py-0.5 rounded text-purple-900">-nt, -ic, -ate, -y, -able, -ible, -ous, -ful, -less, -ish</code>
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th class="bg-purple-700 text-white">Suffix Pattern</th>
+                <th class="bg-indigo-700 text-white">Base Word → Adjective Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>-ate / -nt</strong></td>
+                <td>Fortune → <strong>Fortunate</strong> | Absence → <strong>Absent</strong> | Intelligence → <strong>Intelligent</strong> | Brilliance → <strong>Brilliant</strong> | Presence → <strong>Present</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Noun + -y → Adj</strong></td>
+                <td>Sun → <strong>Sunny</strong> | Rain → <strong>Rainy</strong> | Leaf → <strong>Leafy</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Verb + -able/-ible → Adj</strong></td>
+                <td>Break → <strong>Breakable</strong> | Commend → <strong>Commendable</strong> | Read → <strong>Readable</strong> | Adore → <strong>Adorable</strong> | Rely → <strong>Reliable</strong> | Flex → <strong>Flexible</strong> | <em>Edible</em></td>
+              </tr>
+              <tr>
+                <td><strong>Noun + -ous → Adj</strong></td>
+                <td>Fame → <strong>Famous</strong> | Danger → <strong>Dangerous</strong> | Hazard → <strong>Hazardous</strong> | Joy → <strong>Joyous</strong> | Adventure → <strong>Adventurous</strong> | Poison → <strong>Poisonous</strong> | Victory → <strong>Victorious</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Noun + -ish → Adj</strong></td>
+                <td>Self → <strong>Selfish</strong> | Child → <strong>Childish</strong> | Book → <strong>Bookish</strong> | Fool → <strong>Foolish</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Adj + -ish → Adj</strong></td>
+                <td>Red → <strong>Reddish</strong> | Blue → <strong>Blueish</strong> | White → <strong>Whitish</strong> | Yellow → <strong>Yellowish</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Noun + -ful / -less → Adj</strong></td>
+                <td>Fear → <strong>Fearless</strong> | Hope → <strong>Hopeful / Hopeless</strong> | Care → <strong>Careful / Careless</strong> | Wire → <strong>Wireless</strong> | Beauty → <strong>Beautiful</strong> | End → <strong>Endless</strong> | Price → <strong>Priceless</strong> | Use → <strong>Useful / Useless</strong> | Harm → <strong>Harmful / Harmless</strong> | Power → <strong>Powerful</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight-box rounded-2xl bg-blue-50/70 border border-blue-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-blue-900">📌 Participle Adjectives (<code class="bg-white px-1.5 rounded border">V-ing</code> &amp; <code class="bg-white px-1.5 rounded border">V³/-ed</code>)</h4>
+          <ul class="list-disc pl-6 space-y-1.5">
+            <li>Mumbai is the most <strong>populated</strong> <em>(V³ Participle Adj)</em> city in India.</li>
+            <li>This is the <strong>burning</strong> <em>(V-ing Participle Adj)</em> candle.</li>
+            <li>I have just read an <strong>interesting</strong> book.</li>
+            <li>She has a <strong>charming</strong> personality.</li>
+            <li>I am <strong>interested</strong> in learning.</li>
+            <li>I felt <strong>relaxed</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. Types of Adjectives (1 to 3) -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-pink-600 space-y-6">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-pink-800">
+          2. Types of Adjectives (Types 1 to 3)
+        </h3>
+
+        <!-- Type 1: Proper Adjective -->
+        <div class="highlight-box rounded-2xl bg-blue-50/60 border border-blue-200 p-5 space-y-3">
+          <h4 class="font-hand font-bold text-2xl text-blue-900">🔹 Type 1: Proper Adjective</h4>
+          <p>Derived from a <strong>Proper Noun</strong>. Always begins with a <strong>capital letter</strong>.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-base">
+            <div class="bg-white px-3 py-1.5 rounded-lg border">India (भारत) → <strong>Indian</strong> (भारतीय)</div>
+            <div class="bg-white px-3 py-1.5 rounded-lg border">America → <strong>American</strong></div>
+            <div class="bg-white px-3 py-1.5 rounded-lg border">Australia → <strong>Australian</strong></div>
+            <div class="bg-white px-3 py-1.5 rounded-lg border">Japan → <strong>Japanese</strong></div>
+            <div class="bg-white px-3 py-1.5 rounded-lg border">China → <strong>Chinese</strong></div>
+            <div class="bg-white px-3 py-1.5 rounded-lg border">Shakespeare → <strong>Shakespearean</strong></div>
+            <div class="bg-white px-3 py-1.5 rounded-lg border">Europe → <strong>European</strong></div>
+            <div class="bg-white px-3 py-1.5 rounded-lg border">Egypt → <strong>Egyptian</strong></div>
+            <div class="bg-white px-3 py-1.5 rounded-lg border">Gandhi → <strong>Gandhian</strong></div>
+          </div>
+          <div class="space-y-1.5 pt-1">
+            <div><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>I love to eat Italy Pasta in Pizza Hut.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>I love to eat <strong class="underline text-emerald-800">Italian</strong> pasta in Pizza Hut.</em></div>
+            <div><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>The Shakespeare play performed in the park.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The <strong class="underline text-emerald-800">Shakespearean</strong> play performed in the park.</em></div>
+            <div><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>They served Mexico street corn.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>They served <strong class="underline text-emerald-800">Mexican</strong> street corn.</em></div>
+            <div><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>I am currently reading Dickinson novel.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>I am currently reading a <strong class="underline text-emerald-800">Dickensian</strong> novel.</em></div>
+          </div>
+        </div>
+
+        <!-- Type 2: Demonstrative Adjective -->
+        <div class="highlight-box rounded-2xl bg-pink-50/60 border border-pink-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-pink-900">🔹 Type 2: Demonstrative Adjective (<code class="bg-white px-1.5 rounded border">This, That, These, Those</code>)</h4>
+          <p>Points out specific people or things and indicates whether the noun is <strong>singular or plural</strong>:</p>
+          <p class="font-bold">1. This = Near (Sing.) &nbsp;|&nbsp; 2. That = Far (Sing.) &nbsp;|&nbsp; 3. These = Near (Pl.) &nbsp;|&nbsp; 4. Those = Far (Pl.)</p>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><strong>This</strong> is a pen. <em>(Pronoun)</em> vs. <strong>This</strong> pen is costly. <em>(Adjective)</em></li>
+            <li><strong>That</strong> car parked across the street has a flat tire. <em>(Adjective)</em></li>
+            <li>Could you handle <strong>this</strong> folder? <em>(Adjective)</em></li>
+            <li><strong>These</strong> students are doing their project. <em>(Adjective)</em></li>
+            <li>I will never forget <strong>that</strong> movie. <em>(Adjective)</em></li>
+            <li><strong>This</strong> is the best movie. <em>(Pronoun)</em></li>
+            <li>I don't like <strong>that</strong> colour. <em>(Adjective)</em></li>
+            <li><strong>Those</strong> mountains are covered with snow. <em>(Adjective)</em></li>
+          </ul>
+        </div>
+
+        <!-- Type 3: Distributive Adjective -->
+        <div class="highlight-box rounded-2xl bg-amber-50/70 border border-amber-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-amber-900">🔹 Type 3: Distributive Adjective (<code class="bg-white px-1.5 rounded border">Each, Every, Either, Neither</code>)</h4>
+          <p class="font-mono font-bold text-amber-950 bg-white px-3 py-1.5 rounded-lg border border-amber-200">
+            Structure: Every / Each / Either / Neither + Noun (Singular) + Verb (Singular) + Pronoun (Singular)
+          </p>
+          <ul class="list-disc pl-6 space-y-1.5 pt-1">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Each villages has its own beauty.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">Each village</strong> has its own beauty.</em> <em>(Here 'Each' is an Adjective)</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong>Every man</strong> should know <strong>his</strong> duty.</em></li>
+            <li><strong>Pronoun vs. Adjective Comparison:</strong>
+              <br>• <strong>Each of</strong> the boys is hardworking. <em>(Pronoun)</em> vs. <strong>Each boy</strong> is hardworking. <em>(Adjective)</em>
+              <br>• <strong>Either of</strong> the boys is playing. <em>(Pronoun)</em> vs. <strong>Either boy</strong> is playing. <em>(Adjective)</em>
+              <br>• <strong>Neither of</strong> the pens is mine. <em>(Pronoun)</em> vs. <strong>Neither pen</strong> <strong>is</strong> yours. <em>(Adjective — not 'are')</em>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: TYPES 4–8 (EXCLAMATORY, EMPHASIZING, POSSESSIVE, INT., NUM) -->
+    <!-- ===================================================================== -->
+    <section id="module-3" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🎨 MODULE 3: TYPES 4–8 &amp; OCM RULE (Class 03)
+        </h2>
+      </div>
+
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-emerald-600 space-y-5">
+        <!-- Quick Practice Corrections -->
+        <div class="highlight-box rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-1">
+          <h4 class="font-hand font-bold text-xl text-slate-900">📌 Quick Error Checks (From Class 03):</h4>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Each rose has their own thorn.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Each rose has <strong class="underline text-emerald-800">its</strong> own thorn.</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Every action has a reaction.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Every citizen must vote for their country.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Every citizen must vote for <strong class="underline text-emerald-800">his</strong> country.</em></li>
+            <li>The <strong>crying</strong> <em>(Participle Adjective)</em> baby woke the house.</li>
+          </ul>
+        </div>
+
+        <!-- Type 4: Exclamatory Adjective -->
+        <div class="highlight-box rounded-2xl bg-rose-50/60 border border-rose-200 p-5 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-rose-900">🔹 Type 4: Exclamatory Adjective (<code class="bg-white px-1.5 rounded border">What</code>)</h4>
+          <p>Expresses strong emotions/surprise before a Noun.</p>
+          <p><strong>Examples:</strong> <strong>What</strong> an idea! | <strong>What</strong> a blessing! | <strong>What</strong> a fool! | <strong>What</strong> a beautiful day!</p>
+        </div>
+
+        <!-- Type 5: Emphasizing Adjective -->
+        <div class="highlight-box rounded-2xl bg-blue-50/60 border border-blue-200 p-5 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-blue-900">🔹 Type 5: Emphasizing Adjective (<code class="bg-white px-1.5 rounded border">Very [वही] / Own [खुद का]</code>)</h4>
+          <p>Used to put emphasis (बल/जोर देना) and increase effect on a Noun.</p>
+          <ul class="list-disc pl-6 space-y-1">
+            <li>This is the <strong>very</strong> <em>(Emphasizing Adj)</em> man whom I met yesterday.</li>
+            <li>This is the <strong>very</strong> <em>(Emphasizing Adj)</em> pen I wanted.</li>
+            <li>It is his <strong>own</strong> <em>(Emphasizing Adj)</em> car. <em>(Emphasizes possession vs. "It is his car.")</em></li>
+          </ul>
+        </div>
+
+        <!-- Type 6: Possessive Adjective -->
+        <div class="highlight-box rounded-2xl bg-purple-50/60 border border-purple-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-purple-900">🔹 Type 6: Possessive Adjective (<code class="bg-white px-1.5 rounded border">my, our, your, his, her, its, their, Ram's</code>)</h4>
+          <p>Shows possession (अधिकार) or relation (सम्बन्ध). Always followed by a Noun.</p>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>You are <strong>my</strong> teacher.</em> <em>(Not me / mine / I teacher)</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>This is <strong>Shiva's</strong> car.</em> | <em>This is <strong>his</strong> car.</em> | <em>This is <strong>my</strong> car.</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong>My</strong> father is a teacher.</em> <em>(My = Possessive Adjective)</em></li>
+            <li><strong>Living vs. Non-Living Possession Check:</strong>
+              <br>• <em>Ram's career <strong>is</strong> very serious.</em> | <em>Ram's children <strong>are</strong> very intelligent.</em>
+              <br>• <span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>The chair's legs are broken by my brother.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">The legs of the chair</strong> are broken by my brother.</em>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Type 7: Interrogative Adjective -->
+        <div class="highlight-box rounded-2xl bg-cyan-50/60 border border-cyan-200 p-5 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-cyan-900">🔹 Type 7: Interrogative Adjective (<code class="bg-white px-1.5 rounded border">Which, Whose, What + Noun</code>)</h4>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><strong>Which</strong> is your book? → <strong>Interrogative Pronoun</strong> <em>(Followed by Verb)</em></li>
+            <li><strong>Which</strong> book is yours? → <strong>Interrogative Adjective</strong> <em>(Followed by Noun 'book')</em></li>
+            <li><strong>What</strong> is your name? → <strong>Interrogative Pronoun</strong></li>
+            <li><strong>What</strong> kind of work is this? → <strong>Interrogative Adjective</strong></li>
+          </ul>
+        </div>
+
+        <!-- Type 8: Numeral Adjective & OCM Rule -->
+        <div class="highlight-box rounded-2xl bg-amber-50/80 border-2 border-amber-300 p-5 space-y-3">
+          <h4 class="font-hand font-bold text-2xl text-amber-950">🔹 Type 8: Numeral Adjectives &amp; OCM Rule</h4>
+          <ol class="list-decimal pl-6 space-y-2">
+            <li><strong>Definite Numeral Adjectives:</strong>
+              <ul class="list-disc pl-6 mt-1 space-y-1">
+                <li><strong>O — Ordinal (Sequence):</strong> <em>first, second, third, last, next</em></li>
+                <li><strong>C — Cardinal (Counting):</strong> <em>one, two, three...</em></li>
+                <li><strong>M — Multiplicative (Multiply):</strong> <em>single, double, triple...</em></li>
+              </ul>
+            </li>
+            <li><strong>Indefinite Numeral Adjectives:</strong> <em>many, few, a few, the few, several, various, some, all, enough</em> etc.</li>
+          </ol>
+          <p class="font-mono font-bold bg-white p-2.5 rounded-xl border border-amber-200 text-amber-950">
+            ⭐ OCM Rule (Sequence Error): Always follow Ordinal → Cardinal → Multiplicative!
+          </p>
+          <ul class="list-disc pl-6 space-y-1.5">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>He has read the two first chapters of this book.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>He has read <strong class="underline text-emerald-800">the first two</strong> chapters of this book.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>The two double first rooms are reserved for VIPs.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong class="underline text-emerald-800">The first two double</strong> rooms are reserved for VIPs.</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: DEGREES OF COMPARISON — POSITIVE & COMPARATIVE (Class 04)   -->
+    <!-- ===================================================================== -->
+    <section id="module-4" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-orange-600 to-rose-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          ⚖️ MODULE 4: DEGREES OF COMPARISON — POSITIVE &amp; COMPARATIVE (Class 04)
+        </h2>
+      </div>
+
+      <!-- 1. Positive Degree -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-orange-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-orange-800">
+          1. Positive Degree (Original Form — For One Person/Thing)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="highlight-box rounded-2xl bg-rose-50/70 border border-rose-200 p-4 space-y-1">
+            <h4 class="font-hand font-bold text-2xl text-rose-900">1. So + P.D. + as</h4>
+            <p>Used in <strong>Negative sense</strong> to show <strong>inequality</strong>.</p>
+            <p><em>Example:</em> He is <strong>not so handsome as</strong> his brother. <em>(He ≠ Brother)</em></p>
+          </div>
+          <div class="highlight-box rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 space-y-1">
+            <h4 class="font-hand font-bold text-2xl text-emerald-900">2. As + P.D. + as</h4>
+            <p>Used in <strong>Affirmative</strong> (and also Negative) sentences to show <strong>equality</strong>.</p>
+            <p><em>Examples:</em> He is <strong>as handsome as</strong> his brother. | He is <strong>not as handsome as</strong> his brother.</p>
+          </div>
+        </div>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>She is so beautiful as her sister.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>She is <strong class="underline text-emerald-800">as beautiful as</strong> her sister.</em></li>
+          <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>He is not <strong>as intelligent as</strong> his friend.</em> | <em>My house is <strong>as big as</strong> yours.</em></li>
+          <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Today is so cold as yesterday.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Today is <strong class="underline text-emerald-800">as cold as</strong> yesterday.</em></li>
+        </ul>
+      </div>
+
+      <!-- 2. Comparative Degree & Master Degree Table -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-rose-600 space-y-5">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-rose-800">
+          2. Comparative Degree (For Two Persons/Things — <code class="bg-rose-50 px-1.5 rounded border">-er / more + P.D. + than</code>)
+        </h3>
+
+        <div class="overflow-x-auto">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th class="bg-blue-700 text-white">Positive Degree (P.D.)</th>
+                <th class="bg-emerald-700 text-white">Comparative Degree (C.D.)</th>
+                <th class="bg-purple-700 text-white">Superlative Degree (S.D.)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Good</strong></td><td>Better</td><td>Best</td></tr>
+              <tr><td><strong>Bad / Ill</strong></td><td>Worse</td><td>Worst</td></tr>
+              <tr><td><strong>Handsome</strong></td><td>More handsome</td><td>Most handsome</td></tr>
+              <tr><td><strong>Little</strong></td><td>Less / Lesser</td><td>Least</td></tr>
+              <tr><td><strong>Few</strong></td><td>Fewer</td><td>Fewest</td></tr>
+              <tr><td><strong>Fore</strong></td><td>Former</td><td>Foremost / First</td></tr>
+              <tr><td><strong>Much / Many</strong></td><td>More</td><td>Most</td></tr>
+              <tr><td><strong>Old</strong></td><td>Older / Elder</td><td>Oldest / Eldest</td></tr>
+              <tr><td><strong>Late</strong></td><td>Later / Latter</td><td>Latest / Last</td></tr>
+              <tr><td><strong>Far</strong></td><td>Farther / Further</td><td>Farthest / Furthest</td></tr>
+              <tr><td><strong>Tall</strong></td><td>Taller</td><td>Tallest</td></tr>
+              <tr><td><strong>Populated</strong></td><td>More populated</td><td>Most populated</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight-box rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 space-y-1.5">
+          <h4 class="font-hand font-bold text-xl text-amber-950">⭐ Equal Rank Comparison Rule:</h4>
+          <p>Always compare nouns of <strong>equal rank</strong> (do not compare a hotel with a city, or economy with a country!):</p>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>The hotels of Pune are better than Patna.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The hotels of Pune are better than <strong class="underline text-emerald-800">those of Patna</strong> (the hotels of Patna).</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>This book is more interesting than <strong>that one</strong>.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>India's economy is better than Pakistan.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>India's economy is better than <strong class="underline text-emerald-800">Pakistan's economy</strong> (Pakistan's).</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Confusing Adjective Pairs -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-amber-600 space-y-5">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-amber-900">
+          3. High-Yield Confusing Adjective Pairs (Class 04)
+        </h3>
+
+        <!-- Pair 1: Foremost / Former / First -->
+        <div class="highlight-box rounded-2xl bg-blue-50/60 border border-blue-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-blue-900">🔹 Pair 1: Foremost vs. Former vs. First</h4>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><strong>Foremost (महत्वपूर्ण):</strong> Superlative Degree (2+) — most important/famous.</li>
+            <li><strong>Former (भूतपूर्व / पहले वाला):</strong> Comparative Degree (2) — the first of two things mentioned.</li>
+            <li><strong>First (प्रथम):</strong> Superlative Degree (2+) — number one in order/sequence.</li>
+          </ul>
+          <ul class="list-disc pl-6 pt-1 space-y-1">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Mahatma Gandhi was the first leader of his time.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Mahatma Gandhi was the <strong class="underline text-emerald-800">foremost</strong> leader of his time.</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>She is one of the <strong>foremost</strong> scientists in India.</em> | <em>This is my <strong>first</strong> visit to Patna.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Monday is the foremost day of the week.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Monday is the <strong class="underline text-emerald-800">first</strong> day of the week.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Between tea and coffee, I prefer the first one.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Between tea and coffee, I prefer the <strong class="underline text-emerald-800">former</strong> one.</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Ruhi and Suhani applied for the job. The <strong>former</strong> was selected.</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>She lived in Mumbai and Delhi. The <strong>former</strong> was expensive.</em></li>
+          </ul>
+        </div>
+
+        <!-- Pair 2: Late / Later / Latter -->
+        <div class="highlight-box rounded-2xl bg-purple-50/60 border border-purple-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-purple-900">🔹 Pair 2: Late vs. Later vs. Latter</h4>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><strong>Late (देर से / बाद में):</strong> Positive Degree → <strong>Time</strong></li>
+            <li><strong>Later (बाद में):</strong> Comparative Degree → <strong>Time</strong></li>
+            <li><strong>Latter (बाद वाला):</strong> Comparative Degree → <strong>Sequence / Position</strong> (second of two)</li>
+          </ul>
+          <ul class="list-disc pl-6 pt-1 space-y-1">
+            <li><em>I am busy right now. I'll talk to you <strong>later</strong>.</em> <em>(Time)</em></li>
+            <li><em>I have read Bachchan's and Nirala's books. I like the <strong>latter</strong> one.</em> <em>(Sequence)</em></li>
+            <li><em>She comes <strong>late</strong>.</em> | <em>She came <strong>later</strong> than he.</em> <em>(Time)</em></li>
+          </ul>
+        </div>
+
+        <!-- Pair 3: Far / Farther / Further -->
+        <div class="highlight-box rounded-2xl bg-emerald-50/60 border border-emerald-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-emerald-900">🔹 Pair 3: Far vs. Farther vs. Further</h4>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><strong>Far:</strong> A great distance.</li>
+            <li><strong>Farther (S.D. = Farthest):</strong> A greater physical <strong>Distance</strong> (दूर).</li>
+            <li><strong>Further (S.D. = Furthest):</strong> <strong>In addition / additional / next</strong> (आगे / अतिरिक्त).</li>
+          </ul>
+          <ul class="list-disc pl-6 pt-1 space-y-1">
+            <li><em>Mumbai is <strong>farther</strong> from Delhi than Patna.</em> <em>(Distance)</em></li>
+            <li><em>Kolkata is <strong>farther</strong> from Delhi than Jaipur.</em> <em>(Distance)</em></li>
+            <li><em>Please, give me <strong>further</strong> information about this project.</em> <em>(Additional)</em></li>
+            <li><em>We need <strong>further</strong> discussion before proceeding.</em> | <em>The teacher will provide <strong>further</strong> guidance.</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 5: SUPERLATIVE DEGREE & GOLDEN EXAM NOTES (Class 05)           -->
+    <!-- ===================================================================== -->
+    <section id="module-5" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-indigo-700 to-blue-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🏆 MODULE 5: SUPERLATIVE DEGREE &amp; GOLDEN EXAM NOTES (Class 05)
+        </h2>
+      </div>
+
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-indigo-700 space-y-6">
+        <!-- Superlative Basics -->
+        <div class="space-y-2">
+          <h3 class="font-hand font-bold text-2xl sm:text-3xl text-indigo-900">
+            1. Superlative Degree Rules
+          </h3>
+          <ul class="list-disc pl-6 space-y-1.5">
+            <li>Used for <strong>more than two persons or things</strong>.</li>
+            <li>Formed with <code class="bg-indigo-50 px-1.5 rounded border">V + -est</code> or <code class="bg-indigo-50 px-1.5 rounded border">Most + P.D.</code></li>
+            <li>Prepositions used for comparison: <strong>in, of, among</strong>.</li>
+            <li>Always takes definite article <strong>'The'</strong> before it (<code class="bg-indigo-50 px-1.5 rounded border">The + S.D.</code>).</li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>The Ganga is the long river in India.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The Ganga is the <strong class="underline text-emerald-800">longest</strong> river in India.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Sohan is the worse student among us.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Sohan is the <strong class="underline text-emerald-800">worst</strong> student among us.</em></li>
+          </ul>
+        </div>
+
+        <!-- Note 1 -->
+        <div class="highlight-box rounded-2xl bg-blue-50/70 border border-blue-200 p-5 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-blue-900">⭐ Note 1: Same Form of Degree with 'and'</h4>
+          <p class="font-bold text-blue-950">P.D. + and + P.D. &nbsp;|&nbsp; C.D. + and + C.D. &nbsp;|&nbsp; S.D. + and + S.D.</p>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Shyam is better and tall.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Shyam is <strong>better and taller</strong>.</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Shreya is <strong>good and beautiful</strong>.</em> | <em>Manish is the <strong>best and tallest</strong>.</em></li>
+          </ul>
+        </div>
+
+        <!-- Note 2 -->
+        <div class="highlight-box rounded-2xl bg-purple-50/70 border border-purple-200 p-5 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-purple-900">⭐ Note 2: Comparison of Two Qualities of the Same Person</h4>
+          <p class="font-mono font-bold bg-white px-3 py-1.5 rounded-lg border border-purple-200 text-purple-950">
+            Structure: More + Positive Degree + than + Positive Degree
+          </p>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>She is <strong>more intelligent than beautiful</strong>.</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>She is <strong>more beautiful than wise</strong>.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>She is wiser than beautiful.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>She is <strong class="underline text-emerald-800">more wise</strong> than beautiful.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>He is braver than strong.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>He is <strong class="underline text-emerald-800">more brave</strong> than strong.</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>The movie is <strong>more emotional than logical</strong>.</em></li>
+          </ul>
+        </div>
+
+        <!-- Note 3 -->
+        <div class="highlight-box rounded-2xl bg-rose-50/70 border border-rose-200 p-5 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-rose-900">⭐ Note 3: Never Use Double Comparative or Double Superlative</h4>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>More better / More worse / More taller</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Better / Worse / Taller</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>He is the most bravest person of our village.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>He is the <strong class="underline text-emerald-800">bravest</strong> person of our village.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>She is more better than I.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>She is <strong class="underline text-emerald-800">better</strong> than I.</em></li>
+          </ul>
+        </div>
+
+        <!-- Note 4 -->
+        <div class="highlight-box rounded-2xl bg-amber-50/80 border-2 border-amber-300 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-amber-950">⭐ Note 4: Exceptional Cases of 'The + Comparative Degree'</h4>
+          <ol class="list-decimal pl-6 space-y-1.5">
+            <li><strong>With "of the two" (<code class="bg-white px-1.5 rounded border">The + C.D. + of the two</code>):</strong>
+              <br>• <em>Of the two sisters, Rohini is <strong>the more beautiful</strong>.</em>
+              <br>• <span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>This is the best of the two ideas.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>This is <strong class="underline text-emerald-800">the better</strong> of the two ideas.</em>
+            </li>
+            <li><strong>Parallel Construction (<code class="bg-white px-1.5 rounded border">The + C.D. ..., the + C.D. ...</code>):</strong>
+              <br>• <span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>The more you get, the most you want.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em><strong>The more</strong> you get, <strong>the more</strong> you want.</em>
+              <br>• <em><strong>The higher</strong> you go, <strong>the cooler</strong> it is.</em>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Note 5 -->
+        <div class="highlight-box rounded-2xl bg-emerald-50/70 border border-emerald-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-emerald-900">⭐ Note 5: Adverb Modifiers with Degrees</h4>
+          <p class="font-bold text-emerald-950">
+            Comparatively + P.D. &nbsp;|&nbsp; Relatively + P.D. &nbsp;|&nbsp; Very + P.D. &nbsp;|&nbsp; Much + C.D.
+          </p>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>He is <strong class="underline text-emerald-800">much</strong> better than Richa.</em> <em>(Not very / many)</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-sm">❌</span> <em>Today is comparatively colder.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-sm">✅</span> <em>Today is comparatively <strong class="underline text-emerald-800">cold</strong>.</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Print / Save PDF Footer Action (Hidden in Print) -->
+    <footer class="no-print text-center py-8 space-y-4">
+      <div class="inline-block p-6 rounded-3xl bg-white border border-slate-200 shadow-md space-y-3">
+        <p class="font-hand text-2xl sm:text-3xl font-bold text-slate-800">
+          Ready to revise offline or print your complete Adjective PDF?
+        </p>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-extrabold text-lg shadow-lg hover:shadow-xl transition cursor-pointer"
+        >
+          <span>🖨️ Print / Download PDF</span>
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+</body>
+</html>
