@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles Complete Handwritten Notes | English By Pratap Sanjay Sir</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Kalam (Handwritten) & Nunito (Clean Readability) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Kalam', cursive;
+            font-size: 19px;
+            background-color: #f3efe6;
+            background-image: radial-gradient(#d6cfc2 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #1e293b;
+            line-height: 1.75;
+        }
+
+        .font-clean {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Realistic Notebook Ruled Lines */
+        .notebook-page {
+            background-color: #fffef9;
+            background-image: linear-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 100% 2.25rem;
+            box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        /* Red Notebook Margin Line */
+        .notebook-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 2.75rem;
+            width: 2px;
+            background-color: rgba(244, 63, 94, 0.35);
+            pointer-events: none;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                font-size: 18px;
+            }
+            .notebook-page::before {
+                left: 1.5rem;
+            }
+        }
+
+        /* Custom Handwritten Ink Colors */
+        .ink-blue { color: #1d4ed8; }
+        .ink-dark { color: #0f172a; }
+        .ink-red { color: #dc2626; }
+        .ink-green { color: #15803d; }
+        .ink-purple { color: #7e22ce; }
+        .ink-orange { color: #c2410c; }
+        .ink-slate { color: #475569; }
+
+        /* Hand-drawn Box Borders */
+        .hand-box-red {
+            border: 2.5px solid #dc2626;
+            border-radius: 6px 14px 8px 12px / 12px 6px 14px 8px;
+            box-shadow: 2px 3px 0px rgba(220, 38, 38, 0.18);
+        }
+
+        .hand-box-blue {
+            border: 2.5px solid #1d4ed8;
+            border-radius: 12px 6px 14px 8px / 6px 14px 8px 12px;
+            box-shadow: 2px 3px 0px rgba(29, 78, 216, 0.18);
+        }
+
+        .hand-box-green {
+            border: 2.5px solid #15803d;
+            border-radius: 8px 12px 6px 14px / 14px 8px 12px 6px;
+            box-shadow: 2px 3px 0px rgba(21, 128, 61, 0.18);
+        }
+
+        .hand-box-purple {
+            border: 2.5px solid #7e22ce;
+            border-radius: 10px 14px 8px 12px;
+            box-shadow: 2px 3px 0px rgba(126, 34, 206, 0.18);
+        }
+
+        .hand-box-orange {
+            border: 2.5px solid #c2410c;
+            border-radius: 10px 12px 14px 8px;
+            box-shadow: 2px 3px 0px rgba(194, 65, 12, 0.18);
+        }
+
+        /* Highlighter Effect */
+        .highlight-yellow {
+            background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.6) 5.8%, rgba(254, 240, 138, 0.3) 93%, rgba(254, 240, 138, 0.8) 96%, rgba(254, 240, 138, 0) 98%);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        .highlight-pink {
+            background: linear-gradient(104deg, rgba(251, 207, 232, 0) 0.9%, rgba(251, 207, 232, 0.9) 2.4%, rgba(251, 207, 232, 0.5) 95%, rgba(251, 207, 232, 0) 98%);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        .highlight-cyan {
+            background: linear-gradient(104deg, rgba(165, 243, 252, 0) 0.9%, rgba(165, 243, 252, 0.9) 2.4%, rgba(165, 243, 252, 0.5) 95%, rgba(165, 243, 252, 0) 98%);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        /* Strike-through */
+        .strike-red {
+            text-decoration: line-through;
+            text-decoration-color: #dc2626;
+            text-decoration-thickness: 2.5px;
+            color: #64748b;
+        }
+
+        /* Notebook Tables */
+        .nb-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #1d4ed8;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .nb-table th {
+            padding: 8px 12px;
+            text-align: left;
+            border: 1.5px solid #93c5fd;
+        }
+
+        .nb-table td {
+            padding: 6px 12px;
+            border: 1.5px solid #cbd5e1;
+            vertical-align: top;
+        }
+
+        .nb-table tr:nth-child(even) td {
+            background-color: rgba(241, 245, 249, 0.7);
+        }
+
+        /* Print optimization for A4 Pages */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 12mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+
+            html, body {
+                width: 100% !important;
+                max-width: 100% !important;
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                font-size: 11.5pt !important;
+                line-height: 1.48 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            main {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .notebook-page {
+                background: #ffffff !important;
+                background-image: none !important;
+                box-shadow: none !important;
+                border: 1.2pt solid #64748b !important;
+                border-top-width: 4pt !important;
+                border-radius: 6pt !important;
+                padding: 11pt 13pt 11pt 23pt !important;
+                margin-bottom: 11pt !important;
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
+
+            .notebook-page::before {
+                left: 15pt !important;
+                width: 1.5pt !important;
+                background-color: rgba(220, 38, 38, 0.45) !important;
+            }
+
+            .hand-box-red, .hand-box-blue, .hand-box-green, .hand-box-purple, .hand-box-orange {
+                box-shadow: none !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            h1, h2, h3, h4, h5 {
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+
+            p, li {
+                orphans: 3;
+                widows: 3;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .grid {
+                gap: 7pt !important;
+            }
+
+            .nb-table {
+                font-size: 10.5pt !important;
+                table-layout: fixed !important;
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
+
+            .nb-table thead {
+                display: table-header-group !important;
+            }
+
+            .nb-table tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .nb-table th, .nb-table td {
+                padding: 4pt 7pt !important;
+                word-wrap: break-word !important;
+            }
+        }
+    </style>
+</head>
+<body class="py-6">
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-10">
+
+        <!-- ========================================================= -->
+        <!-- STEP 1: ARTICLES INTRODUCTION & BASICS                    -->
+        <!-- ========================================================= -->
+        <section id="articles-intro" class="space-y-8">
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-red-500 space-y-6 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-red-100 text-red-700 px-3 py-1 rounded-full">Step 01 • Introduction &amp; Basics</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <div class="flex flex-col items-center text-center space-y-3 my-2">
+                    <div class="hand-box-red px-8 py-2 bg-red-50/60">
+                        <h1 class="text-2xl sm:text-3xl font-bold ink-dark">Articles — Complete Notes</h1>
+                    </div>
+
+                    <div class="hand-box-blue px-6 sm:px-10 py-3 bg-yellow-50/70 w-full max-w-2xl">
+                        <h2 class="text-xl sm:text-2xl font-bold ink-blue">Def :- <span class="ink-dark">Articles are the determiners which determine the Noun whether it is in specific form or general form.</span></h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="hand-box-purple bg-purple-50/70 p-4 space-y-1">
+                        <p class="ink-purple text-xl underline">1. Definite Article : (The)</p>
+                        <p>• Used for <span class="highlight-yellow">Specific</span> (This / That)</p>
+                        <p>• Works with: <span class="ink-blue">S.C.N. / U.C.N. / P.C.N.</span></p>
+                    </div>
+                    <div class="hand-box-green bg-emerald-50/70 p-4 space-y-1">
+                        <p class="ink-green text-xl underline">2. Indefinite Articles : (A / An)</p>
+                        <p>• Used for <span class="highlight-cyan">One / Any (एक / कोई - General)</span></p>
+                        <p>• Works with: <span class="ink-blue">Singular Countable Noun (S.C.N.)</span></p>
+                    </div>
+                </div>
+
+                <!-- Position of Articles -->
+                <div class="hand-box-blue bg-sky-50/80 p-4 space-y-1.5">
+                    <p class="text-xl ink-blue underline">Position of Articles :-</p>
+                    <p>1. <span class="ink-purple">A / An / The + Noun</span> → She is <span class="ink-green underline">a student</span>.</p>
+                    <p>2. <span class="ink-purple">A / An / The + Adj. + Noun</span> → She is <span class="ink-green underline">an intelligent girl</span>.</p>
+                    <p>3. <span class="ink-purple">A / An / The + Adv. + Adj. + Noun</span> → She is <span class="ink-green underline">a very intelligent girl</span>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 2: INDEFINITE ARTICLES (A / AN)                      -->
+        <!-- ========================================================= -->
+        <div id="articles-indefinite" class="py-3">
+            <div class="hand-box-purple bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-700 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Step 02</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Indefinite Articles (A / An) — Rules &amp; Uses</h2>
+            </div>
+        </div>
+
+        <section class="space-y-8">
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-blue-600 space-y-6 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Step 02 • 44 Sounds, Profession, Abbreviations &amp; Phrases</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- Rules of A / An & Sounds (44 = 20 Vowel + 24 Consonant) -->
+                <div class="hand-box-orange bg-amber-50/70 p-4 space-y-2">
+                    <h3 class="text-xl ink-orange underline">Core Rules &amp; 44 Sounds (26 Letters) :-</h3>
+                    <p>• 1. Used with <span class="ink-blue">Singular Countable Noun (S.C.N.)</span>. &nbsp;|&nbsp; 2. Do NOT use with <span class="ink-red">Plural Noun</span>. &nbsp;|&nbsp; 3. Do NOT use with <span class="ink-red">Uncountable Noun</span>.</p>
+                    <p>• <span class="highlight-yellow">Use of 'A' :</span> Consonant sounds (24) — क, ख, ग ... ज्ञ &nbsp;|&nbsp; <span class="highlight-cyan">Use of 'An' :</span> Vowel sounds (20) — अ, आ, इ, ई, उ, ऊ, ए, ऐ, ओ, औ</p>
+                    <p class="text-base ink-purple">Total: <span class="bg-white px-2 py-0.5 rounded border border-amber-300">26 Letters → 44 Sounds (20 Vowel Sounds + 24 Consonant Sounds)</span></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-base sm:text-lg">
+                        <p>1. <span class="ink-green underline">An</span> heir (उत्तराधिकारी)</p>
+                        <p>6. <span class="ink-green underline">An</span> hour</p>
+                        <p>2. <span class="ink-blue underline">A</span> Ram</p>
+                        <p>7. <span class="ink-green underline">An</span> honourable (Adj.)</p>
+                        <p>3. <span class="ink-blue underline">A</span> ewe (यू - भेड़)</p>
+                        <p>8. <span class="ink-green underline">An</span> honest (Adj.)</p>
+                        <p>4. <span class="ink-green underline">An</span> Xmas tree (एक्स)</p>
+                        <p>9. <span class="ink-blue underline">A</span> European boy</p>
+                        <p>5. <span class="ink-green underline">An</span> M.L.A. (एम)</p>
+                        <p>10. <span class="ink-green underline">An</span> F.I.R. agent (एफ)</p>
+                    </div>
+                </div>
+
+                <!-- Rule 1: Profession & Occupation -->
+                <div class="bg-blue-50/70 border-l-4 border-blue-600 p-4 rounded-r-xl space-y-1">
+                    <p class="text-xl ink-blue">Rule 1 :- Profession and Occupation</p>
+                    <p>1. He is <span class="ink-green underline">a</span> pilot. &nbsp;|&nbsp; 2. She is <span class="ink-green underline">an</span> engineer. &nbsp;|&nbsp; 3. My brother is <span class="ink-green underline">a</span> P.O. &nbsp;|&nbsp; 4. My wife is <span class="ink-green underline">an</span> M.B.B.S.</p>
+                </div>
+
+                <!-- Rule 2: Abbreviations -->
+                <div class="bg-emerald-50/70 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-1">
+                    <p class="text-xl ink-green">Rule 2 :- With Abbreviations (Based on Pronunciation Sound)</p>
+                    <p>1. He is <span class="ink-green underline">an</span> L.L.B. &nbsp;|&nbsp; 2. She is <span class="ink-green underline">an</span> M.L.A. &nbsp;|&nbsp; 3. He is <span class="ink-green underline">an</span> M.A.</p>
+                    <p>4. <span class="ink-green underline">An</span> F.I.R. &nbsp;|&nbsp; 5. <span class="ink-green underline">An</span> F.B.I. &nbsp;|&nbsp; 6. <span class="ink-blue underline">A</span> C.B.I. &nbsp;|&nbsp; 7. <span class="ink-blue underline">A</span> B.A. &nbsp;|&nbsp; 8. <span class="ink-blue underline">A</span> B.C.A. &nbsp;|&nbsp; 9. <span class="ink-green underline">An</span> M.Com.</p>
+                </div>
+
+                <!-- Rule 3: Measurement / Distance (a / an = per = प्रति) -->
+                <div class="bg-amber-50/70 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-1">
+                    <p class="text-xl ink-orange">Rule 3 :- Measurement / Distance (a / an = per = प्रति)</p>
+                    <p>1. Bananas are sold fifty rupees <span class="ink-green underline">a</span> kilo. &nbsp;|&nbsp; 2. He drives a car ninety kilometres <span class="ink-green underline">an</span> hour.</p>
+                    <p>3. Oil is sold one hundred fifty rupees <span class="ink-green underline">a</span> litre. &nbsp;|&nbsp; 4. Bananas are sold forty rupees <span class="ink-green underline">a</span> dozen.</p>
+                </div>
+
+                <!-- Indefinite Article Phrases -->
+                <div class="hand-box-purple bg-purple-50/70 p-4 space-y-1.5">
+                    <p class="text-xl ink-purple underline">Rule 4 :- Indefinite Articles in Fixed Phrases :-</p>
+                    <p class="ink-dark">tell a lie | have a bath | have a pain | have a headache | commit a mistake | make a mistake | pay a visit | go for a walk | take a look | give a call / ring | give a push | make a decision | take a break | have an appetite (भूख)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 3: DEFINITE ARTICLE ('THE') — 26 RULES               -->
+        <!-- ========================================================= -->
+        <div id="articles-definite" class="py-3">
+            <div class="hand-box-blue bg-gradient-to-r from-blue-700 via-indigo-600 to-purple-700 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Step 03</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Definite Article ('The') — 26 Master Rules &amp; Special Concepts</h2>
+            </div>
+        </div>
+
+        <section class="space-y-8">
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-blue-700 space-y-4 font-bold text-base sm:text-lg">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Step 03 • 26 Rules of 'The'</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <p>1. <span class="ink-blue">Rivers :</span> The Ganga, The Yamuna, The Tapti. <span class="ink-red">Exception:</span> Newcastle-upon-Tyne, Kingston-on-Thames.</p>
+                <p>2. <span class="ink-blue">Mountain Ranges :</span> The Himalayas, The Eastern Ghats, The Alps. <span class="ink-red">Exception (Peaks):</span> Mount Everest, Nanda Devi.</p>
+                <p>3. <span class="ink-blue">Oceans / Seas / Bays / Gulfs :</span> The Indian Ocean, The Pacific Ocean, The Arctic Ocean, The Red Sea, The Dead Sea, The Arabian Sea, The Bay of Bengal, The Bay of China, The Gulf of Mexico, The Gulf of Guyana. <span class="ink-red">Exception:</span> Hudson Bay.</p>
+                <p>4. <span class="ink-blue">Group of Islands :</span> The Andaman, The Philippines, The West Indies. <span class="ink-red">Exception (Single Large Island):</span> Java, Sicily, Sumatra.</p>
+                <p>5. <span class="ink-blue">Deserts :</span> The Thar Desert, The Sahara Desert, The Arabian Desert.</p>
+                <p>6. <span class="ink-blue">Holy Books :</span> The Gita, The Quran, The Bible.</p>
+                <p>7. <span class="ink-blue">Nationality :</span> The Indian, The French, The English.</p>
+                <p>8. <span class="ink-blue">Direction + Specific Place (Exception):</span> West Bengal, North Korea, South Africa (No 'The').</p>
+                <p>9. <span class="ink-blue">Unique Entities :</span> The Sun, The Equator, The North Pole.</p>
+                <p>10. <span class="ink-blue">Government Branches / Armed Forces :</span> The Judiciary, The Executive, The Army, The Police.</p>
+                <p>11. <span class="ink-blue">Historical Event / Period / Age :</span> The Civil War, The First World War, The Victorian Age, The Old Stone Age.</p>
+                <p>12. <span class="ink-blue">Musical Instruments :</span> The Tabla, The Dholak, The Piano, The Flute, The Violin, The Harmonium. <span class="text-sm ink-slate">(Note: "I have bought a flute" = countable object)</span></p>
+                <p>13. <span class="ink-blue">Ordinal Adjectives :</span> The First President of India, The next train, The last chapter of this novel. <span class="ink-red">Exception (Roman):</span> King George V, Queen Elizabeth II. | Last week, Next day. | For the last two years ✓ | Since last two years ✓.</p>
+                <p>14. <span class="ink-blue">The + Adjective (Community) :</span> The honest, The young, The good <span class="strike-red">(The honests / youngs / goods ✗)</span>.</p>
+                <p>15. <span class="ink-blue">Superlative Degree :</span> The tallest building, The fastest animal. | 'Most' = Very → <span class="ink-green underline">a most useful book</span>. | 'Most' = Lots of → Most boys are notorious. | Superlative Adverb → Which movie do you like <span class="ink-green underline">most</span>?</p>
+                <p>16. <span class="ink-blue">The + C.D. + of the two + Plural Noun :</span> Rita is <span class="ink-green underline">the more intelligent</span> of the two girls.</p>
+                <p>17. <span class="ink-blue">Parallel Comparison :</span> <span class="ink-green underline">The higher</span> you go, <span class="ink-green underline">the cooler</span> it becomes. | <span class="ink-green underline">The more</span> he gets, <span class="ink-green underline">the more</span> he wants.</p>
+                <p>18. <span class="ink-blue">Federations :</span> The United States of America, The Sudan, The Yemen.</p>
+                <p>19. <span class="ink-blue">Newspapers :</span> The Hindu, The Times. <span class="ink-red">Exception (Possessive):</span> Yesterday's Hindu, Our Times.</p>
+                <p>20. <span class="ink-blue">Public Places :</span> The museum, The library, The National Highway.</p>
+                <p>21. <span class="ink-blue">Common Noun as Abstract Noun :</span> When I found a little baby crying on the road, <span class="ink-green underline">the mother</span> aroused in me.</p>
+                <p>22. <span class="ink-blue">Title / Post / Designation :</span> The Prime Minister of India, The CEO of company. <span class="ink-red">Exception:</span> Bank PO, Bank Clerk. After appoint / elect / declare / made → He was appointed <span class="strike-red">the</span> CEO.</p>
+                <p>23. <span class="ink-blue">The + Date + of + Month :</span> The tenth of June, The second of June, August 25th, February 21st, On the 23rd November.</p>
+                <p>24. <span class="ink-blue">Some of / None of / A large number of / Many of / Most of / Either of / All of + The + Noun :</span> All of <span class="ink-green underline">the men</span> have reached here before time.</p>
+                <p>25. <span class="ink-blue">Rate / Measurement :</span> Milk is sold <span class="ink-green underline">by the litre</span>.</p>
+                <p>26. <span class="ink-blue">Fixed Phrases with 'The' :</span> Speak the truth | In the right direction | In the evening | In the morning | At the moment | During the day | By the way | Keep to the left | For the time being.</p>
+            </div>
+
+            <!-- Special Concepts of 'The' -->
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-emerald-600 space-y-5 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Step 03 • Special Concepts of 'The'</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <div class="hand-box-red bg-rose-50/70 p-4 space-y-2">
+                    <p class="text-xl ink-red underline">★ Nationality vs. Language &amp; Adjective as Plural Noun :-</p>
+                    <p>• <span class="highlight-yellow">The + Nationality = People (Plural Noun + Plural Verb)</span> : The Indian (भारतीय लोग), The French (फ्रांस के लोग), The Chinese (चीन के लोग), The English (अंग्रेज लोग)</p>
+                    <p>• <span class="highlight-cyan">Individual Language = Singular (No Article)</span> : English, French, Chinese, Japanese etc.</p>
+                    <p class="pl-4">1. <span class="strike-red">The</span> English is spoken all over the world. &nbsp;|&nbsp; 2. <span class="ink-green underline">The English</span> were defeated by <span class="ink-green underline">the French</span>.</p>
+                    <p>• <span class="highlight-pink">The + Adjective = Whole Community (Plural Noun + Plural Verb)</span> : The poor = गरीब लोग <span class="strike-red">(The poor people ✗)</span> | The rich = अमीर लोग | The intelligent = होशियार लोग | The blind = अंधे लोग | The brave = बहादुर लोग</p>
+                    <p class="pl-4">1. The rich <span class="strike-red">hates</span> <span class="ink-green underline">hate</span> the poor. &nbsp;|&nbsp; 2. Fortune favours <span class="strike-red">brave</span> <span class="ink-green underline">the brave</span>.</p>
+                </div>
+
+                <div class="hand-box-blue bg-sky-50/70 p-4 space-y-1.5">
+                    <p class="ink-blue underline">★ For vs. Since with Last / Next :-</p>
+                    <p>• <span class="highlight-yellow">For + the + last + two days</span> &nbsp;|&nbsp; <span class="highlight-cyan">Since + N.A. + last ...</span> (Perfect Continuous)</p>
+                    <p class="pl-4">• I have been studying for <span class="ink-green underline">the last</span> two days. &nbsp;|&nbsp; It <span class="ink-green underline">has been raining</span> since last Monday. &nbsp;|&nbsp; I met him <span class="ink-red">NA</span> last night.</p>
+                </div>
+
+                <div class="hand-box-purple bg-purple-50/70 p-4 space-y-1.5">
+                    <p class="ink-purple underline">★ Proper Noun as Common Noun &amp; 'Most of the' Rule :-</p>
+                    <p>• <span class="highlight-yellow">Most of the + N (Plural) + V (Plural)</span> &nbsp;|&nbsp; <span class="highlight-cyan">Most of the + N (Uncountable) + V (Singular)</span></p>
+                    <p class="pl-4">• Kalidas is <span class="ink-blue underline">the</span> Shakespeare of India. &nbsp;|&nbsp; He is <span class="ink-green underline">a</span> Virat of our team. <span class="text-sm ink-slate">(के जैसा = a/an)</span></p>
+                    <p class="pl-4">• Most of the books <span class="ink-green underline">are</span> old. &nbsp;|&nbsp; Most of the money <span class="ink-green underline">is</span> spent. &nbsp;|&nbsp; Most of the water of this kettle <span class="ink-green underline">has</span> evaporated.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 4: OMISSION OF ARTICLES (ZERO ARTICLE / N.A.)        -->
+        <!-- ========================================================= -->
+        <div id="articles-omission" class="py-3">
+            <div class="hand-box-orange bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Step 04</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Omission of Articles (Zero Article / N.A.) — 16 Rules</h2>
+            </div>
+        </div>
+
+        <section class="space-y-8">
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-rose-600 space-y-4 font-bold text-base sm:text-lg">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-rose-100 text-rose-800 px-3 py-1 rounded-full">Step 04 • 16 Omission Rules &amp; Exceptions</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <p>1. <span class="ink-red">Proper / Abstract / Material Noun (General) :</span> Delhi, Sita, Honesty is the best policy, Gold is a precious metal. <span class="text-sm ink-purple">(Specific: The tea of Assam is famous. / The honesty of Harishchandra...)</span></p>
+                <p>2. <span class="ink-red">Subjects (-ics) :</span> Mathematics is a difficult subject. <span class="text-sm ink-purple">(Possessive + -ics = Plural Verb: My mathematics are good. / The politics of Putin are very dangerous.)</span></p>
+                <p>3. <span class="ink-red">Languages :</span> English is spoken by the English. Sanskrit is a difficult language.</p>
+                <p>4. <span class="ink-red">Games / Sports :</span> Hockey, Cricket, Kho-Kho, Basketball. <span class="text-sm ink-purple">(Specific: The cricket of Delhi / The wrestling of India)</span></p>
+                <p>5. <span class="ink-red">General Abstract / Mankind Nouns :</span> Nature, Death, Life, Humanity, Parliament, Love, Society, Man, Woman, Science, Mankind. <span class="text-sm ink-purple">(Specific: The woman whom I trust... / The nature of woman...)</span></p>
+                <p>6. <span class="ink-red">Plural Nouns (General) :</span> Boys are notorious. Dogs are loyal. Cows are useful. Women are talkative. <span class="text-sm ink-purple">(Specific: The boys who are playing...)</span></p>
+                <p>7. <span class="ink-red">Seasons &amp; Time of Day :</span> In summer / winter / spring (NA). <span class="text-sm ink-purple">(Specific: During the summer / In the winter of 1998.)</span> | In the morning/afternoon/evening | At noon/midnight/night/dawn/dusk/sunrise/sunset (NA).</p>
+                <p>8. <span class="ink-red">Office / Work / Town / Sea / Home :</span> He is in office. Sailors explore seas. I was at home.</p>
+                <p>9. <span class="ink-red">Diseases :</span> Viral fever, Tuberculosis. <span class="text-sm ink-slate">(Equally valid: Mumps/The mumps, Plague/The plague, Measles/The measles, Flu/The flu.)</span></p>
+                <p>10. <span class="ink-red">Festivals / Holidays :</span> Diwali, Holi, Republic Day. <span class="text-sm ink-purple">(With 'holidays': The Holi Holidays, The Christmas Holiday.)</span></p>
+                <p>11. <span class="ink-red">Roads / Streets :</span> MG Road, Park Street.</p>
+                <p>12. <span class="ink-red">Months / Days :</span> January, Monday. <span class="text-sm ink-purple">(Specific: The Monday of last week, The August of 1947.)</span></p>
+                <p>13. <span class="ink-red">Universities :</span> Lucknow University, Bhim Rao Ambedkar University. <span class="text-sm ink-purple">(With 'of': The University of Lucknow / Patna / Delhi / B.N. Mandal.)</span></p>
+                <p>14. <span class="ink-red">Headlines / Telegrams / Notices :</span> Mob busts in Gujarat. School reopens on 17th February 2016.</p>
+                <p>15. <span class="ink-red">Primary Purpose Places = No Article | Secondary Purpose = 'The' :</span> School, College, University, Temple, Mosque, Church, Bed, Market, Hospital, Prison, Jail. <span class="text-sm ink-purple">(He goes to school ✓ vs. He went to the school to meet the principal ✓)</span></p>
+
+                <div class="hand-box-green bg-emerald-50/70 p-4 mt-2">
+                    <p class="ink-green underline">16. Zero Article Fixed Phrases (No 'The') :-</p>
+                    <p class="ink-dark text-base sm:text-lg pt-1">In action | In debt | In town | In hand | In charge of | On leave | In fact | In jail | In confusion | In motion | In heaven | In favour of | In silence | In life | In general | In haste | In front of | In love | In advance | In danger | In pain | In bed | In court | In doubt</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 5: PRACTICE SET & EXAMPLES (PYQs)                    -->
+        <!-- ========================================================= -->
+        <div id="articles-practice" class="py-3">
+            <div class="hand-box-green bg-gradient-to-r from-emerald-700 via-teal-600 to-cyan-700 text-white p-5 rounded-2xl text-center shadow-xl">
+                <span class="font-clean bg-white/20 px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase">English By Pratap Sanjay Sir • Step 05</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Practice Examples &amp; Previous Year Questions (PYQs)</h2>
+            </div>
+        </div>
+
+        <section class="space-y-8">
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-emerald-600 space-y-5 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Step 05 • Mixed Articles Practice</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- General & Specific Examples -->
+                <div class="bg-blue-50/70 border-l-4 border-blue-600 p-4 rounded-r-xl space-y-1.5">
+                    <p class="ink-blue underline">A. General vs. Specific Articles :-</p>
+                    <p>1. I met <span class="ink-green underline">a</span> man. (any) &nbsp;|&nbsp; I met <span class="ink-blue underline">the</span> man who helped me yesterday.</p>
+                    <p>2. I have <span class="ink-green underline">a</span> one-hundred-rupee note. &nbsp;|&nbsp; I have <span class="ink-blue underline">the</span> one-hundred-rupee note which my mother gave me.</p>
+                    <p>3. This is the same phone that you presented me on my birthday. <span class="ink-green">✓</span></p>
+                    <p>4. I have <span class="ink-green underline">two hundred-rupee notes</span>. &nbsp;|&nbsp; I have three five-hundred-rupee notes.</p>
+                </div>
+
+                <!-- Fixed Phrases PYQs -->
+                <div class="bg-purple-50/70 border-l-4 border-purple-600 p-4 rounded-r-xl space-y-1.5">
+                    <p class="ink-purple underline">B. Indefinite Article Phrases (PYQs) :-</p>
+                    <p>1. He went for <span class="ink-green underline">a</span> walk. &nbsp;|&nbsp; 2. Modi ji pays <span class="ink-green underline">a</span> visit to China next week. [N.E.]</p>
+                    <p>3. He took <span class="ink-green underline">a</span> bath a minute ago. &nbsp;|&nbsp; 4. I had <span class="ink-green underline">a</span> bath.</p>
+                    <p>5. Could you take <span class="ink-green underline">a</span> look at my essay? &nbsp;|&nbsp; 6. I'll give you <span class="ink-green underline">a</span> call as soon as I reach home.</p>
+                    <p>7. Can you give it <span class="ink-green underline">a</span> push? &nbsp;|&nbsp; 8. The committee needs to make <span class="ink-green underline">a</span> decision.</p>
+                    <p>9. You should take <span class="ink-green underline">a</span> break. &nbsp;|&nbsp; 10. I have <span class="ink-green underline">an</span> appetite for a big dinner.</p>
+                </div>
+
+                <!-- Definite 'The' Practice -->
+                <div class="bg-amber-50/70 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-1.5">
+                    <p class="ink-orange underline">C. Definite Article ('The') &amp; Omission Practice :-</p>
+                    <p>1. <span class="ink-green underline">The</span> sun sets in <span class="ink-green underline">the</span> west. &nbsp;|&nbsp; 2. <span class="ink-green underline">The</span> equator divides the earth into two hemispheres.</p>
+                    <p>3. <span class="ink-green underline">The honest</span> always <span class="strike-red">suffers</span> <span class="ink-green underline">suffer</span> the most. &nbsp;|&nbsp; 4. <span class="ink-green underline">The rich</span> hate <span class="ink-green underline">the poor</span>.</p>
+                    <p>5. She plays <span class="ink-green underline">the</span> harmonium. &nbsp;|&nbsp; 6. I have bought <span class="ink-blue underline">a</span> flute.</p>
+                    <p>7. <span class="ink-green underline">The judge</span> in him solved the case. &nbsp;|&nbsp; 8. <span class="ink-green underline">The mother</span> in her saved the life of that poor child.</p>
+                    <p>9. They elected him <span class="strike-red">the</span> President. &nbsp;|&nbsp; 10. They made him <span class="strike-red">the</span> king.</p>
+                    <p>11. Oil is sold <span class="ink-green underline">by the litre</span>. &nbsp;|&nbsp; Bananas are sold <span class="ink-green underline">by the dozen</span>. &nbsp;|&nbsp; Apples are sold 200 rupees <span class="ink-blue underline">a kilo</span>.</p>
+                    <p>12. I am in <span class="strike-red">the</span> danger. &nbsp;|&nbsp; 13. I was born in <span class="strike-red">the</span> winter. &nbsp;|&nbsp; 14. I was born in <span class="ink-green underline">the winter of 1998</span>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BONUS REVISION: ADJECTIVE RECAP (OLDER/ELDER & LAST/LATEST) -->
+        <!-- ========================================================= -->
+        <section id="articles-bonus-recap" class="space-y-8">
+            <div class="notebook-page rounded-2xl p-6 sm:p-10 pl-10 sm:pl-16 border-t-8 border-purple-600 space-y-6 font-bold">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Bonus Revision • Adjective Recap</span>
+                    <span class="text-base sm:text-lg font-bold ink-blue">English By Pratap Sanjay Sir</span>
+                </div>
+
+                <!-- Older vs Elder -->
+                <div class="hand-box-purple bg-purple-50/70 p-4 space-y-2">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-purple underline">Note: Older vs. Elder (Adjective) :-</h3>
+                    <p>• <span class="ink-blue">Older</span> → Other person / Things / Age comparison → takes <span class="highlight-yellow">'than'</span></p>
+                    <p>• <span class="ink-red">Elder</span> → Blood relation → takes <span class="highlight-cyan">'to'</span></p>
+                    <div class="pl-4 space-y-1 pt-1">
+                        <p>1. This is the <span class="strike-red">eldest</span> <span class="ink-green underline">oldest</span> building of this town. &nbsp;|&nbsp; 2. He is the <span class="strike-red">eldest</span> <span class="ink-green underline">oldest</span> man of our village.</p>
+                        <p>3. She is my <span class="strike-red">older</span> <span class="ink-green underline">elder</span> sister. &nbsp;|&nbsp; 4. My friend is <span class="strike-red">elder</span> <span class="ink-green underline">older</span> than Sohan.</p>
+                        <p>5. He is the <span class="strike-red">older</span> <span class="ink-green underline">eldest</span> son of our family. &nbsp;|&nbsp; 6. This is the <span class="strike-red">eldest</span> <span class="ink-green underline">oldest</span> temple of our village.</p>
+                        <p>7. He is <span class="strike-red">older</span> <span class="ink-green underline">elder</span> to my friend. <span class="text-sm ink-slate">(OR: older than)</span></p>
+                        <p>8. My brother is three years <span class="ink-green underline">older than</span> me. &nbsp;|&nbsp; 9. Sarah is <span class="ink-green underline">older than</span> her friend. &nbsp;|&nbsp; 10. Sarah is <span class="strike-red">older than</span> <span class="ink-green underline">elder to</span> her sister.</p>
+                    </div>
+                </div>
+
+                <!-- Last vs Latest -->
+                <div class="hand-box-blue bg-sky-50/70 p-4 space-y-2">
+                    <h3 class="text-xl sm:text-2xl font-bold ink-blue underline">Note: Last vs. Latest :-</h3>
+                    <p>• <span class="ink-purple">Last</span> = Sequence &nbsp;|&nbsp; <span class="ink-purple">Latest</span> = News / Edition &nbsp;|&nbsp; <span class="ink-red">No Article</span> = Last + time</p>
+                    <div class="pl-4 space-y-1 pt-1">
+                        <p>1. This is the <span class="strike-red">last</span> <span class="ink-green underline">latest</span> edition of this book. &nbsp;|&nbsp; 2. This is the <span class="strike-red">last</span> <span class="ink-green underline">latest</span> news.</p>
+                        <p>3. Have you heard the <span class="strike-red">last</span> <span class="ink-green underline">latest</span> news about Pakistan? &nbsp;|&nbsp; 4. That was the <span class="strike-red">latest</span> <span class="ink-green underline">last</span> bus of the night.</p>
+                        <p>5. He was the <span class="ink-green underline">last</span> person to leave the room. <span class="ink-green">✓</span> &nbsp;|&nbsp; 6. I went to Italy <span class="strike-red">latest</span> <span class="ink-green underline">last</span> year.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CLOSING MOTIVATIONAL BANNER                               -->
+        <!-- ========================================================= -->
+        <footer class="pt-2 pb-6">
+            <div class="notebook-page rounded-2xl p-6 sm:p-8 pl-10 sm:pl-16 border-t-8 border-emerald-600 text-center space-y-3">
+                <div class="inline-block hand-box-green bg-gradient-to-r from-emerald-50 via-yellow-50 to-sky-50 px-6 sm:px-10 py-4">
+                    <span class="font-clean text-xs font-extrabold uppercase tracking-widest bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+                        ★ End of Articles Complete Notes ★
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold ink-blue mt-3 tracking-wide">
+                        Keep it up with <span class="ink-red underline decoration-wavy">Pratap Sanjay Sir</span>
+                    </h2>
+                    <p class="text-base sm:text-lg font-bold ink-slate mt-1">
+                        Practice Daily • Revise Regularly • Succeed Confidently
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+</html>
