@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete English Grammar Notes: Verb (By Pratap Sanjay Sir)</title>
+  <!-- Load Google Fonts: Kalam (Handwritten Pen Style) & Nunito (Clean Modern Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            hand: ['Kalam', 'cursive'],
+            body: ['Nunito', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Base Typography & Pen-Note Aesthetics */
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-size: 19px;
+      line-height: 1.7;
+      color: #1e293b;
+      background-color: #f4f6fb;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .font-hand {
+      font-family: 'Kalam', cursive;
+    }
+
+    /* Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Notebook Card Shadow */
+    .note-card {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 25px -5px rgba(30, 41, 59, 0.08), 0 4px 10px -2px rgba(30, 41, 59, 0.04);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .note-card:hover {
+      box-shadow: 0 14px 30px -5px rgba(30, 41, 59, 0.12);
+    }
+
+    /* Table Styling */
+    .styled-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .styled-table th {
+      font-family: 'Kalam', cursive;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      padding: 0.85rem 1rem;
+      text-align: left;
+    }
+
+    .styled-table td {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .styled-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* Print Media Queries for Clean, Professional PDF Output */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm 16mm 12mm;
+      }
+
+      /* Running footer on every printed page */
+      .print-page-footer {
+        display: block !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: 'Kalam', cursive, sans-serif;
+        font-size: 11pt;
+        font-weight: 700;
+        color: #1e3a8a !important;
+        background: #ffffff !important;
+        border-top: 0.8pt solid #cbd5e1;
+        padding: 3pt 0;
+        z-index: 9999;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-sizing: border-box !important;
+      }
+
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        line-height: 1.45 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 0 24pt 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-container > * + * {
+        margin-top: 12pt !important;
+      }
+
+      section {
+        margin-bottom: 12pt !important;
+      }
+
+      .note-card {
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: 1.2pt solid #334155 !important;
+        border-radius: 6pt !important;
+        margin-bottom: 10pt !important;
+        padding: 10pt 12pt !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .hero-banner {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 2pt solid #1e3a8a !important;
+        border-radius: 8pt !important;
+        box-shadow: none !important;
+        padding: 12pt 14pt !important;
+        margin-bottom: 12pt !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .hero-banner h1 {
+        font-size: 19pt !important;
+        line-height: 1.25 !important;
+      }
+
+      .hero-banner p {
+        font-size: 11.5pt !important;
+      }
+
+      .hero-banner * {
+        color: #000000 !important;
+      }
+
+      .module-header {
+        background: #e2e8f0 !important;
+        color: #000000 !important;
+        border: 1.5pt solid #0f172a !important;
+        border-radius: 6pt !important;
+        padding: 7pt 11pt !important;
+        margin-bottom: 8pt !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .module-header h2 {
+        font-size: 15.5pt !important;
+        line-height: 1.25 !important;
+      }
+
+      .module-header * {
+        color: #000000 !important;
+      }
+
+      h1, h2, h3, h4, h5 {
+        color: #000000 !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      h3 {
+        font-size: 14pt !important;
+        margin-bottom: 5pt !important;
+      }
+
+      h4 {
+        font-size: 12.5pt !important;
+        margin-bottom: 4pt !important;
+      }
+
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+
+      li {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .highlight-box {
+        background: #f8fafc !important;
+        border: 1pt solid #64748b !important;
+        border-left: 4pt solid #0f172a !important;
+        border-radius: 5pt !important;
+        padding: 8pt 10pt !important;
+        margin-bottom: 8pt !important;
+        color: #000000 !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .overflow-x-auto {
+        overflow: visible !important;
+      }
+
+      .grid {
+        display: grid !important;
+        gap: 6pt !important;
+      }
+
+      .styled-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border: 1.2pt solid #000000 !important;
+        border-radius: 4pt !important;
+        font-size: 10pt !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .styled-table thead {
+        display: table-header-group !important;
+      }
+
+      .styled-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .styled-table th {
+        background-color: #e2e8f0 !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        padding: 5pt 7pt !important;
+        border-bottom: 1.2pt solid #000000 !important;
+        word-wrap: break-word !important;
+      }
+
+      .styled-table td {
+        color: #000000 !important;
+        padding: 4.5pt 7pt !important;
+        border-top: 0.8pt solid #94a3b8 !important;
+        word-wrap: break-word !important;
+      }
+
+      .badge-wrong {
+        border: 1pt solid #991b1b !important;
+        background: #ffffff !important;
+        color: #991b1b !important;
+        padding: 1pt 4pt !important;
+        font-size: 9.5pt !important;
+      }
+
+      .badge-correct {
+        border: 1pt solid #065f46 !important;
+        background: #ffffff !important;
+        color: #065f46 !important;
+        padding: 1pt 4pt !important;
+        font-size: 9.5pt !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Running Footer for Every Printed Page -->
+  <div class="print-page-footer hidden">
+    English Grammar By Pratap Sanjay Sir
+  </div>
+
+  <!-- Main Study Notes Container -->
+  <main class="print-container max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Hero Title Banner -->
+    <section class="hero-banner relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white p-7 sm:p-10 shadow-xl border-2 border-indigo-400/30">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="space-y-3">
+          <h1 class="font-hand font-bold text-3xl sm:text-5xl text-white tracking-wide leading-tight">
+            COMPLETE ENGLISH GRAMMAR NOTES: <span class="text-amber-300 underline decoration-wavy decoration-orange-400">VERB</span>
+          </h1>
+          <p class="font-hand text-2xl sm:text-3xl text-amber-300 font-bold pt-1">
+            English Grammar By Pratap Sanjay Sir
+          </p>
+        </div>
+
+        <div class="no-print shrink-0">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-lg shadow-lg hover:shadow-xl transition cursor-pointer"
+          >
+            <span>🖨️ Print / Save as PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: VERB BASICS, CLASSIFICATION & PRIMARY VERBS (Class 01)      -->
+    <!-- ===================================================================== -->
+    <section id="module-1" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-blue-700 to-cyan-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🎯 MODULE 1: VERB BASICS, TRANSITIVE/INTRANSITIVE &amp; BE-FORM (Class 01)
+        </h2>
+      </div>
+
+      <!-- 1. Definition & Broad Classification -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-blue-600 space-y-5">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-blue-800">
+          1. What is a Verb?
+        </h3>
+
+        <div class="highlight-box rounded-2xl bg-blue-50 border-2 border-blue-200 border-l-8 border-l-blue-600 p-5 space-y-2">
+          <p class="font-bold text-blue-950 text-lg sm:text-xl">
+            <span class="font-hand text-2xl text-blue-700">📌 Definition:</span> A <strong>Verb</strong> is a doing word that shows <strong>Time, Action, Feeling, or Existence/State</strong>. It tells us something about the subject in a sentence.
+          </p>
+          <p class="text-base text-slate-800">
+            <strong>Examples:</strong> (i) It eats apple. <em>(Action)</em> &nbsp;|&nbsp; (ii) He feels cold. <em>(Feeling)</em> &nbsp;|&nbsp; (iii) Ashoka was a great king. <em>(Existence/State)</em>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="highlight-box rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4 space-y-1">
+            <h4 class="font-hand font-bold text-2xl text-emerald-900">1. Main Verb (Notional / Principal Verb)</h4>
+            <p>Expresses something being done, state, or quality of subject. Divided into: <strong>Finite &amp; Non-finite</strong>, <strong>Transitive &amp; Intransitive</strong>, and <strong>Regular &amp; Irregular</strong>.</p>
+          </div>
+          <div class="highlight-box rounded-2xl bg-purple-50/80 border border-purple-200 p-4 space-y-1">
+            <h4 class="font-hand font-bold text-2xl text-purple-900">2. Auxiliary Verb (Helping Verb)</h4>
+            <p>Helps the main verb form tenses, questions, negatives, and moods. Divided into: <strong>Primary Auxiliaries (be, do, have)</strong> and <strong>Modal Auxiliaries (can, may, will, shall, must...)</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Transitive vs Intransitive & Finite vs Non-finite -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-indigo-600 space-y-5">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-indigo-800">
+          2. Finite Verbs: Transitive vs. Intransitive
+        </h3>
+
+        <p><strong>Finite Verb:</strong> Changes according to (is limited by) the <strong>number, person, and tense</strong> of its subject. <em>(e.g., I am / They are / He is / You are a teacher.)</em></p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="highlight-box rounded-2xl bg-blue-50/70 border border-blue-200 p-5 space-y-2">
+            <h4 class="font-hand font-bold text-2xl text-blue-900">a) Transitive Verb (सकर्मक क्रिया)</h4>
+            <p><strong>Requires an Object</strong> to complete its meaning. The action does <strong>not</strong> stop with the doer.</p>
+            <ul class="list-disc pl-5 space-y-1 text-base">
+              <li>He killed <strong>the tiger</strong>. <em>(S + V + O)</em></li>
+              <li>I teach <strong>you</strong>. | He met <strong>her</strong>.</li>
+              <li>Boys fly <strong>their kites</strong>. | He wrote <strong>a book</strong>.</li>
+              <li>Priya laughs at <strong>the joker</strong>. | Look into <strong>the book</strong>.</li>
+              <li>He is talking about <strong>the movie</strong>.</li>
+            </ul>
+          </div>
+          <div class="highlight-box rounded-2xl bg-rose-50/70 border border-rose-200 p-5 space-y-2">
+            <h4 class="font-hand font-bold text-2xl text-rose-900">b) Intransitive Verb (अकर्मक क्रिया)</h4>
+            <p>Does <strong>NOT require an Object</strong>. The action <strong>stops with the doer</strong>.</p>
+            <ul class="list-disc pl-5 space-y-1 text-base">
+              <li>Men <strong>sleep</strong> <em>(to preserve life — Phrase)</em>.</li>
+              <li>The baby <strong>slept</strong>. | The birds <strong>flew</strong>.</li>
+              <li>He <strong>laughs</strong>. | Birds <strong>fly</strong>. | Priya <strong>laughs</strong>.</li>
+              <li>Look <strong>forward</strong>. | He is <strong>talking</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Primary Verbs: Be-form -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-cyan-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-cyan-900">
+          3. Primary Auxiliary — 'Be' Form (is, am, are, was, were, been, being)
+        </h3>
+
+        <div class="overflow-x-auto">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th class="bg-blue-700 text-white">Present (V¹)</th>
+                <th class="bg-indigo-700 text-white">Past (V²)</th>
+                <th class="bg-purple-700 text-white">Past Participle (V³)</th>
+                <th class="bg-teal-700 text-white">Continuous (V⁴)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="font-bold">
+                <td>is / am / are</td>
+                <td>was / were</td>
+                <td>been</td>
+                <td>being</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li><strong>As Main / Linking Verb (Individual):</strong> Takes a <strong>Complement</strong> (Noun or Adjective) → <code class="bg-cyan-50 px-1.5 rounded border">S + V + C</code>.
+            <br>• He <strong>is</strong> handsome. <em>(Adj. Complement)</em> | She <strong>is</strong> a doctor. <em>(Noun Complement)</em>
+            <br>• He <strong>was</strong> an engineer. | I <strong>am</strong> a teacher. | He <strong>is</strong> laborious.
+          </li>
+          <li><strong>As Helping / Auxiliary Verb:</strong>
+            <br>• <strong>Active Continuous:</strong> <code class="bg-cyan-50 px-1.5 rounded border">is/am/are/was/were + V⁴ (ing)</code> → <em>I <strong>am teaching</strong> you.</em> | <em>He <strong>is working</strong> in this hospital.</em>
+            <br>• <strong>Passive Voice:</strong> <code class="bg-cyan-50 px-1.5 rounded border">is/am/are/was/were + V³</code> → <em>The book <strong>was written</strong>.</em> (Transitive verb required!)
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: DO-FORM & HAVE-FORM (Class 02)                              -->
+    <!-- ===================================================================== -->
+    <section id="module-2" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          ⚙️ MODULE 2: 'DO' FORM &amp; 'HAVE' FORM (Class 02)
+        </h2>
+      </div>
+
+      <!-- 1. Do-Form -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-purple-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-purple-800">
+          1. 'Do' Form (do, does, did, done, doing)
+        </h3>
+
+        <div class="overflow-x-auto">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th class="bg-purple-700 text-white">Present (V¹ / V⁵)</th>
+                <th class="bg-indigo-700 text-white">Past (V²)</th>
+                <th class="bg-blue-700 text-white">V³</th>
+                <th class="bg-teal-700 text-white">V⁴</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="font-bold">
+                <td>do (V¹) / does (V⁵)</td>
+                <td>did</td>
+                <td>done</td>
+                <td>doing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>As Helping Verb (Negative, Interrogative, Inversion &amp; Question Tag):</strong>
+            <br>• <strong>Negative:</strong> <code class="bg-purple-50 px-1.5 rounded border">do / does / did + not + V¹</code> → <em>He <strong>did not meet</strong> her.</em> (Not <em>met</em>!) | <em>She <strong>does not write</strong> an essay.</em>
+            <br>• <strong>Interrogative:</strong> <code class="bg-purple-50 px-1.5 rounded border">Do / Does / Did + S + V¹ + ?</code> → <em><strong>Did</strong> you <strong>see</strong> the old man?</em> | <em><strong>Does</strong> he <strong>like</strong> you?</em> | <em><strong>Do</strong> you <strong>want</strong> to go to Delhi?</em>
+            <br>• <strong>Question Tag (Contracted):</strong> <em>She played hockey, <strong>didn't she?</strong></em> | <em>I play cricket, <strong>don't I?</strong></em>
+            <br>• <strong>Inversion (with 'No sooner ... than'):</strong>
+              <br><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>No sooner he reached the station, the train left.</em>
+              <br><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>No sooner <strong>did he reach</strong> the station <strong>than</strong> the train left.</em>
+          </li>
+          <li><strong>As Main Verb (Action / Emphasis):</strong>
+            <br>• <em>I <strong>do</strong> work here.</em> <em>(Emphasis)</em> | <em>She does not <strong>do</strong> her work.</em> <em>(Not did/does/done)</em>
+            <br>• <em>She <strong>does</strong> her work.</em> | <em>He <strong>did</strong> this work very enthusiastically.</em>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2. Have-Form -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-pink-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-pink-800">
+          2. 'Have' Form (have, has, had, having)
+        </h3>
+
+        <div class="overflow-x-auto">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th class="bg-pink-700 text-white">Present (V¹ / V⁵)</th>
+                <th class="bg-purple-700 text-white">Past (V²)</th>
+                <th class="bg-indigo-700 text-white">V³</th>
+                <th class="bg-blue-700 text-white">V⁴</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="font-bold">
+                <td>have (V¹) / has (V⁵)</td>
+                <td>had</td>
+                <td>had</td>
+                <td>having</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>As Helping Verb (Perfect Tense = <code class="bg-pink-50 px-1.5 rounded border">Time + Action</code>):</strong>
+            <br>• <em>He <strong>has bought</strong> a cake.</em> (Affirmative) | <em>She <strong>had not completed</strong> the project.</em> (Negative)
+            <br>• <em><strong>Had</strong> she <strong>helped</strong> the poor?</em> (Interrogative) | <em><strong>Have</strong> you <strong>watched</strong> the match?</em>
+          </li>
+          <li><strong>As Main Verb — Meaning 1: Possession ("पास" / अधिकार):</strong>
+            <br>• <em>I <strong>have</strong> a car.</em> <em>(Simple Present — Negative: I <strong>do not have</strong> a car.)</em>
+            <br>• <em>Madhuri Dixit <strong>has</strong> a big fan following.</em>
+            <br>• <em>He <strong>had</strong> two daughters.</em> <em>(Past Indefinite — Main Verb V²)</em>
+            <br>• <strong>Past Perfect with double 'had':</strong> <em>If I <strong>had had</strong> (HV + V³) a laptop, I would have watched the movie.</em>
+          </li>
+          <li><strong>As Main Verb — Meaning 2: Take / Eat / Drink (लेना/खाना):</strong>
+            <br>• <em>I <strong>have</strong> breakfast at 8 a.m.</em> | <em>I <strong>have had</strong> (HV + V³) my lunch at 2 p.m.</em>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: NON-FINITE VERBS & PARTICIPLES (Class 03 & 04)              -->
+    <!-- ===================================================================== -->
+    <section id="module-3" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🔗 MODULE 3: NON-FINITE VERBS &amp; PARTICIPLES MASTERCLASS (Class 04)
+        </h2>
+      </div>
+
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-emerald-600 space-y-5">
+        <p class="font-bold text-slate-800">
+          <strong>Non-finite Verb:</strong> Does <strong>NOT</strong> change according to the number, person, or tense of its subject. <em>(e.g., I/He/They/She like(s) a <strong>blooming</strong> flower.)</em>
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="highlight-box rounded-2xl bg-blue-50 border border-blue-200 p-4 space-y-1">
+            <h4 class="font-hand font-bold text-2xl text-blue-900">1. Gerund (<code class="bg-white px-1 rounded">V + ing</code>)</h4>
+            <p>Acts like a <strong>Noun</strong> (Subject or Object).</p>
+            <p class="text-sm"><em>Examples:</em> I like <strong>swimming</strong>. | <strong>Smoking</strong> is injurious to health. | I like <strong>reading</strong> story books.</p>
+          </div>
+          <div class="highlight-box rounded-2xl bg-purple-50 border border-purple-200 p-4 space-y-1">
+            <h4 class="font-hand font-bold text-2xl text-purple-900">2. Infinitive (<code class="bg-white px-1 rounded">to + V¹</code>)</h4>
+            <p>Base form not limited by number/person.</p>
+            <p class="text-sm"><em>Examples:</em> I have <strong>to go</strong> to school. | Children love <strong>to go</strong> out. | I was about <strong>to leave</strong>.</p>
+          </div>
+          <div class="highlight-box rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-1">
+            <h4 class="font-hand font-bold text-2xl text-amber-900">3. Participle (<code class="bg-white px-1 rounded">V-ing / V³</code>)</h4>
+            <p>Works as an <strong>Adjective</strong> (and shows continuous/completed action).</p>
+            <p class="text-sm"><strong>3 Types:</strong> Present, Past &amp; Perfect Participle.</p>
+          </div>
+        </div>
+
+        <!-- Detailed Participles -->
+        <div class="space-y-4 pt-2">
+          <div class="highlight-box rounded-2xl bg-emerald-50/70 border border-emerald-200 p-5 space-y-1.5">
+            <h4 class="font-hand font-bold text-2xl text-emerald-900">🔹 A. Present Participle (<code class="bg-white px-1.5 rounded border">V¹ + ing = V⁴</code>) — Ongoing Action / Continuous</h4>
+            <ul class="list-disc pl-6 space-y-1">
+              <li>The <strong>running</strong> boy is tired. | The sun was <strong>shining</strong> so I went for a walk.</li>
+              <li>I saw a boy <strong>running</strong> across the street. | The dog <strong>barking</strong> loudly scared the child.</li>
+              <li>She noticed a man <strong>standing</strong> near the gate. | The girl <strong>wearing</strong> a red dress is my wife.</li>
+            </ul>
+          </div>
+
+          <div class="highlight-box rounded-2xl bg-orange-50/70 border border-orange-200 p-5 space-y-1.5">
+            <h4 class="font-hand font-bold text-2xl text-orange-900">🔹 B. Past Participle (<code class="bg-white px-1.5 rounded border">V³ / -ed / -en</code>) — Completed Action / Passive</h4>
+            <ul class="list-disc pl-6 space-y-1">
+              <li>Mumbai is the most <strong>populated</strong> city in India. | The house was <strong>decorated</strong> with lights.</li>
+              <li>The book <strong>written</strong> by Shakespeare is famous. | The glass <strong>broken</strong> by the child is expensive.</li>
+              <li>The purse is <strong>stolen</strong>. <em>(Here 'stolen' works as Adjective / Past Participle)</em> | The bridge is <strong>built</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="highlight-box rounded-2xl bg-blue-50/70 border border-blue-200 p-5 space-y-2">
+            <h4 class="font-hand font-bold text-2xl text-blue-900">🔹 C. Perfect Participle (<code class="bg-white px-1.5 rounded border">Having + V³</code>) — One Action Completed Before Another</h4>
+            <ul class="list-disc pl-6 space-y-1.5">
+              <li><strong>Having finished</strong> her homework, she went out to play.</li>
+              <li><em>Complex → Simple:</em> After she had completed her homework, she went out to play. → <strong>Having completed</strong> her homework, she went out to play.</li>
+              <li><em>Complex → Simple:</em> After he had completed the work, he reached office. → <strong>Having completed</strong> the work, he reached office.</li>
+              <li><em>Join sentences:</em> He had lost his wallet. He felt helpless. → <strong>Having lost</strong> his wallet, he felt helpless.</li>
+              <li><strong>Having eaten</strong> dinner, we watched a movie. <em>(Perfect Participle)</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: MODAL AUXILIARIES & MOODS (Class 05)                        -->
+    <!-- ===================================================================== -->
+    <section id="module-4" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-orange-600 to-rose-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🚀 MODULE 4: MODAL AUXILIARIES &amp; MOODS (Class 05)
+        </h2>
+      </div>
+
+      <!-- 1. Modal Forms Table -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-orange-600 space-y-5">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-orange-800">
+          1. Modal Verb Forms &amp; Core Rule
+        </h3>
+
+        <div class="highlight-box rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 space-y-1">
+          <p class="font-bold text-amber-950">
+            ⭐ Golden Rule: Modal Verbs <strong>NEVER</strong> take <code class="bg-white px-1 rounded">-s / -es / -ed</code> (No V⁵ like <em>cans, shalts, wills, musts, mays</em>)! They do <strong>not</strong> change with Subject/Number (<em>I may / He may / She may</em>).
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th class="bg-blue-700 text-white">Present (Modal + V¹)</th>
+                <th class="bg-purple-700 text-white">Perfect (Modal + have + V³)</th>
+                <th class="bg-emerald-700 text-white">Continuous (Modal + be + V-ing)</th>
+                <th class="bg-orange-700 text-white">Perfect Cont. (Modal + have been + V-ing)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>will + V¹</td><td>would have + V³</td><td>will be + V-ing</td><td>will have been + V-ing</td></tr>
+              <tr><td>shall + V¹</td><td>should have + V³</td><td>shall be + V-ing</td><td>shall have been + V-ing</td></tr>
+              <tr><td>may / might + V¹</td><td>might have + V³</td><td>might be + V-ing</td><td>might have been + V-ing</td></tr>
+              <tr><td>can / could + V¹</td><td>could have + V³</td><td>could be + V-ing</td><td>could have been + V-ing</td></tr>
+              <tr><td>must + V¹</td><td>must have + V³</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. Will vs Shall (Tense vs Mood) -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-rose-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-rose-800">
+          2. 'Will' vs. 'Shall' — Normal Tense vs. Fixed Moods
+        </h3>
+
+        <div class="overflow-x-auto">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th class="bg-slate-800 text-white">Subject</th>
+                <th class="bg-blue-700 text-white">Normal Future (Tense)</th>
+                <th class="bg-rose-700 text-white">Mood (Promise / Determination / Order / Obligation)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>I / We</strong></td>
+                <td><strong>Shall</strong> <em>(I shall go to Delhi.)</em></td>
+                <td><strong>Will</strong> — Determination / Promise <em>(I <strong>will</strong> definitely clear this exam. / We <strong>will</strong> definitely help the poor.)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Others (He, She, You, They...)</strong></td>
+                <td><strong>Will</strong> <em>(He will go to Delhi. / He will not come tomorrow.)</em></td>
+                <td><strong>Shall</strong> — Order / Obligation / Compulsory <em>(You <strong>shall</strong> not move. / The students <strong>shall</strong> submit the form by Monday. / The tenant <strong>shall</strong> pay the rent on time. / The company <strong>shall</strong> pay compensation.)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Must vs Had to vs Must have + V³ -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-indigo-700 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-indigo-900">
+          3. 'Must' (Present), 'Had to' (Past) &amp; 'Must have + V³' (Perfect)
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="highlight-box rounded-2xl bg-blue-50 border border-blue-200 p-4 space-y-1">
+            <h4 class="font-hand font-bold text-2xl text-blue-900">Present: Must + V¹</h4>
+            <p>Necessity, Obligation, Compulsory Rules, Prohibition.</p>
+          </div>
+          <div class="highlight-box rounded-2xl bg-purple-50 border border-purple-200 p-4 space-y-1">
+            <h4 class="font-hand font-bold text-2xl text-purple-900">Past: Had to + V¹</h4>
+            <p>Past obligation / necessity (with <em>yesterday</em>, etc.).</p>
+          </div>
+          <div class="highlight-box rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-1">
+            <h4 class="font-hand font-bold text-2xl text-emerald-900">Perfect: Must have + V³</h4>
+            <p>Strong deduction about a completed past action.</p>
+          </div>
+        </div>
+
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>He <strong>must wear</strong> a helmet. | The students <strong>must follow</strong> the rules of this school.</li>
+          <li>You <strong>must not smoke</strong> here. <em>(Strict Prohibition)</em></li>
+          <li>He <strong>had to go</strong> yesterday. <em>(Not must go / had to gone)</em></li>
+          <li>I <strong>had to wake</strong> up early yesterday. <em>(Not had to woke)</em></li>
+          <li>He <strong>must have missed</strong> the train. <em>(Perfect deduction — work has been done)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Bottom Print / Save PDF Footer Action (Hidden in Print) -->
+    <footer class="no-print text-center py-8 space-y-4">
+      <div class="inline-block p-6 rounded-3xl bg-white border border-slate-200 shadow-md space-y-3">
+        <p class="font-hand text-2xl sm:text-3xl font-bold text-slate-800">
+          Ready to revise offline or print your complete Verb PDF?
+        </p>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-extrabold text-lg shadow-lg hover:shadow-xl transition cursor-pointer"
+        >
+          <span>🖨️ Print / Download PDF</span>
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+</body>
+</html>
