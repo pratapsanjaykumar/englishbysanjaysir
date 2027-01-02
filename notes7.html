@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete English Grammar Notes: Tense (By Pratap Sanjay Sir)</title>
+  <!-- Load Google Fonts: Kalam (Handwritten Pen Style) & Nunito (Clean Modern Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            hand: ['Kalam', 'cursive'],
+            body: ['Nunito', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Base Typography & Pen-Note Aesthetics */
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-size: 19px;
+      line-height: 1.7;
+      color: #1e293b;
+      background-color: #f4f6fb;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .font-hand {
+      font-family: 'Kalam', cursive;
+    }
+
+    /* Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Notebook Card Shadow */
+    .note-card {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 25px -5px rgba(30, 41, 59, 0.08), 0 4px 10px -2px rgba(30, 41, 59, 0.04);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .note-card:hover {
+      box-shadow: 0 14px 30px -5px rgba(30, 41, 59, 0.12);
+    }
+
+    /* Table Styling */
+    .styled-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .styled-table th {
+      font-family: 'Kalam', cursive;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      padding: 0.85rem 1rem;
+      text-align: left;
+    }
+
+    .styled-table td {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .styled-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* Print Media Queries for Clean, Professional PDF Output */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm 16mm 12mm;
+      }
+
+      /* Running footer on every printed page */
+      .print-page-footer {
+        display: block !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: 'Kalam', cursive, sans-serif;
+        font-size: 11pt;
+        font-weight: 700;
+        color: #1e3a8a !important;
+        background: #ffffff !important;
+        border-top: 0.8pt solid #cbd5e1;
+        padding: 3pt 0;
+        z-index: 9999;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-sizing: border-box !important;
+      }
+
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        line-height: 1.45 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 0 24pt 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-container > * + * {
+        margin-top: 12pt !important;
+      }
+
+      section {
+        margin-bottom: 12pt !important;
+      }
+
+      .note-card {
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: 1.2pt solid #334155 !important;
+        border-radius: 6pt !important;
+        margin-bottom: 10pt !important;
+        padding: 10pt 12pt !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .hero-banner {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 2pt solid #1e3a8a !important;
+        border-radius: 8pt !important;
+        box-shadow: none !important;
+        padding: 12pt 14pt !important;
+        margin-bottom: 12pt !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .hero-banner h1 {
+        font-size: 19pt !important;
+        line-height: 1.25 !important;
+      }
+
+      .hero-banner p {
+        font-size: 11.5pt !important;
+      }
+
+      .hero-banner * {
+        color: #000000 !important;
+      }
+
+      .module-header {
+        background: #e2e8f0 !important;
+        color: #000000 !important;
+        border: 1.5pt solid #0f172a !important;
+        border-radius: 6pt !important;
+        padding: 7pt 11pt !important;
+        margin-bottom: 8pt !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .module-header h2 {
+        font-size: 15.5pt !important;
+        line-height: 1.25 !important;
+      }
+
+      .module-header * {
+        color: #000000 !important;
+      }
+
+      h1, h2, h3, h4, h5 {
+        color: #000000 !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      h3 {
+        font-size: 14pt !important;
+        margin-bottom: 5pt !important;
+      }
+
+      h4 {
+        font-size: 12.5pt !important;
+        margin-bottom: 4pt !important;
+      }
+
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+
+      li {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .highlight-box {
+        background: #f8fafc !important;
+        border: 1pt solid #64748b !important;
+        border-left: 4pt solid #0f172a !important;
+        border-radius: 5pt !important;
+        padding: 8pt 10pt !important;
+        margin-bottom: 8pt !important;
+        color: #000000 !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .overflow-x-auto {
+        overflow: visible !important;
+      }
+
+      .grid {
+        display: grid !important;
+        gap: 6pt !important;
+      }
+
+      .styled-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border: 1.2pt solid #000000 !important;
+        border-radius: 4pt !important;
+        font-size: 10pt !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .styled-table thead {
+        display: table-header-group !important;
+      }
+
+      .styled-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .styled-table th {
+        background-color: #e2e8f0 !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        padding: 5pt 7pt !important;
+        border-bottom: 1.2pt solid #000000 !important;
+        word-wrap: break-word !important;
+      }
+
+      .styled-table td {
+        color: #000000 !important;
+        padding: 4.5pt 7pt !important;
+        border-top: 0.8pt solid #94a3b8 !important;
+        word-wrap: break-word !important;
+      }
+
+      .badge-wrong {
+        border: 1pt solid #991b1b !important;
+        background: #ffffff !important;
+        color: #991b1b !important;
+        padding: 1pt 4pt !important;
+        font-size: 9.5pt !important;
+      }
+
+      .badge-correct {
+        border: 1pt solid #065f46 !important;
+        background: #ffffff !important;
+        color: #065f46 !important;
+        padding: 1pt 4pt !important;
+        font-size: 9.5pt !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Running Footer for Every Printed Page -->
+  <div class="print-page-footer hidden">
+    English Grammar By Pratap Sanjay Sir
+  </div>
+
+  <!-- Main Study Notes Container -->
+  <main class="print-container max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Hero Title Banner -->
+    <section class="hero-banner relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white p-7 sm:p-10 shadow-xl border-2 border-indigo-400/30">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="space-y-3">
+          <h1 class="font-hand font-bold text-3xl sm:text-5xl text-white tracking-wide leading-tight">
+            COMPLETE ENGLISH GRAMMAR NOTES: <span class="text-amber-300 underline decoration-wavy decoration-orange-400">TENSE</span>
+          </h1>
+          <p class="font-hand text-2xl sm:text-3xl text-amber-300 font-bold pt-1">
+            English Grammar By Pratap Sanjay Sir
+          </p>
+        </div>
+
+        <div class="no-print shrink-0">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-lg shadow-lg hover:shadow-xl transition cursor-pointer"
+          >
+            <span>🖨️ Print / Save as PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: TENSE BASICS, ASPECTS & VERB FORMS (Class 01)               -->
+    <!-- ===================================================================== -->
+    <section id="module-1" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-blue-700 to-cyan-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🎯 MODULE 1: TENSE BASICS, TIME + ASPECT &amp; VERB FORMS (Class 01)
+        </h2>
+      </div>
+
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-blue-600 space-y-5">
+        <div class="highlight-box rounded-2xl bg-blue-50 border-2 border-blue-200 border-l-8 border-l-blue-600 p-5 space-y-2">
+          <p class="font-bold text-blue-950 text-lg sm:text-xl">
+            <span class="font-hand text-2xl text-blue-700">📌 Definition:</span> <strong>Tense</strong> is the form taken by a verb to indicate <strong>Time</strong> (when the action happens) and <strong>Aspect / State</strong> (continuance or completeness of the action).
+          </p>
+          <p class="font-mono font-bold text-blue-900 bg-white px-3 py-1.5 rounded-lg border border-blue-200 inline-block">
+            Time + Aspect (State / Action) = TENSE
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="highlight-box rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4">
+            <h4 class="font-hand font-bold text-2xl text-emerald-900">3 Times</h4>
+            <p class="font-semibold">1. Present Time &nbsp;|&nbsp; 2. Past Time &nbsp;|&nbsp; 3. Future Time</p>
+          </div>
+          <div class="highlight-box rounded-2xl bg-purple-50/80 border border-purple-200 p-4">
+            <h4 class="font-hand font-bold text-2xl text-purple-900">4 Aspects (States of Action)</h4>
+            <p class="font-semibold">1. Simple (Indefinite) &nbsp;|&nbsp; 2. Continuous &nbsp;|&nbsp; 3. Perfect &nbsp;|&nbsp; 4. Perfect Continuous</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th class="bg-slate-800 text-white">Verb Form</th>
+                <th class="bg-blue-700 text-white">V¹ (Base)</th>
+                <th class="bg-indigo-700 text-white">V² (Past)</th>
+                <th class="bg-purple-700 text-white">V³ (Perfect)</th>
+                <th class="bg-emerald-700 text-white">V⁴ (Continuous)</th>
+                <th class="bg-orange-700 text-white">V⁵ (s/es)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Identity</strong></td><td>Present, Plural, Original</td><td>Past time (Sing./Pl. same)</td><td>Perfect action</td><td>Cont. action (V¹+ing)</td><td>Present, Singular</td></tr>
+              <tr><td><strong>Be-form</strong></td><td>be / are / am</td><td>was / were</td><td>been</td><td>being</td><td>is</td></tr>
+              <tr><td><strong>Do-form</strong></td><td>do</td><td>did</td><td>done</td><td>doing</td><td>does</td></tr>
+              <tr><td><strong>Have-form</strong></td><td>have</td><td>had</td><td>had</td><td>having</td><td>has</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: PRESENT TENSE COMPLETE (Class 01, 02 & 03)                  -->
+    <!-- ===================================================================== -->
+    <section id="module-2" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          ⏳ MODULE 2: PRESENT TENSE (ALL 4 TYPES + STATIVE VERBS + EXERCISES)
+        </h2>
+      </div>
+
+      <!-- A1. Simple Present Tense -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-emerald-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-emerald-800">
+          A1. Simple Present Tense (Present Indefinite)
+        </h3>
+        <p class="font-mono font-bold bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-emerald-950 text-base">
+          (+ve): S + V¹ / V⁵ (s/es) + O &nbsp;|&nbsp; (-ve): S + do/does + not + V¹ + O &nbsp;|&nbsp; (?): Do/Does + S + V¹ + O + ?
+          <br>State: S + is/am/are + Complement &nbsp;|&nbsp; Possession ("पास"): S + has/have + O
+        </p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li><strong>Uses:</strong> Habitual actions / daily routine (<em>every day, daily, usually, always</em>), Universal truths (<em>The sun sets in the west</em>), General truths (<em>Fortune favours the brave</em>), Scientific facts (<em>Water freezes at 0°C</em>), Fixed future events / Planned actions (<em>The match <strong>starts</strong> at 9 p.m. tomorrow. / The PM <strong>visits</strong> China next week. / The train <strong>arrives</strong> at 9:00 a.m.</em>), Ability (<em>She <strong>speaks</strong> two languages fluently.</em>).</li>
+          <li><strong>Possession Rule:</strong> <em>David <strong>has</strong> a car.</em> → <strong>Simple Present (Indefinite)</strong> tense (NOT Present Perfect!). | <em>Madhuri Dixit <strong>has</strong> a big fan following.</em> | <em>She <strong>has</strong> two brothers.</em></li>
+          <li><strong>Practice Blanks:</strong> (1) Ravi usually <strong>gets</strong> up at 5 o'clock. (2) Does your father <strong>shave</strong> before breakfast? (3) They don't <strong>play</strong> cricket in summer. (4) Prashant always <strong>reads</strong> the newspaper. (5) Father <strong>goes</strong> to office every day. (6) Raju <strong>goes</strong> to school every morning. (7) The plane <strong>arrives</strong> at 6:30. (8) She <strong>is</strong> an engineer.</li>
+        </ul>
+      </div>
+
+      <!-- A2. Present Continuous Tense & Stative Verbs -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-teal-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-teal-800">
+          A2. Present Continuous Tense &amp; Stative Verbs Rule
+        </h3>
+        <p class="font-mono font-bold bg-teal-50 p-3 rounded-xl border border-teal-200 text-teal-950 text-base">
+          (+ve): S + is/am/are + V¹-ing + O &nbsp;|&nbsp; (-ve): S + is/am/are + not + V¹-ing + O &nbsp;|&nbsp; (?): Is/Am/Are + S + V¹-ing + O + ?
+        </p>
+        <p><strong>Uses:</strong> (1) Action going on at the time of speaking (<em>The boys are playing cricket</em>). (2) Temporary action happening these days (<em>I am reading Sidney Sheldon now-a-days / I am writing a book on Maths these days / I am preparing for BPSC TRE / She is staying with her aunt this week</em>). <strong>Keywords:</strong> <em>these days, now-a-days, at the moment, at this time, still.</em></p>
+
+        <div class="highlight-box rounded-2xl bg-rose-50/80 border-2 border-rose-200 p-5 space-y-2">
+          <h4 class="font-hand font-bold text-2xl text-rose-900">🚫 Stative Verbs (Do NOT use Continuous '-ing' Form Generally!)</h4>
+          <p class="font-bold text-rose-950">Verbs: <em>look, belong, think, understand, admire, resemble, forgive, love, hate, forget, believe, know, remember, doubt, see, hear, smell, appear, taste, notice, want, own, have (possession).</em></p>
+          <ul class="list-disc pl-6 space-y-1 text-base">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>I am knowing you.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>I <strong>know</strong> you.</em> | <em>He <strong>knows</strong> the answer.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>I am not understanding it.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>I <strong>do not understand</strong> it.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>Mohan has been knowing you for two years.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>Mohan <strong>has known</strong> you for two years.</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>This <strong>belongs</strong> to me.</em> | <em>I <strong>think</strong> detox water is good for health.</em></li>
+          </ul>
+          <p class="text-base font-bold text-blue-900 pt-1">⭐ Deliberate Action / Processing (Where '-ing' IS Allowed):</p>
+          <ul class="list-disc pl-6 space-y-1 text-base">
+            <li><strong>Think:</strong> <em>I <strong>am thinking</strong> to leave Bihar.</em> | <em>He <strong>is thinking</strong> about what to cook for dinner.</em></li>
+            <li><strong>Have:</strong> <em>I <strong>have</strong> a car</em> (possession ✅) vs. <em>I <strong>am having</strong> a party / lunch</em> (activity/eating ✅).</li>
+            <li><strong>See:</strong> <em>I <strong>see</strong> a bird / an aeroplane</em> (perception ✅) vs. <em>I <strong>am seeing</strong> your teacher / a doctor tomorrow</em> (meeting/future plan ✅).</li>
+            <li><strong>Hear:</strong> <em>I <strong>hear</strong> the sound</em> (perception) vs. <em>The judge <strong>is hearing</strong> a case</em> (activity ✅).</li>
+          </ul>
+        </div>
+        <p class="text-base"><strong>Fill in the Blanks:</strong> (1) Our car <strong>is giving</strong> a lot of trouble these days. (2) Mother <strong>is cooking</strong> dinner. (3) Anil <strong>is reading</strong> for a test. (4) The chairman <strong>is speaking</strong> still. He usually <strong>makes</strong> short speeches. (5) She <strong>is teaching</strong> in DPS now-a-days. (6) He <strong>is still preparing</strong> for UPSC.</p>
+      </div>
+
+      <!-- A3. Present Perfect & A4. Present Perfect Continuous -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-blue-700 space-y-5">
+        <div>
+          <h3 class="font-hand font-bold text-2xl sm:text-3xl text-blue-800">
+            A3. Present Perfect Tense (<code class="bg-blue-50 px-1.5 rounded border">S + has/have + V³ + O</code>)
+          </h3>
+          <p><strong>Uses:</strong> Immediate past completed actions (<em>He has just gone out</em>), past actions without definite time (<em>Have you read 'Gulliver's Travels'?</em>), and past experience (<em>I have never seen the Taj. / Have you ever been to Dubai? / He has failed in 10th class twice.</em>).</p>
+          <p><strong>Keywords / Adverbs:</strong> <em>recently, lately, just, just now, yet, already, ever, never, since, far, so far, often.</em></p>
+          <ul class="list-disc pl-6 space-y-1 text-base pt-1">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>The train just arrived.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>The train <strong>has just arrived</strong>.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>The milkman has not came so far.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>The milkman <strong>has not come</strong> so far.</em></li>
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>My father came from Delhi recently.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>My father <strong>has come</strong> from Delhi recently.</em></li>
+            <li><span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>Have you ever <strong>seen</strong> an ostrich?</em> | <em>I have not <strong>met</strong> him so far.</em> | <em>He <strong>has already reached</strong> there.</em></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-hand font-bold text-2xl sm:text-3xl text-blue-800">
+            A4. Present Perfect Continuous (<code class="bg-blue-50 px-1.5 rounded border">S + has/have + been + V¹-ing + O + since/for + time</code>)
+          </h3>
+          <p><strong>Since (Point of Time):</strong> <em>morning, evening, 1846, 2006, 2009, 2011, Monday, Tuesday, childhood.</em> &nbsp;|&nbsp; <strong>For (Period of Time):</strong> <em>1 year, 1 week, 2 months, 3 days, several months, 2 hours.</em></p>
+          <p class="text-base"><strong>Examples:</strong> <em>I have been reading this book <strong>since</strong> morning.</em> | <em>She has been living here <strong>for</strong> three years.</em> | <em>He has been working in this company <strong>since</strong> 2011.</em> | <em>He <strong>has been</strong> deaf <strong>since</strong> childhood.</em></p>
+        </div>
+
+        <div class="highlight-box rounded-2xl bg-amber-50/70 border border-amber-200 p-4 space-y-1 text-base">
+          <h4 class="font-hand font-bold text-xl text-amber-950">📝 Exercise-01 Corrections (Class PDF):</h4>
+          <ol class="list-decimal pl-6 space-y-1">
+            <li>Lions <strong>live</strong> in a forest. <em>(Not have been living)</em></li>
+            <li>The Earth <strong>moves</strong> round the Sun. <em>(Not is moving)</em></li>
+            <li>He <strong>goes</strong> out for a walk every morning. <em>(Not is going)</em></li>
+            <li>Your brother <strong>usually reaches</strong> the office late.</li>
+            <li>I <strong>have</strong> three children. <em>(Not am having)</em></li>
+            <li>I know he <strong>has</strong> a lot of books on how to improve English.</li>
+            <li>I have been waiting for my father for the past two hours. <em>(No error ✅)</em></li>
+            <li>Mohini says she <strong>has been living</strong> in Chennai since 1991.</li>
+            <li>This T.V. serial has been going on <strong>for</strong> 3 years. <em>(Not since 3 years)</em></li>
+            <li>How long <strong>have you been</strong> in this profession?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: PAST TENSE COMPLETE (Class 03 & 04)                         -->
+    <!-- ===================================================================== -->
+    <section id="module-3" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          ⏪ MODULE 3: PAST TENSE (ALL 4 TYPES + EXERCISES &amp; ANSWERS)
+        </h2>
+      </div>
+
+      <!-- B1. Past Indefinite -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-purple-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-purple-800">
+          B1. Past Indefinite Tense (Simple Past)
+        </h3>
+        <p class="font-mono font-bold bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-950 text-base">
+          (+ve): S + V² + O &nbsp;|&nbsp; (-ve): S + did + not + V¹ + O &nbsp;|&nbsp; (?): Did + S + V¹ + O + ?
+        </p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li><strong>Uses:</strong> (1) Completed past action (<em>Ram went to see a movie last night</em>). (2) Past event/historical fact (<em>Shakespeare wrote many plays. / Newton discovered the laws of gravitation.</em>). (3) Habitual past action (<em>Gandhiji always spoke the truth. / He never touched wine. / He always carried an umbrella.</em>).</li>
+          <li><strong>Note 1 (Adverbs of Past Indefinite — <em>last, ago, yesterday</em>):</strong> <span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>The meeting has started a few minutes ago.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>The meeting <strong>started</strong> a few minutes ago.</em></li>
+          <li><strong>Note 2 (<code class="bg-purple-50 px-1 rounded">It is high time / It is about time / It is time + S + V²</code>):</strong> <span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>It is time he goes to the office.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>It is time he <strong>went</strong> to the office.</em> | <em>It is time we <strong>started</strong> preparing.</em></li>
+          <li><strong>Error Fix:</strong> <em>Did you <strong>know</strong>?</em> (not knew) | <em>They did not <strong>see</strong> me yesterday.</em> (not saw) | <em>I did not <strong>meet</strong> him yesterday.</em> (not met).</li>
+        </ul>
+      </div>
+
+      <!-- B2. Past Continuous -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-pink-600 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-pink-800">
+          B2. Past Continuous Tense (<code class="bg-pink-50 px-1.5 rounded border">S + was/were + V¹-ing + O</code>)
+        </h3>
+        <p><strong>Rule:</strong> Shows an action in progress in the past, often combined with Simple Past (<em>When I reached home, my brother <strong>was sweeping</strong> the room. / While I <strong>was learning</strong> French, my brother <strong>was playing</strong> football.</em>).</p>
+        <div class="highlight-box rounded-2xl bg-pink-50/60 border border-pink-200 p-4 text-base space-y-1">
+          <h4 class="font-hand font-bold text-xl text-pink-900">📝 Past Simple vs. Past Continuous Exercise (Answers):</h4>
+          <p>1. When I <strong>entered</strong>, my father <strong>was typing</strong> letters. &nbsp;|&nbsp; 2. I <strong>was doing</strong> my homework at 7 o'clock. &nbsp;|&nbsp; 3. People <strong>were sleeping</strong> soundly when the thief <strong>broke</strong> in. &nbsp;|&nbsp; 4. The show <strong>was going on</strong> when I <strong>entered</strong>. &nbsp;|&nbsp; 5. When we <strong>were playing</strong>, it <strong>started</strong> raining. &nbsp;|&nbsp; 6. The boys <strong>were listening</strong> the whole morning. &nbsp;|&nbsp; 7. While the Assembly <strong>was discussing</strong> the bill, a crowd <strong>demonstrated</strong> outside. &nbsp;|&nbsp; 8. She <strong>was sweeping</strong> when she <strong>noticed</strong> a scorpion. &nbsp;|&nbsp; 9. Who <strong>was speaking</strong> to you when I <strong>came</strong>? &nbsp;|&nbsp; 10. The bus <strong>was going</strong> up the hill when the brakes <strong>failed</strong>.</p>
+        </div>
+      </div>
+
+      <!-- B3. Past Perfect & B4. Past Perfect Continuous -->
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-indigo-700 space-y-4">
+        <h3 class="font-hand font-bold text-2xl sm:text-3xl text-indigo-900">
+          B3. Past Perfect (<code class="bg-indigo-50 px-1.5 rounded border">S + had + V³ + O</code>) &amp; B4. Past Perfect Continuous
+        </h3>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li><strong>Two Past Actions Rule:</strong> First completed action → <strong>Past Perfect (had + V³)</strong> | Second action → <strong>Simple Past (V²)</strong>.
+            <br>• <em>When I reached the station, the train <strong>had left</strong>.</em> | <em>By the time we arrived, the meeting <strong>had started</strong>.</em>
+            <br>• <em>By the time the doctor <strong>came</strong>, the patient <strong>had died</strong>.</em> | <em>After he <strong>had gone</strong>, my brother came to me.</em>
+          </li>
+          <li><strong>Exercise Check:</strong> (1) The train <strong>had left</strong> when we got to the stop. (No error ✅) (2) By the time Poonam <strong>arrived</strong> (not arrives), we <strong>had been waiting</strong> for 3 hours. (3) When we went to the theatre, the play <strong>had already begun</strong>. (4) We <strong>had locked</strong> all doors. (5) By seven o'clock all the shops <strong>had closed</strong>.</li>
+          <li><strong>B4. Past Perfect Continuous (<code class="bg-indigo-50 px-1.5 rounded border">S + had + been + V¹-ing + O + since/for + time</code>):</strong>
+            <br>• <em>I <strong>had been writing</strong> this book since morning.</em> | <em>They <strong>had been suffering</strong> for 20 years.</em>
+            <br>• <em>When I met Sohan in Delhi, he <strong>had been teaching</strong> in Delhi University for five years.</em>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: FUTURE TENSE COMPLETE (Class 05 & Typed PDF)                -->
+    <!-- ===================================================================== -->
+    <section id="module-4" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-orange-600 to-rose-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🚀 MODULE 4: FUTURE TENSE COMPLETE (ALL 4 TYPES — Class 05)
+        </h2>
+      </div>
+
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-orange-600 space-y-5">
+        <!-- C1. Future Indefinite -->
+        <div class="highlight-box rounded-2xl bg-blue-50/70 border border-blue-200 p-4 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-blue-900">C1. Future Indefinite (<code class="bg-white px-1.5 rounded border">S + will/shall + V¹ + O</code>)</h4>
+          <p><strong>Keywords:</strong> <em>soon, in a few moments, tomorrow, next year/month/week, shortly.</em> (Contractions: <em>shall not = shan't, will not = won't</em>).</p>
+          <p><strong>Will vs. Shall:</strong> <strong>I/We + Shall</strong> (Normal/Possibility) vs. <strong>I/We + Will</strong> (Determination/Promise). &nbsp;|&nbsp; <strong>2nd/3rd Person + Will</strong> (Possibility) vs. <strong>2nd/3rd Person + Shall</strong> (Order/Confirm/Obligation — <em>You <strong>shall</strong> not move from here!</em>).</p>
+        </div>
+
+        <!-- C2. Future Continuous -->
+        <div class="highlight-box rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-emerald-900">C2. Future Continuous (<code class="bg-white px-1.5 rounded border">S + will/shall + be + V¹-ing + O</code>)</h4>
+          <p><strong>Hint:</strong> <em>At this time tomorrow / When + Simple Present (V¹/V⁵), Future Continuous.</em></p>
+          <ul class="list-disc pl-6 space-y-1 text-base">
+            <li><em>At this time tomorrow, I <strong>will be teaching</strong>.</em> | <em>When you reach Manali, it <strong>will be snowing</strong>.</em></li>
+            <li><em>My mother <strong>will be waiting</strong> for me when I reach home.</em> | <em>They will be playing chess in the common room.</em></li>
+          </ul>
+        </div>
+
+        <!-- C3. Future Perfect -->
+        <div class="highlight-box rounded-2xl bg-purple-50/70 border border-purple-200 p-4 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-purple-900">C3. Future Perfect (<code class="bg-white px-1.5 rounded border">S + will/shall + have + V³ + O</code>)</h4>
+          <p><strong>Golden Hint:</strong> <strong>By / Till + Future Time</strong> or <strong>Before / When + S + V¹/V⁵</strong>.</p>
+          <ul class="list-disc pl-6 space-y-1 text-base">
+            <li><em>By next Monday, I <strong>will have returned</strong> your book.</em> | <em>He <strong>will have completed</strong> this project till Monday.</em></li>
+            <li><em>We <strong>will have completed</strong> our syllabus before the exam starts in April.</em></li>
+            <li><em>By next year, he <strong>will have completed</strong> his graduation.</em> | <em>The ship <strong>will have left</strong> before we reach the harbour.</em></li>
+          </ul>
+        </div>
+
+        <!-- C4. Future Perfect Continuous -->
+        <div class="highlight-box rounded-2xl bg-amber-50/80 border-2 border-amber-300 p-4 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-amber-950">C4. Future Perfect Continuous (<code class="bg-white px-1.5 rounded border">S + will/shall + have + been + V¹-ing + O + for/from + time</code>)</h4>
+          <ul class="list-disc pl-6 space-y-1 text-base">
+            <li><em>By next year, he <strong>will have been living</strong> here <strong>for ten years</strong>.</em></li>
+            <li><em>At five o'clock, I <strong>will have been waiting</strong> for thirty minutes.</em></li>
+            <li><em>When I turn 25, I <strong>will have been playing</strong> football for 8 years.</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 5: CONDITIONAL SENTENCES (ZERO, 1ST, 2ND & 3RD)                -->
+    <!-- ===================================================================== -->
+    <section id="module-5" class="space-y-6">
+      <div class="module-header rounded-2xl bg-gradient-to-r from-indigo-700 to-blue-600 text-white px-6 py-4 shadow-md">
+        <h2 class="font-hand font-bold text-3xl sm:text-4xl tracking-wide">
+          🔀 MODULE 5: CONDITIONAL SENTENCES (ZERO, 1ST, 2ND &amp; 3RD)
+        </h2>
+      </div>
+
+      <div class="note-card p-6 sm:p-8 border-l-8 border-l-indigo-600 space-y-5">
+        <p class="font-bold text-slate-800">
+          Conditional Sentences mein do clauses hote hain: <strong>If-Clause (Condition / शर्त)</strong> aur <strong>Main Clause (Result / परिणाम)</strong>.
+        </p>
+
+        <!-- Master Summary Table -->
+        <div class="overflow-x-auto">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th class="bg-slate-800 text-white">Type</th>
+                <th class="bg-blue-700 text-white">If-Clause (Condition)</th>
+                <th class="bg-emerald-700 text-white">Main Clause (Result)</th>
+                <th class="bg-purple-700 text-white">Use / Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Zero</strong></td>
+                <td>Simple Present (<code class="bg-slate-100 px-1 rounded">V¹/V⁵</code>)</td>
+                <td>Simple Present (<code class="bg-slate-100 px-1 rounded">V¹/V⁵</code>)</td>
+                <td>Universal truth / Scientific fact</td>
+              </tr>
+              <tr>
+                <td><strong>First (1st)</strong></td>
+                <td>Simple Present (<code class="bg-slate-100 px-1 rounded">V¹/V⁵</code>)</td>
+                <td>Simple Future (<code class="bg-slate-100 px-1 rounded">will/shall + V¹</code>)</td>
+                <td>Real &amp; possible future condition</td>
+              </tr>
+              <tr>
+                <td><strong>Second (2nd)</strong></td>
+                <td>Simple Past (<code class="bg-slate-100 px-1 rounded">V² / were</code>)</td>
+                <td><code class="bg-slate-100 px-1 rounded">would + V¹</code></td>
+                <td>Unreal / Imaginary present condition</td>
+              </tr>
+              <tr>
+                <td><strong>Third (3rd)</strong></td>
+                <td>Past Perfect (<code class="bg-slate-100 px-1 rounded">had + V³</code>)</td>
+                <td><code class="bg-slate-100 px-1 rounded">would have + V³</code></td>
+                <td>Impossible / Regretful past condition</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 0. Zero Conditional -->
+        <div class="highlight-box rounded-2xl bg-blue-50/70 border border-blue-200 p-4 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-blue-900">0. Zero Conditional (<code class="bg-white px-1.5 rounded border">If + Simple Present, Simple Present</code>)</h4>
+          <p><strong>Use:</strong> Scientific facts, universal truths, aur general rules ke liye.</p>
+          <ul class="list-disc pl-6 space-y-1 text-base">
+            <li><em>If you <strong>heat</strong> ice, it <strong>melts</strong>.</em></li>
+            <li><em>If you <strong>boil</strong> water at 100°C, it <strong>evaporates</strong>.</em></li>
+            <li><em>If it <strong>rains</strong>, the ground <strong>gets</strong> wet.</em></li>
+          </ul>
+        </div>
+
+        <!-- 1. First Conditional -->
+        <div class="highlight-box rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-emerald-900">1. First Conditional (<code class="bg-white px-1.5 rounded border">If + Simple Present, will/shall + V¹</code>)</h4>
+          <p><strong>Use:</strong> Future ki real aur possible condition ke liye. <span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">⚠️ Note</span> <em>If-clause</em> mein kabhi <strong>will/shall</strong> nahi aata!</p>
+          <ul class="list-disc pl-6 space-y-1 text-base">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>If it will rain, I will stay at home.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>If it <strong>rains</strong>, I <strong>will stay</strong> at home.</em></li>
+            <li><em>If you <strong>work</strong> hard, you <strong>will pass</strong> the exam.</em></li>
+            <li><em>Unless you <strong>run</strong> fast, you <strong>will miss</strong> the train.</em> <em>(Note: 'Unless' ke baad 'not' nahi aata)</em></li>
+          </ul>
+        </div>
+
+        <!-- 2. Second Conditional -->
+        <div class="highlight-box rounded-2xl bg-purple-50/70 border border-purple-200 p-4 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-purple-900">2. Second Conditional (<code class="bg-white px-1.5 rounded border">If + Simple Past (V² / were), would + V¹</code>)</h4>
+          <p><strong>Use:</strong> Unreal / Imaginary (कल्पना) situations in present or future. Sabhi subjects (<em>I, he, she, it</em>) ke saath <strong>'were'</strong> lagta hai.</p>
+          <ul class="list-disc pl-6 space-y-1 text-base">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>If I was a bird, I would fly.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>If I <strong>were</strong> a bird, I <strong>would fly</strong>.</em></li>
+            <li><em>If I <strong>won</strong> a lottery, I <strong>would buy</strong> a big house.</em></li>
+            <li><em>If he <strong>studied</strong> hard, he <strong>would clear</strong> the test.</em></li>
+          </ul>
+        </div>
+
+        <!-- 3. Third Conditional -->
+        <div class="highlight-box rounded-2xl bg-amber-50/80 border-2 border-amber-300 p-4 space-y-1.5">
+          <h4 class="font-hand font-bold text-2xl text-amber-950">3. Third Conditional (<code class="bg-white px-1.5 rounded border">If + had + V³, would have + V³</code>)</h4>
+          <p><strong>Use:</strong> Past ki unfulfilled condition ya regret (पछतावा) dikhane ke liye.</p>
+          <p class="text-base font-bold text-amber-900">⭐ Inversion Shortcut: <code class="bg-white px-1.5 rounded border">Had + S + V³, S + would have + V³</code></p>
+          <ul class="list-disc pl-6 space-y-1 text-base">
+            <li><span class="badge-wrong px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">❌</span> <em>If you would have worked hard, you would have passed.</em> → <span class="badge-correct px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">✅</span> <em>If you <strong>had worked</strong> hard, you <strong>would have passed</strong>.</em></li>
+            <li><em><strong>Had</strong> he <strong>invited</strong> me, I <strong>would have attended</strong> the party.</em></li>
+            <li><em>If I <strong>had had</strong> a laptop, I <strong>would have watched</strong> the movie.</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Print / Save PDF Footer Action (Hidden in Print) -->
+    <footer class="no-print text-center py-8 space-y-4">
+      <div class="inline-block p-6 rounded-3xl bg-white border border-slate-200 shadow-md space-y-3">
+        <p class="font-hand text-2xl sm:text-3xl font-bold text-slate-800">
+          Ready to revise offline or print your complete Tense PDF?
+        </p>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-extrabold text-lg shadow-lg hover:shadow-xl transition cursor-pointer"
+        >
+          <span>🖨️ Print / Download PDF</span>
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+</body>
+</html>
